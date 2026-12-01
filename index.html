@@ -1,1390 +1,1508 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SCORPION POWER</title>
-  <link rel="icon" type="image/jpeg" href="258d528157c630e6cc4ebf6598ed3e5.jpg">
-  <link rel="apple-touch-icon" href="258d528157c630e6cc4ebf6598ed3e5.jpg">
-  <link rel="manifest" href="manifest.json">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYM TRACKER — نظام إدارة وتسجيل برنامج التدريب</title>
   <style>
     :root {
-      --bg-deep: #08090B;
-      --bg-charcoal: #141619;
-      --card-bg: #141619;
-      --card-alt: #1c1f24;
-      --accent-red: #FF3038;
-      --accent-hover: #e02830;
-      --text-main: #FFFFFF;
-      --text-muted: #9EABBE;
-      --border-color: #232830;
-      --warning-color: #ff9800;
-      --info-color: #2196F3;
-      --glow-red: rgba(255, 48, 56, 0.25);
+      --bg-main: #060911;
+      --bg-card: #0D1322;
+      --bg-sub: #131B2E;
+      --border: #1F2A44;
+      --primary: #3B82F6;
+      --primary-dark: #1D4ED8;
+      --accent: #EF4444;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
     }
+
+    * { box-sizing: border-box; }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-deep);
-      color: var(--text-main);
       margin: 0;
-      padding: 15px;
-      direction: rtl;
+      background: var(--bg-main);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding-bottom: 84px;
     }
 
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding-bottom: 40px;
-    }
-
-    .header-title {
-      font-size: 1.9rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      color: var(--accent-red);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      text-shadow: 0 0 15px var(--glow-red);
-    }
-
-    /* Tabs */
-    .nav-tabs {
-      display: flex;
-      justify-content: space-around;
-      background: var(--card-bg);
-      padding: 6px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-    }
-
-    .tab-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 10px 14px;
-      cursor: pointer;
-      border-radius: 10px;
-      transition: all 0.3s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--accent-red);
-      color: #fff;
-      box-shadow: 0 0 15px var(--glow-red);
-    }
-
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Archive Sub-Tabs */
-    .archive-sub-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .sub-btn {
-      flex: 1;
-      padding: 10px;
-      background: var(--card-alt);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 700;
-      transition: 0.2s;
-    }
-
-    .sub-btn.active {
-      background: var(--accent-red);
-      color: #fff;
-      border-color: var(--accent-red);
-      box-shadow: 0 0 10px var(--glow-red);
-    }
-
-    /* Cards */
-    .card {
-      background: var(--card-bg);
-      padding: 20px;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-      position: relative;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
+    header {
+      position: sticky;
       top: 0;
-      right: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--accent-red);
-      border-top-right-radius: 16px;
-      border-bottom-right-radius: 16px;
-      opacity: 0.8;
+      z-index: 30;
+      background: rgba(13, 19, 34, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
     }
 
-    h3 {
-      margin-top: 0;
-      color: var(--accent-red);
-      text-align: center;
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    input, select, button {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: var(--card-alt);
-      color: var(--text-main);
-      box-sizing: border-box;
-      font-size: 0.95rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--accent-red);
-      outline: none;
-      box-shadow: 0 0 10px var(--glow-red);
-    }
-
-    button.btn-primary {
-      background: var(--accent-red);
-      color: #fff;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      margin-top: 5px;
-      box-shadow: 0 4px 15px var(--glow-red);
-      transition: all 0.2s;
-    }
-
-    button.btn-primary:hover {
-      background: var(--accent-hover);
-      box-shadow: 0 6px 20px rgba(255, 48, 56, 0.4);
-      transform: translateY(-1px);
-    }
-
-    .sets-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .set-box {
-      background: var(--card-alt);
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-    }
-
-    .set-box span {
-      font-size: 0.85rem;
-      color: var(--accent-red);
-      font-weight: 700;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .set-box input {
-      margin-bottom: 8px;
-    }
-
-    .set-box input:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Rest Timer Widget Box */
-    .timer-card {
-      background: var(--card-alt);
-      border: 2px dashed var(--warning-color);
-      padding: 14px;
-      border-radius: 12px;
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    .timer-display {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--warning-color);
-      margin: 6px 0;
-      letter-spacing: 1px;
-    }
-
-    .timer-btns {
-      display: flex;
-      gap: 6px;
-    }
-
-    .timer-btns button {
-      margin-bottom: 0;
-      font-size: 0.8rem;
-      padding: 8px;
-      font-weight: 700;
-    }
-
-    /* AI Boxes */
-    .ai-box {
-      background: var(--card-alt);
-      border-right: 4px solid var(--warning-color);
-      padding: 14px;
-      border-radius: 10px;
-      margin-top: 16px;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--text-main);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      border-left: 1px solid var(--border-color);
-    }
-
-    .ai-food-box {
-      background: var(--card-alt);
-      border-right: 4px solid var(--info-color);
-      padding: 14px;
-      border-radius: 10px;
-      margin-top: 16px;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--text-main);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      border-left: 1px solid var(--border-color);
-    }
-
-    canvas {
-      max-width: 100%;
-      background: #0d0f12;
-      border-radius: 10px;
-      padding: 12px;
-      box-sizing: border-box;
-      border: 1px solid var(--border-color);
-    }
-
-    .history-item {
-      border-bottom: 1px solid var(--border-color);
-      padding: 12px 0;
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .history-item:last-child {
-      border-bottom: none;
-    }
-
-    .action-btns {
+    .brand {
       display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #991B1B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .desktop-nav {
+      display: none;
       gap: 6px;
     }
 
-    .btn-delete-item {
-      background: #d32f2f;
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      width: auto;
-      margin: 0;
-      font-weight: 700;
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+      body { padding-bottom: 24px; }
     }
 
-    .btn-edit-item {
-      background: #ff9800;
-      color: #fff;
+    button {
+      font-family: inherit;
       border: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
+      border-radius: 10px;
       cursor: pointer;
-      width: auto;
-      margin: 0;
       font-weight: 700;
+      transition: 0.18s ease;
     }
+
+    button:active { transform: scale(0.98); }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; padding: 10px 16px; font-size: 0.9rem; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-green { background: var(--green); color: #052E16; padding: 10px 16px; font-size: 0.9rem; }
+    .btn-amber { background: var(--amber); color: #1C1917; padding: 9px 14px; font-size: 0.85rem; }
+    .btn-red { background: rgba(239, 68, 68, 0.18); border: 1px solid var(--accent); color: #FCA5A5; padding: 8px 12px; font-size: 0.82rem; }
+    .btn-secondary { background: var(--bg-sub); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; font-size: 0.85rem; }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cycle-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .cycle-strip { grid-template-columns: repeat(8, 1fr); }
+    }
+
+    .cycle-step {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .cycle-step.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.18);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .cycle-step .step-num {
+      display: block;
+      font-size: 0.68rem;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-sub);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--green));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .ex-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .ex-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #60A5FA;
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      color: #CBD5E1;
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pill-green { background: rgba(16, 185, 129, 0.15); border-color: var(--green); color: #6EE7B7; }
+    .pill-amber { background: rgba(245, 158, 11, 0.15); border-color: var(--amber); color: #FCD34D; }
+    .pill-red { background: rgba(239, 68, 68, 0.15); border-color: var(--accent); color: #FCA5A5; }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 62px 1fr 1fr 86px;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .set-row.done {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .set-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .set-input-wrap span {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    input[type="number"], input[type="text"], textarea, select {
+      width: 100%;
+      background: #090E1A;
+      border: 1px solid #283553;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    textarea, input[type="text"] {
+      text-align: right;
+      padding: 10px 12px;
+      font-weight: 500;
+    }
+
+    .check-btn {
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      background: #1E293B;
+      color: #CBD5E1;
+      border: 1px solid #334155;
+    }
+
+    .check-btn.completed {
+      background: var(--green);
+      color: #052E16;
+      border-color: var(--green);
+    }
+
+    .prev-perf-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #090E1A;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .overload-banner {
+      margin-top: 10px;
+      padding: 11px 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--amber);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rest-bar {
+      position: fixed;
+      bottom: 66px;
+      left: 12px;
+      right: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+      background: #0F172A;
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 40;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 768px) {
+      .rest-bar { bottom: 18px; }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-val { font-size: 1.35rem; font-weight: 900; margin-top: 4px; }
+
+    .chart-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 165px;
+      padding: 18px 8px 6px;
+      background: #090E1A;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    .bar-item {
+      flex: 1;
+      min-width: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .bar-col {
+      width: 100%;
+      max-width: 36px;
+      background: linear-gradient(180deg, #60A5FA, var(--primary-dark));
+      border-radius: 7px 7px 0 0;
+      min-height: 6px;
+      transition: height 0.3s;
+    }
+
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(13, 19, 34, 0.98);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-nav { display: none; }
+    }
+
+    .m-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.7rem;
+      gap: 3px;
+      padding: 5px 2px;
+    }
+
+    .m-btn.active { color: #60A5FA; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #052E16;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="header-title">🦂 SCORPION POWER</div>
+  <div id="toast" class="toast"></div>
 
-    <!-- Main Navigation -->
-    <div class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab(event, 'exercises')">💪 التمارين</button>
-      <button class="tab-btn" onclick="switchTab(event, 'macros')">🥗 الماكروز</button>
-      <button class="tab-btn" onclick="switchTab(event, 'analytics')">📈 المبيان</button>
-      <button class="tab-btn" onclick="switchTab(event, 'archive')">📜 الأرشيف</button>
+  <!-- Rest Timer Floating Bar -->
+  <div id="rest-bar" class="rest-bar">
+    <div>
+      <div style="font-size:0.75rem; color:#93C5FD;">⏱️ مؤقت الراحة بين المجموعات</div>
+      <div id="rest-time-display" style="font-size:1.35rem; font-weight:900; color:#fff;" dir="ltr">01:30</div>
     </div>
-
-    <!-- Tab 1: Exercises -->
-    <div id="exercises" class="tab-content active">
-      <div class="card">
-        <h3>تسجيل حصة التدريب (Workout)</h3>
-        
-        <label>1. اختر العضلة:</label>
-        <select id="muscle-group" onchange="updateExerciseDropdown()">
-          <option value="صدر">الصدر (Chest)</option>
-          <option value="ظهر">الظهر (Back)</option>
-          <option value="أرجل">الأرجل (Legs)</option>
-          <option value="أكتاف">الأكتاف (Shoulders)</option>
-          <option value="بايسبس">البايسبس (Biceps)</option>
-          <option value="ترايسبس">الترايسبس (Triceps)</option>
-          <option value="ترابيس">الترابيس (Traps)</option>
-          <option value="سواعد">السواعد (Forearms)</option>
-        </select>
-
-        <label>2. اختر التمرين (مقسماً حسب الزوايا والهدف داخل نفس القائمة):</label>
-        <select id="exercise-name" onchange="loadPreviousSetData()"></select>
-
-        <!-- Built-in Smart Rest Timer Widget -->
-        <div class="timer-card">
-          <span style="font-size: 0.85rem; color: var(--text-muted);">⏱️ مؤقت الراحة (3 دقائق / دقيقتين / 90 ثانية):</span>
-          <div class="timer-display" id="timer-clock">03:00</div>
-          <div class="timer-btns">
-            <button class="btn-primary" onclick="startRestTimer(180)" style="background:var(--accent-red); margin-top:0;">ثقيلة (3 د)</button>
-            <button class="btn-primary" onclick="startRestTimer(120)" style="background:#2196F3; margin-top:0;">متوسطة (2 د)</button>
-            <button class="btn-primary" onclick="startRestTimer(90)" style="background:#4CAF50; margin-top:0;">عزل (90 ث)</button>
-            <button onclick="stopRestTimer()" style="background:#d32f2f; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700;">إيقاف ⏹️</button>
-          </div>
-        </div>
-
-        <label>تسجيل 4 الجلسات (Sets): <span style="font-size:0.75rem; color:var(--accent-red);">(تعبئة تلقائية لأوزان الحصة الفائتة 💡)</span></label>
-        <div class="sets-grid">
-          <div class="set-box">
-            <span>الجلسة 1 (Set 1)</span>
-            <input type="number" id="s1-w" placeholder="الوزن (كغ)">
-            <input type="number" id="s1-r" placeholder="التكرارات">
-          </div>
-          <div class="set-box">
-            <span>الجلسة 2 (Set 2)</span>
-            <input type="number" id="s2-w" placeholder="الوزن (كغ)">
-            <input type="number" id="s2-r" placeholder="التكرارات">
-          </div>
-          <div class="set-box">
-            <span>الجلسة 3 (Set 3)</span>
-            <input type="number" id="s3-w" placeholder="الوزن (كغ)">
-            <input type="number" id="s3-r" placeholder="التكرارات">
-          </div>
-          <div class="set-box">
-            <span>الجلسة 4 (Set 4)</span>
-            <input type="number" id="s4-w" placeholder="الوزن (كغ)">
-            <input type="number" id="s4-r" placeholder="التكرارات">
-          </div>
-        </div>
-
-        <button class="btn-primary" onclick="saveWorkout()">حفظ التمرين في الأرشيف 💾</button>
-      </div>
+    <div class="flex-gap">
+      <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="adjustRestTimer(-15)">-15s</button>
+      <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="adjustRestTimer(15)">+15s</button>
+      <button class="btn-red" style="padding:6px 10px; font-size:0.78rem;" onclick="stopRestTimer()">إغلاق</button>
     </div>
-
-    <!-- Tab 2: Macros & Nutrition -->
-    <div id="macros" class="tab-content">
-      <div class="card">
-        <h3>حاسبة الماكروز والأغذية (قبل الطهي - Raw) 🥗</h3>
-        
-        <label>🔍 ابحث عن الطعام السريع:</label>
-        <input type="text" id="food-search-input" placeholder="اكتب اسم الطعام (مثال: دجاج، سردين، شوفان...)" oninput="filterFoodList()">
-
-        <label>اختر المادة الغذائية:</label>
-        <select id="food-item">
-          <optgroup label="🍞 الكاربوهيدرات والفواكه">
-            <option value="أرز أبيض نيء" data-p="7" data-c="78" data-f="0.6" data-cal="360">أرز أبيض نيء (Rice Raw)</option>
-            <option value="شوفان نيء" data-p="13.5" data-c="67" data-f="7" data-cal="389">شوفان نيء (Oats)</option>
-            <option value="معكرونة نيئة" data-p="12" data-c="72" data-f="1.5" data-cal="350">معكرونة نيئة (Pasta Raw)</option>
-            <option value="خبز قمح كامل" data-p="9" data-c="41" data-f="3.5" data-cal="247">خبز القمح الكامل</option>
-            <option value="موز" data-p="1.1" data-c="23" data-f="0.3" data-cal="89">موز (Banana - موزة)</option>
-            <option value="تفاح" data-p="0.3" data-c="14" data-f="0.2" data-cal="52">تفاح (Apple - تفاحة)</option>
-            <option value="بطاطس نيئة" data-p="2" data-c="17" data-f="0.1" data-cal="77">بطاطس نيئة</option>
-            <option value="تمر" data-p="2.5" data-c="75" data-f="0.4" data-cal="277">تمر (Dates)</option>
-          </optgroup>
-          <optgroup label="🍗 البروتينات والأسماك والألبان (نيء)">
-            <option value="صدور دجاج نيئة" data-p="23" data-c="0" data-f="1.2" data-cal="110">صدور الدجاج نيئة (Chicken Breast)</option>
-            <option value="لحم بقري مفروم نيء" data-p="20" data-c="0" data-f="12" data-cal="190">لحم بقري مفروم نيء (Minced Beef)</option>
-            <option value="سمك السردين نيء" data-p="24" data-c="0" data-f="11" data-cal="208">سمك السردين نيء (Sardines Raw)</option>
-            <option value="سمك أبيض عادي نيء" data-p="20" data-c="0" data-f="1.5" data-cal="95">سمك أبيض عادي نيء (White Fish)</option>
-            <option value="بيض كامل" data-p="13" data-c="1.1" data-f="11" data-cal="155">بيض كامل (Whole Eggs - 2 بيضات ≈ 100غ)</option>
-            <option value="بياض البيض" data-p="11" data-c="0.7" data-f="0.2" data-cal="52">بياض البيض (Egg Whites)</option>
-            <option value="جبن بلدي/قريش" data-p="11" data-c="3.4" data-f="4.3" data-cal="98">جبن بلدي / جبن قريش (Cottage Cheese)</option>
-            <option value="حليب كامل الدسم" data-p="3.4" data-c="4.8" data-f="3.6" data-cal="61">حليب كامل الدسم (Milk - 100 ملل)</option>
-            <option value="تونة بالماء" data-p="26" data-c="0" data-f="1" data-cal="116">تونة معلبة (بالماء)</option>
-            <option value="SCORPION Gainer Mix" data-p="24.1" data-c="45" data-f="14" data-cal="424">💥 الوصفة السرية تبع SCORPION (ميكس الضخامة)</option>
-          </optgroup>
-          <optgroup label="🥜 الدهون الصحية والزيوت">
-            <option value="زيت زيتون" data-p="0" data-c="0" data-f="100" data-cal="884">زيت زيتون (Olive Oil)</option>
-            <option value="فول سوداني / كاوكاو" data-p="25.8" data-c="16" data-f="49.2" data-cal="567">فول سوداني / كاوكاو (Peanuts)</option>
-            <option value="زبدة كاوكاو" data-p="25" data-c="20" data-f="50" data-cal="588">زبدة الفول السوداني (Peanut Butter)</option>
-            <option value="لوز" data-p="21" data-c="22" data-f="50" data-cal="579">لوز (Almonds)</option>
-            <option value="جوز / گرگاع" data-p="15" data-c="14" data-f="65" data-cal="654">جوز / گرگاع (Walnuts)</option>
-            <option value="سمسم / زنجلان" data-p="18" data-c="23" data-f="50" data-cal="573">سمسم / زنجلان (Sesame)</option>
-          </optgroup>
-        </select>
-
-        <label>الكمية (بالجرام أو المللتر):</label>
-        <input type="number" id="food-weight" placeholder="مثلاً: 100">
-
-        <button class="btn-primary" onclick="addFood()">إضافة للوجبة ➕</button>
-      </div>
-
-      <div class="card" id="meal-summary">
-        <h3>مجموع الوجبة اليومية 📊</h3>
-        <p>البروتين: <b id="total-p" style="color:#4CAF50;">0</b> غرام</p>
-        <p>الكاربوهيدرات: <b id="total-c" style="color:#2196F3;">0</b> غرام</p>
-        <p>الدهون: <b id="total-f" style="color:#FF9800;">0</b> غرام</p>
-        <p>السعرات الحرارية: <b id="total-cal" style="color:var(--accent-red);">0</b> Kcal</p>
-        
-        <label style="margin-top:15px;">مبيان توزيع الماكروز للوجبة:</label>
-        <canvas id="macrosChart" height="180"></canvas>
-
-        <div class="ai-food-box" id="ai-food-analysis">
-          🤖 <b>تحليل المدرب الآلي:</b> أضف طعامك اليوم ليعلمك المدرب هل وجبتك تغطي احتياجك للضخامة أو التنشيف!
-        </div>
-
-        <button class="btn-primary" onclick="saveDailyMacros()" style="background:#2196F3; margin-top:15px;">حفظ يوميات الماكروز في الأرشيف 📂</button>
-        <button onclick="resetMacros()" style="background:#d32f2f; border:none; color:#fff; padding:10px; border-radius:8px; width:100%; font-weight:bold; margin-top:8px; cursor:pointer;">إعادة ضبط الوجبة اليومية 🔄</button>
-      </div>
-    </div>
-
-    <!-- Tab 3: Analytics -->
-    <div id="analytics" class="tab-content">
-      <div class="card">
-        <h3>رسم بياني واضح لمنحنى الأوزان والتكرارات (Analytics) 📉📈</h3>
-        
-        <label>اختر العضلة لفلترة التمارين:</label>
-        <select id="chart-muscle-filter" onchange="filterChartExerciseOptions()">
-          <option value="جميع العضلات">جميع العضلات</option>
-          <option value="صدر">الصدر</option>
-          <option value="ظهر">الظهر</option>
-          <option value="أرجل">الأرجل</option>
-          <option value="أكتاف">الأكتاف</option>
-          <option value="بايسبس">بايسبس</option>
-          <option value="ترايسبس">ترايسبس</option>
-          <option value="ترابيس">الترابيس</option>
-          <option value="سواعد">السواعد</option>
-        </select>
-
-        <label>اختر التمرين لرؤية منحنى التطور المباشر:</label>
-        <select id="chart-exercise-select" onchange="renderWorkoutChart()"></select>
-
-        <div style="background: #0d0f12; padding: 6px; border-radius: 10px; border: 1px solid var(--border-color);">
-          <canvas id="workoutChart" height="230"></canvas>
-        </div>
-
-        <div class="ai-box" id="ai-coach-analysis">
-          💡 <b>تحليل المدرب الذكي:</b> اختر تمريناً لعرض منحنى تطور الوزن والتكرارات معاً مقارنة بالأسبوع الماضي.
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>مبيان تطور وزن الجسم الشهري ⚖️</h3>
-        <label>تسجيل الوزن (مثال: آخر الشهر أو الأسبوع):</label>
-        <input type="number" id="body-weight-input" placeholder="أدخل وزنك الحالي (كغ)">
-        <button class="btn-primary" onclick="saveBodyWeight()">تسجيل الوزن الشهري 📝</button>
-
-        <div style="background: #0d0f12; padding: 6px; border-radius: 10px; margin-top: 10px; border: 1px solid var(--border-color);">
-          <canvas id="weightChart" height="180"></canvas>
-        </div>
-        
-        <div class="ai-box" id="ai-weight-analysis" style="border-right-color: var(--info-color);">
-          📊 <b>تحليل وزن الجسم:</b> يسجل هذا المبيان تقدمك الشهري لمتابعة زيادة الكتلة العضلية (Bulking) أو التنشيف (Cutting).
-        </div>
-      </div>
-    </div>
-
-    <!-- Tab 4: Organized Archive -->
-    <div id="archive" class="tab-content">
-      <div class="card">
-        <h3>الأرشيف المنظم 📜</h3>
-        
-        <div class="archive-sub-tabs">
-          <button class="sub-btn active" onclick="switchArchiveTab(event, 'workout-arc')">🏋️ التمارين والأوزان</button>
-          <button class="sub-btn" onclick="switchArchiveTab(event, 'nutrition-arc')">🥗 الماكروز والأكل</button>
-          <button class="sub-btn" onclick="switchArchiveTab(event, 'weight-arc')">⚖️ وزن الجسم</button>
-        </div>
-
-        <!-- Section 1: Workout Archive -->
-        <div id="workout-arc" class="arc-content card" style="background:#0d0f12; padding:12px;">
-          <h4 style="color:var(--accent-red); margin-top:0;">أرشيف التمارين والتكرارات 🏋️‍♂️</h4>
-          
-          <label style="color:#fff; font-size:0.85rem;">🎯 اختر التمرين لعرض سجله وتواريخه:</label>
-          <select id="archive-exercise-select" onchange="loadAllArchives()">
-            <option value="ALL">عرض كل التمارين المحفوظة</option>
-          </select>
-
-          <div id="history-list-workouts" style="margin-top:10px;">جاري التحميل...</div>
-        </div>
-
-        <!-- Section 2: Nutrition Archive -->
-        <div id="nutrition-arc" class="arc-content card" style="display:none; background:#0d0f12; padding:12px;">
-          <h4 style="color:#2196F3; margin-top:0;">أرشيف الماكروز والوجبات اليومية 🥗</h4>
-          <div id="history-list-nutrition">جاري التحميل...</div>
-        </div>
-
-        <!-- Section 3: Body Weight Archive -->
-        <div id="weight-arc" class="arc-content card" style="display:none; background:#0d0f12; padding:12px;">
-          <h4 style="color:#FF9800; margin-top:0;">أرشيف سجلات وزن الجسم (الشهري) ⚖️</h4>
-          <div id="history-list-weights">جاري التحميل...</div>
-        </div>
-
-      </div>
-    </div>
-
   </div>
 
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">GYM</div>
+        <span>WORKOUT CYCLE TRACKER</span>
+      </div>
+
+      <div class="desktop-nav">
+        <button class="nav-btn active" data-tab="workout" onclick="switchTab('workout')">🏋️‍♂️ الحصة الحالية</button>
+        <button class="nav-btn" data-tab="cycle" onclick="switchTab('cycle')">🔄 الدورة التدريبية</button>
+        <button class="nav-btn" data-tab="analytics" onclick="switchTab('analytics')">📊 التحليلات (Analytics)</button>
+        <button class="nav-btn" data-tab="history" onclick="switchTab('history')">📜 السجل التاريخي</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ACTIVE WORKOUT PAGE -->
+    <section id="page-workout" class="page active">
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <span class="pill pill-amber" id="cycle-step-badge">الخطوة 1 من 8 في الدورة</span>
+            <h1 style="margin:6px 0 2px; font-size:1.35rem;" id="active-session-title">Upper A – Chest & Back Focus</h1>
+            <div class="muted" id="active-session-subtitle">حفظ تلقائي لكل مجموعة • مقارنة مستقلة مع آخر Upper A فقط</div>
+          </div>
+          <div class="flex-gap">
+            <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(90)">⏱️ مؤقت 90ث</button>
+            <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(120)">⏱️ مؤقت 120ث</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div class="flex-between" style="font-size:0.82rem; font-weight:700;">
+            <span>تقدم إكمال الحصة الحالية</span>
+            <span id="session-progress-text" style="color:#60A5FA;">0 / 21 مجموعة (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="session-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Quick Cycle Strip -->
+        <div class="cycle-strip" id="cycle-strip"></div>
+      </div>
+
+      <div id="workout-body"></div>
+    </section>
+
+    <!-- 2. TRAINING CYCLE OVERVIEW -->
+    <section id="page-cycle" class="page">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:1.15rem;">🔄 نظام الدورة التدريبية المتكررة (Training Cycle)</h2>
+        <p class="muted" style="margin:0 0 12px;">البرنامج غير مرتبط بأيام الأسبوع. عند إكمال أي حصة أو تسجيل يوم راحة، ينتقل التطبيق تلقائياً إلى الحصة التالية ويعيد الدورة من البداية بعد الخطوة 8.</p>
+        <div id="cycle-full-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. ANALYTICS PAGE -->
+    <section id="page-analytics" class="page">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <h2 style="margin:0; font-size:1.15rem;">📊 سجل التقدم والإحصائيات (Analytics)</h2>
+          <span class="pill">بيانات كل حصة منفصلة تماماً</span>
+        </div>
+
+        <div class="flex-gap" id="analytics-session-tabs" style="margin-bottom:12px;"></div>
+
+        <div class="grid-4" id="analytics-summary-grid"></div>
+
+        <div style="margin-top:12px;">
+          <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:6px;">اختر التمرين لعرض تطور الوزن والتكرارات وحجم التدريب (Volume):</label>
+          <select id="analytics-exercise-select" onchange="renderAnalyticsExerciseDetails()"></select>
+        </div>
+
+        <div id="analytics-exercise-details" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 4. HISTORY & BACKUP PAGE -->
+    <section id="page-history" class="page">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem;">📜 السجل التاريخي للحصص</h2>
+            <div class="muted">جميع السجلات محفوظة بشكل مستقل مع إمكانية التعديل دون حذف القديم</div>
+          </div>
+          <div class="flex-gap">
+            <button class="btn-secondary" onclick="exportBackupJSON()">💾 تصدير نسخة JSON</button>
+            <label class="btn-primary" style="display:inline-flex; align-items:center; cursor:pointer;">
+              📥 استيراد نسخة
+              <input type="file" accept=".json" onchange="importBackupJSON(event)" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="flex-gap" id="history-filter-tabs" style="margin-bottom:12px;"></div>
+        <div id="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Past Session Modal -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal-box">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <h3 style="margin:0;" id="edit-modal-title">تعديل سجل حصة سابقة</h3>
+        <button class="nav-btn" onclick="closeEditModal()">✕</button>
+      </div>
+      <div id="edit-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <button class="m-btn active" data-tab="workout" onclick="switchTab('workout')"><span>🏋️‍♂️</span><span>الحصة</span></button>
+    <button class="m-btn" data-tab="cycle" onclick="switchTab('cycle')"><span>🔄</span><span>الدورة</span></button>
+    <button class="m-btn" data-tab="analytics" onclick="switchTab('analytics')"><span>📊</span><span>التحليلات</span></button>
+    <button class="m-btn" data-tab="history" onclick="switchTab('history')"><span>📜</span><span>السجل</span></button>
+  </nav>
+
   <script>
-    // Navigation Tabs safely managed
-    function switchTab(e, tabId) {
+    // =========================================================
+    // 1. EXACT PROGRAM & CYCLE DEFINITION (LOCKED TO USER SPEC)
+    // =========================================================
+    const TRAINING_CYCLE = [
+      { stepIndex: 0, key: 'Upper A', title: 'Upper A – Chest & Back Focus', type: 'strength' },
+      { stepIndex: 1, key: 'Lower A', title: 'Lower A – Quad Focus', type: 'strength' },
+      { stepIndex: 2, key: 'Boxing B', title: 'Boxing B', type: 'boxing' },
+      { stepIndex: 3, key: 'Rest 1', title: 'Rest (يوم راحة)', type: 'rest' },
+      { stepIndex: 4, key: 'Upper B', title: 'Upper B – Shoulders & Arms Focus', type: 'strength' },
+      { stepIndex: 5, key: 'Lower B', title: 'Lower B – Hamstrings & Glutes Focus', type: 'strength' },
+      { stepIndex: 6, key: 'Boxing A', title: 'Boxing A', type: 'boxing' },
+      { stepIndex: 7, key: 'Rest 2', title: 'Rest (يوم راحة)', type: 'rest' }
+    ];
+
+    const WORKOUT_TEMPLATES = {
+      'Upper A': [
+        { name: 'Incline Bench Press', sets: 3, minReps: 6, maxReps: 10 },
+        { name: 'Flat Bench Press', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'T-Bar Row', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Lat Pulldown', sets: 3, minReps: 10, maxReps: 12 },
+        { name: 'Lateral Raises', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Behind-the-Body Curl', sets: 3, minReps: 10, maxReps: 15 },
+        { name: 'Overhead Triceps Extension', sets: 3, minReps: 10, maxReps: 15 }
+      ],
+      'Lower A': [
+        { name: 'Squat', sets: 3, minReps: 6, maxReps: 12 },
+        { name: 'Bulgarian Split Squat', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Cable Hamstring Curl', sets: 3, minReps: 10, maxReps: 15 },
+        { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 }
+      ],
+      'Upper B': [
+        { name: 'Dips', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'One-Arm Row', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Lateral Raises', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Rear Delt Fly', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Hammer Curl', sets: 3, minReps: 10, maxReps: 15 },
+        { name: 'Triceps Pushdown', sets: 3, minReps: 10, maxReps: 15 }
+      ],
+      'Lower B': [
+        { name: 'Romanian Deadlift', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Hip Thrust', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Reverse Nordic', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 }
+      ]
+    };
+
+    const STORAGE_KEY = 'gym_cycle_tracker_v1';
+
+    let appState = {
+      currentStepIndex: 0,
+      cycleCount: 1,
+      drafts: {},   // Per stepIndex active draft so auto-save never loses in-progress sets
+      logs: []      // Permanent independent history of completed sessions
+    };
+
+    let dismissedOverloadSuggestions = {};
+    let analyticsSelectedKey = 'Upper A';
+    let historyFilterKey = 'ALL';
+    let restTimerInterval = null;
+    let restSecondsRemaining = 90;
+
+    // =========================================================
+    // 2. PERSISTENCE (AUTO-SAVE WITHOUT OVERWRITING HISTORY)
+    // =========================================================
+    function loadState() {
       try {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        if (e && e.target) e.target.classList.add('active');
-        
-        if (tabId === 'analytics') {
-          renderWorkoutChart();
-          renderWeightChart();
-        } else if (tabId === 'macros') {
-          renderMacrosChart();
-        } else if (tabId === 'archive') {
-          populateArchiveExerciseDropdown();
-          loadAllArchives();
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            currentStepIndex: Number(parsed.currentStepIndex) || 0,
+            cycleCount: Number(parsed.cycleCount) || 1,
+            drafts: parsed.drafts || {},
+            logs: Array.isArray(parsed.logs) ? parsed.logs : []
+          };
         }
-      } catch (err) {
-        console.error(err);
+      } catch (e) {
+        console.error('Failed to load state', e);
       }
     }
 
-    function switchArchiveTab(e, subId) {
+    function saveState() {
       try {
-        document.querySelectorAll('.arc-content').forEach(el => el.style.display = 'none');
-        document.querySelectorAll('.sub-btn').forEach(el => el.classList.remove('active'));
-        document.getElementById(subId).style.display = 'block';
-        if (e && e.target) e.target.classList.add('active');
-      } catch (err) {
-        console.error(err);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save state', e);
       }
     }
 
-    // Smart Rest Timer Engine
-    let timerInterval = null;
-    let timeLeft = 180;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
+    }
 
-    function startRestTimer(seconds) {
+    function formatDateAr(isoStr) {
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleDateString('ar-MA', { year: 'numeric', month: 'short', day: 'numeric' }) +
+          ' • ' + d.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) {
+        return isoStr;
+      }
+    }
+
+    // =========================================================
+    // 3. ISOLATED SESSION LOOKUP (Upper A ONLY vs Upper A, etc.)
+    // =========================================================
+    function getLogsForSessionKey(sessionKey) {
+      return appState.logs
+        .filter(log => log.sessionKey === sessionKey)
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+    }
+
+    function getLastLogForSessionKey(sessionKey) {
+      const list = getLogsForSessionKey(sessionKey);
+      return list.length ? list[list.length - 1] : null;
+    }
+
+    function getPreviousExerciseData(sessionKey, exerciseName) {
+      const lastLog = getLastLogForSessionKey(sessionKey);
+      if (!lastLog || !Array.isArray(lastLog.exercises)) return null;
+      return lastLog.exercises.find(ex => ex.name === exerciseName) || null;
+    }
+
+    function ensureDraftForCurrentStep() {
+      const step = TRAINING_CYCLE[appState.currentStepIndex];
+      const draftKey = String(step.stepIndex);
+
+      if (step.type === 'strength') {
+        const tpl = WORKOUT_TEMPLATES[step.key];
+        const existing = appState.drafts[draftKey];
+
+        if (!existing || !Array.isArray(existing.exercises) || existing.exercises.length !== tpl.length) {
+          appState.drafts[draftKey] = {
+            sessionKey: step.key,
+            notes: '',
+            exercises: tpl.map(ex => {
+              const prevEx = getPreviousExerciseData(step.key, ex.name);
+              const setsArr = [];
+              for (let i = 0; i < ex.sets; i++) {
+                const prevSet = prevEx && prevEx.sets[i] ? prevEx.sets[i] : null;
+                setsArr.push({
+                  weight: prevSet && prevSet.weight !== '' ? Number(prevSet.weight) : '',
+                  reps: prevSet && prevSet.reps !== '' ? Number(prevSet.reps) : '',
+                  completed: false
+                });
+              }
+              return {
+                name: ex.name,
+                minReps: ex.minReps,
+                maxReps: ex.maxReps,
+                sets: setsArr
+              };
+            })
+          };
+          saveState();
+        }
+      } else {
+        if (!appState.drafts[draftKey]) {
+          appState.drafts[draftKey] = {
+            sessionKey: step.key,
+            durationOrFocus: '',
+            notes: ''
+          };
+          saveState();
+        }
+      }
+      return appState.drafts[draftKey];
+    }
+
+    // =========================================================
+    // 4. DOUBLE PROGRESSION ENGINE (SUGGESTION ONLY)
+    // =========================================================
+    function checkDoubleProgression(sessionKey, exTemplate, prevExData) {
+      if (!prevExData || !Array.isArray(prevExData.sets) || prevExData.sets.length < exTemplate.sets) {
+        return null;
+      }
+
+      const validSets = prevExData.sets.filter(s => Number(s.weight) > 0 && Number(s.reps) > 0);
+      if (validSets.length < exTemplate.sets) return null;
+
+      // All sets reached or exceeded maxReps at the working weight
+      const allHitMax = validSets.every(s => Number(s.reps) >= exTemplate.maxReps);
+      if (!allHitMax) return null;
+
+      const baseWeight = Math.max(...validSets.map(s => Number(s.weight)));
+      const suggestedWeight = Number((baseWeight + 2.5).toFixed(2));
+
+      return {
+        baseWeight,
+        suggestedWeight,
+        minReps: exTemplate.minReps,
+        maxReps: exTemplate.maxReps
+      };
+    }
+
+    function acceptOverloadSuggestion(exIdx, newWeight, minReps) {
+      const step = TRAINING_CYCLE[appState.currentStepIndex];
+      const draft = ensureDraftForCurrentStep();
+      const ex = draft.exercises[exIdx];
+      if (!ex) return;
+
+      ex.sets = ex.sets.map(s => ({
+        weight: newWeight,
+        reps: minReps,
+        completed: false
+      }));
+
+      dismissedOverloadSuggestions[`${step.key}_${ex.name}`] = true;
+      saveState();
+      renderWorkoutPage();
+      showToast(`تم تحديث الوزن إلى ${newWeight} kg والبدء من ${minReps} تكرارات`);
+    }
+
+    function rejectOverloadSuggestion(exName) {
+      const step = TRAINING_CYCLE[appState.currentStepIndex];
+      dismissedOverloadSuggestions[`${step.key}_${exName}`] = true;
+      renderWorkoutPage();
+    }
+
+    // =========================================================
+    // 5. RENDER ACTIVE WORKOUT PAGE
+    // =========================================================
+    function renderCycleStrip() {
+      const strip = document.getElementById('cycle-strip');
+      strip.innerHTML = TRAINING_CYCLE.map(s => {
+        const isCurrent = s.stepIndex === appState.currentStepIndex;
+        const shortLabel = s.key.replace('Rest 1', 'Rest').replace('Rest 2', 'Rest');
+        return `
+          <div class="cycle-step ${isCurrent ? 'active' : ''}" onclick="jumpToCycleStep(${s.stepIndex})" title="الانتقال إلى ${s.title}">
+            <span class="step-num">#${s.stepIndex + 1}</span>
+            <span>${shortLabel}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToCycleStep(idx) {
+      appState.currentStepIndex = idx;
+      saveState();
+      renderWorkoutPage();
+    }
+
+    function renderWorkoutPage() {
+      renderCycleStrip();
+      const step = TRAINING_CYCLE[appState.currentStepIndex];
+      const draft = ensureDraftForCurrentStep();
+
+      document.getElementById('cycle-step-badge').textContent = `الدورة #${appState.cycleCount} • الخطوة ${step.stepIndex + 1} من 8`;
+      document.getElementById('active-session-title').textContent = step.title;
+
+      const body = document.getElementById('workout-body');
+
+      if (step.type !== 'strength') {
+        document.getElementById('active-session-subtitle').textContent =
+          step.type === 'boxing'
+            ? 'حصة ملاكمة مستقلة في الدورة التدريبية'
+            : 'يوم استشفاء وراحة عضلية قبل استكمال الدورة';
+        document.getElementById('session-progress-text').textContent = 'جاهز للتسجيل';
+        document.getElementById('session-progress-bar').style.width = '100%';
+
+        const lastNonStrength = getLastLogForSessionKey(step.key);
+
+        body.innerHTML = `
+          <div class="card">
+            <h3 style="margin:0 0 8px;">${step.type === 'boxing' ? '🥊 تسجيل حصة ' + step.key : '🛌 تسجيل يوم الراحة (Rest)'}</h3>
+            <p class="muted" style="margin:0 0 12px;">
+              ${step.type === 'boxing'
+                ? 'سجّل ملاحظاتك أو مدة التمرين لهذه الحصة، ثم اضغط إكمال للانتقال تلقائياً إلى الحصة التالية في الدورة.'
+                : 'سجّل يوم الراحة للانتقال تلقائياً إلى الحصة التالية في الدورة التدريبية.'}
+            </p>
+            ${step.type === 'boxing' ? `
+              <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">مدة / تركيز حصة البوكسينغ (اختياري):</label>
+              <input type="text" value="${escapeAttr(draft.durationOrFocus || '')}" placeholder="مثال: 45 دقيقة جولات سرعة ولياقة" oninput="updateNonStrengthDraft('durationOrFocus', this.value)" style="margin-bottom:10px;" />
+            ` : ''}
+            <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">ملاحظات (اختياري):</label>
+            <textarea rows="2" placeholder="أضف ملاحظة حول طاقتك أو استشفائك..." oninput="updateNonStrengthDraft('notes', this.value)">${escapeHtml(draft.notes || '')}</textarea>
+
+            ${lastNonStrength ? `
+              <div class="prev-perf-box" style="margin-top:10px;">
+                آخر تسجيل لـ <strong>${step.key}</strong> (${formatDateAr(lastNonStrength.date)}):
+                ${lastNonStrength.durationOrFocus ? `<span>${escapeHtml(lastNonStrength.durationOrFocus)}</span>` : ''}
+                ${lastNonStrength.notes ? ` — <em>${escapeHtml(lastNonStrength.notes)}</em>` : ''}
+              </div>
+            ` : ''}
+
+            <div style="margin-top:14px;">
+              <button class="btn-green" style="width:100%; padding:13px;" onclick="completeCurrentSession()">
+                ✅ إكمال ${step.key} والانتقال للحصة التالية
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Strength Session (Upper A, Lower A, Upper B, Lower B)
+      document.getElementById('active-session-subtitle').textContent =
+        `حفظ تلقائي بعد كل مجموعة • مقارنة مستقلة مع آخر ${step.key} فقط`;
+
+      const templates = WORKOUT_TEMPLATES[step.key];
+      let totalSets = 0;
+      let completedSets = 0;
+
+      draft.exercises.forEach(ex => {
+        totalSets += ex.sets.length;
+        completedSets += ex.sets.filter(s => s.completed).length;
+      });
+
+      const pct = totalSets ? Math.round((completedSets / totalSets) * 100) : 0;
+      document.getElementById('session-progress-text').textContent = `${completedSets} / ${totalSets} مجموعة (${pct}%)`;
+      document.getElementById('session-progress-bar').style.width = pct + '%';
+
+      const cardsHtml = draft.exercises.map((ex, exIdx) => {
+        const tpl = templates[exIdx];
+        const prevEx = getPreviousExerciseData(step.key, ex.name);
+        const suggestion = checkDoubleProgression(step.key, tpl, prevEx);
+        const isDismissed = dismissedOverloadSuggestions[`${step.key}_${ex.name}`];
+
+        // Calculate current vs previous volume for this exercise in this specific session type
+        const currVol = ex.sets.reduce((acc, s) => acc + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0);
+        const prevVol = prevEx
+          ? prevEx.sets.reduce((acc, s) => acc + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0)
+          : 0;
+
+        let diffBadge = '';
+        if (prevVol > 0 && currVol > 0) {
+          const diffPct = (((currVol - prevVol) / prevVol) * 100).toFixed(1);
+          if (Number(diffPct) > 0) {
+            diffBadge = `<span class="pill pill-green">📈 +${diffPct}% حجم مقارنة بآخر ${step.key}</span>`;
+          } else if (Number(diffPct) < 0) {
+            diffBadge = `<span class="pill pill-red">📉 ${diffPct}% مقارنة بآخر ${step.key}</span>`;
+          } else {
+            diffBadge = `<span class="pill">⚖️ نفس حجم آخر ${step.key}</span>`;
+          }
+        }
+
+        const setsHtml = ex.sets.map((s, setIdx) => `
+          <div class="set-row ${s.completed ? 'done' : ''}">
+            <div style="font-weight:800; font-size:0.85rem; color:#CBD5E1;">Set ${setIdx + 1}</div>
+            <div class="set-input-wrap">
+              <span>الوزن (kg)</span>
+              <input type="number" step="0.5" min="0" dir="ltr" value="${s.weight}" placeholder="0"
+                oninput="updateSetField(${exIdx}, ${setIdx}, 'weight', this.value)" />
+            </div>
+            <div class="set-input-wrap">
+              <span>التكرارات (${tpl.minReps}–${tpl.maxReps})</span>
+              <input type="number" step="1" min="0" dir="ltr" value="${s.reps}" placeholder="0"
+                oninput="updateSetField(${exIdx}, ${setIdx}, 'reps', this.value)" />
+            </div>
+            <button class="check-btn ${s.completed ? 'completed' : ''}" onclick="toggleSetComplete(${exIdx}, ${setIdx})">
+              ${s.completed ? '✔ تم' : 'إكمال'}
+            </button>
+          </div>
+        `).join('');
+
+        const prevPerfHtml = prevEx
+          ? `<div class="prev-perf-box">
+              <strong>آخر أداء مسجل في ${step.key}:</strong>
+              <span dir="ltr" style="color:#E2E8F0; margin-right:6px;">
+                ${prevEx.sets.map((ps, i) => `Set ${i + 1}: ${ps.weight || 0} kg × ${ps.reps || 0} reps`).join(' | ')}
+              </span>
+            </div>`
+          : `<div class="prev-perf-box">أول مرة تسجّل هذا التمرين ضمن <strong>${step.key}</strong> — سيُحفظ كمرجع للحصة القادمة.</div>`;
+
+        const overloadHtml = (suggestion && !isDismissed)
+          ? `<div class="overload-banner">
+              <div style="font-size:0.84rem;">
+                <strong style="color:#FBBF24;">🚀 اقتراح Double Progression:</strong>
+                أكملت الحد الأعلى (${suggestion.maxReps} تكرارات) في جميع المجموعات بوزن ${suggestion.baseWeight} kg.
+                هل تريد رفع الوزن إلى <strong>${suggestion.suggestedWeight} kg</strong> والبدء من <strong>${suggestion.minReps} تكرارات</strong>؟
+              </div>
+              <div class="flex-gap">
+                <button class="btn-amber" onclick="acceptOverloadSuggestion(${exIdx}, ${suggestion.suggestedWeight}, ${suggestion.minReps})">قبول الزيادة</button>
+                <button class="btn-secondary" style="padding:7px 11px; font-size:0.8rem;" onclick="rejectOverloadSuggestion('${escapeAttr(ex.name)}')">رفض</button>
+              </div>
+            </div>`
+          : '';
+
+        return `
+          <div class="ex-card">
+            <div class="ex-header">
+              <div>
+                <h3 class="ex-title" dir="ltr">${exIdx + 1}. ${escapeHtml(ex.name)}</h3>
+                <div class="flex-gap" style="margin-top:5px;">
+                  <span class="pill">Sets: ${tpl.sets}</span>
+                  <span class="pill">Rep Range: ${tpl.minReps}–${tpl.maxReps}</span>
+                  ${diffBadge}
+                </div>
+              </div>
+              <div class="muted" style="font-size:0.78rem;">Volume: <strong>${currVol} kg</strong></div>
+            </div>
+
+            ${setsHtml}
+            ${overloadHtml}
+            ${prevPerfHtml}
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        ${cardsHtml}
+        <div class="card">
+          <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:6px;">ملاحظات الحصة (اختياري):</label>
+          <textarea rows="2" placeholder="ملاحظاتك حول الأداء أو التركيز في هذه الحصة..." oninput="updateNonStrengthDraft('notes', this.value)">${escapeHtml(draft.notes || '')}</textarea>
+          <button class="btn-green" style="width:100%; padding:14px; font-size:1rem; margin-top:10px;" onclick="completeCurrentSession()">
+            ✅ إنهاء وحفظ حصة ${step.key} والانتقال للتالي في الدورة
+          </button>
+        </div>
+      `;
+    }
+
+    function updateSetField(exIdx, setIdx, field, rawVal) {
+      const draft = ensureDraftForCurrentStep();
+      const val = rawVal === '' ? '' : Number(rawVal);
+      draft.exercises[exIdx].sets[setIdx][field] = val;
+      saveState();
+      // Update progress/volume header smoothly without losing input focus
+      updateHeaderProgressOnly();
+    }
+
+    function updateHeaderProgressOnly() {
+      const step = TRAINING_CYCLE[appState.currentStepIndex];
+      if (step.type !== 'strength') return;
+      const draft = ensureDraftForCurrentStep();
+      let totalSets = 0;
+      let completedSets = 0;
+      draft.exercises.forEach(ex => {
+        totalSets += ex.sets.length;
+        completedSets += ex.sets.filter(s => s.completed).length;
+      });
+      const pct = totalSets ? Math.round((completedSets / totalSets) * 100) : 0;
+      document.getElementById('session-progress-text').textContent = `${completedSets} / ${totalSets} مجموعة (${pct}%)`;
+      document.getElementById('session-progress-bar').style.width = pct + '%';
+    }
+
+    function toggleSetComplete(exIdx, setIdx) {
+      const draft = ensureDraftForCurrentStep();
+      const s = draft.exercises[exIdx].sets[setIdx];
+      s.completed = !s.completed;
+      saveState();
+      renderWorkoutPage();
+      if (s.completed) {
+        startRestTimer(90);
+      }
+    }
+
+    function updateNonStrengthDraft(field, val) {
+      const draft = ensureDraftForCurrentStep();
+      draft[field] = val;
+      saveState();
+    }
+
+    function completeCurrentSession() {
+      const step = TRAINING_CYCLE[appState.currentStepIndex];
+      const draft = ensureDraftForCurrentStep();
+
+      if (step.type === 'strength') {
+        const hasAnyInput = draft.exercises.some(ex =>
+          ex.sets.some(s => (Number(s.weight) > 0 || Number(s.reps) > 0))
+        );
+        if (!hasAnyInput) {
+          alert('يرجى إدخال الوزن أو التكرارات لمجموعة واحدة على الأقل قبل حفظ الحصة.');
+          return;
+        }
+
+        const exercisesCopy = draft.exercises.map(ex => {
+          const cleanSets = ex.sets.map(s => ({
+            weight: Number(s.weight) || 0,
+            reps: Number(s.reps) || 0,
+            completed: Boolean(s.completed)
+          }));
+          const volume = cleanSets.reduce((sum, s) => sum + (s.weight * s.reps), 0);
+          return {
+            name: ex.name,
+            minReps: ex.minReps,
+            maxReps: ex.maxReps,
+            sets: cleanSets,
+            volume
+          };
+        });
+
+        const totalVolume = exercisesCopy.reduce((sum, ex) => sum + ex.volume, 0);
+        const totalSetsCompleted = exercisesCopy.reduce((sum, ex) => sum + ex.sets.filter(s => s.reps > 0).length, 0);
+
+        const logEntry = {
+          id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          sessionKey: step.key,
+          sessionTitle: step.title,
+          type: 'strength',
+          cycleNumber: appState.cycleCount,
+          date: new Date().toISOString(),
+          notes: draft.notes || '',
+          totalVolume,
+          totalSets: totalSetsCompleted,
+          exercises: exercisesCopy
+        };
+
+        appState.logs.push(logEntry);
+      } else {
+        const logEntry = {
+          id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          sessionKey: step.key,
+          sessionTitle: step.title,
+          type: step.type,
+          cycleNumber: appState.cycleCount,
+          date: new Date().toISOString(),
+          durationOrFocus: draft.durationOrFocus || '',
+          notes: draft.notes || ''
+        };
+        appState.logs.push(logEntry);
+      }
+
+      // Clear draft for this completed step so next cycle loads fresh from latest log
+      delete appState.drafts[String(step.stepIndex)];
+
+      // Advance training cycle (1 -> 2 -> ... -> 8 -> 1)
+      if (appState.currentStepIndex === TRAINING_CYCLE.length - 1) {
+        appState.currentStepIndex = 0;
+        appState.cycleCount += 1;
+      } else {
+        appState.currentStepIndex += 1;
+      }
+
       stopRestTimer();
-      timeLeft = seconds;
-      updateTimerDisplay();
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        updateTimerDisplay();
-        if (timeLeft <= 0) {
+      saveState();
+      renderWorkoutPage();
+      const nextStep = TRAINING_CYCLE[appState.currentStepIndex];
+      showToast(`تم حفظ ${step.key}! الحصة القادمة: ${nextStep.key}`);
+    }
+
+    // =========================================================
+    // 6. REST TIMER BETWEEN SETS
+    // =========================================================
+    function startRestTimer(seconds = 90) {
+      stopRestTimer();
+      restSecondsRemaining = seconds;
+      updateRestDisplay();
+      document.getElementById('rest-bar').style.display = 'flex';
+      restTimerInterval = setInterval(() => {
+        restSecondsRemaining--;
+        updateRestDisplay();
+        if (restSecondsRemaining <= 0) {
           stopRestTimer();
-          alert('⏰ انتهت فترة الراحة! ادخل لتلعب المجموعة التالية يا وحش 💪');
+          showToast('⏱️ انتهت فترة الراحة! ابدأ المجموعة التالية');
         }
       }, 1000);
     }
 
+    function adjustRestTimer(delta) {
+      restSecondsRemaining = Math.max(5, restSecondsRemaining + delta);
+      updateRestDisplay();
+    }
+
+    function updateRestDisplay() {
+      const m = String(Math.floor(restSecondsRemaining / 60)).padStart(2, '0');
+      const s = String(restSecondsRemaining % 60).padStart(2, '0');
+      document.getElementById('rest-time-display').textContent = `${m}:${s}`;
+    }
+
     function stopRestTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
+      if (restTimerInterval) {
+        clearInterval(restTimerInterval);
+        restTimerInterval = null;
       }
-      timeLeft = 180;
-      updateTimerDisplay();
+      document.getElementById('rest-bar').style.display = 'none';
     }
 
-    function updateTimerDisplay() {
-      const minutes = Math.floor(timeLeft / 60);
-      const seconds = timeLeft % 60;
-      const displayString = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-      const clockEl = document.getElementById('timer-clock');
-      if (clockEl) clockEl.innerText = displayString;
+    // =========================================================
+    // 7. CYCLE OVERVIEW PAGE
+    // =========================================================
+    function renderCyclePage() {
+      const box = document.getElementById('cycle-full-list');
+      box.innerHTML = TRAINING_CYCLE.map(step => {
+        const isCurr = step.stepIndex === appState.currentStepIndex;
+        const countDone = getLogsForSessionKey(step.key).length;
+        const exList = step.type === 'strength'
+          ? `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
+              ${WORKOUT_TEMPLATES[step.key].map(e => `<span class="pill" dir="ltr">${e.name} (${e.sets}×${e.minReps}-${e.maxReps})</span>`).join('')}
+            </div>`
+          : '';
+        return `
+          <div class="ex-card" style="border-color:${isCurr ? 'var(--primary)' : 'var(--border)'};">
+            <div class="flex-between">
+              <div>
+                <span class="pill ${isCurr ? 'pill-green' : ''}">الخطوة ${step.stepIndex + 1} ${isCurr ? '• الحصة الحالية' : ''}</span>
+                <strong style="font-size:1.05rem; margin-right:6px;">${step.title}</strong>
+              </div>
+              <div class="flex-gap">
+                <span class="muted">مرات الإكمال: <strong>${countDone}</strong></span>
+                <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="jumpToCycleStep(${step.stepIndex}); switchTab('workout');">فتح الحصة</button>
+              </div>
+            </div>
+            ${exList}
+          </div>
+        `;
+      }).join('');
     }
 
-    // Food Search Filter Function
-    let allFoodOptions = [];
-    window.addEventListener('DOMContentLoaded', () => {
-      const select = document.getElementById('food-item');
-      if (select) {
-        for (let opt of select.options) {
-          allFoodOptions.push({
-            value: opt.value,
-            text: opt.text,
-            p: opt.getAttribute('data-p'),
-            c: opt.getAttribute('data-c'),
-            f: opt.getAttribute('data-f'),
-            cal: opt.getAttribute('data-cal'),
-            group: opt.parentElement.label
-          });
+    // =========================================================
+    // 8. ANALYTICS PAGE (ISOLATED PER SESSION TYPE)
+    // =========================================================
+    function renderAnalyticsPage() {
+      const strengthKeys = ['Upper A', 'Lower A', 'Upper B', 'Lower B'];
+      const tabsEl = document.getElementById('analytics-session-tabs');
+      tabsEl.innerHTML = strengthKeys.map(k => `
+        <button class="nav-btn ${analyticsSelectedKey === k ? 'active' : ''}" onclick="analyticsSelectedKey='${k}'; renderAnalyticsPage();">${k}</button>
+      `).join('');
+
+      const sessionLogs = getLogsForSessionKey(analyticsSelectedKey);
+      const totalSessions = sessionLogs.length;
+      const totalSets = sessionLogs.reduce((acc, l) => acc + (Number(l.totalSets) || 0), 0);
+      const totalVolume = sessionLogs.reduce((acc, l) => acc + (Number(l.totalVolume) || 0), 0);
+
+      let lastVsPrevText = 'لا توجد مقارنة كافية';
+      let lastVsPrevColor = 'var(--muted)';
+      if (sessionLogs.length >= 2) {
+        const last = sessionLogs[sessionLogs.length - 1];
+        const prev = sessionLogs[sessionLogs.length - 2];
+        if (prev.totalVolume > 0) {
+          const pct = (((last.totalVolume - prev.totalVolume) / prev.totalVolume) * 100).toFixed(1);
+          lastVsPrevText = (Number(pct) >= 0 ? '+' : '') + pct + '%';
+          lastVsPrevColor = Number(pct) >= 0 ? 'var(--green)' : 'var(--accent)';
         }
       }
-    });
 
-    function filterFoodList() {
-      const query = document.getElementById('food-search-input').value.toLowerCase().trim();
-      const select = document.getElementById('food-item');
-      select.innerHTML = '';
+      document.getElementById('analytics-summary-grid').innerHTML = `
+        <div class="stat-box">
+          <div class="stat-label">حصص ${analyticsSelectedKey} المكتملة</div>
+          <div class="stat-val" style="color:#60A5FA;">${totalSessions}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">إجمالي المجموعات المنجزة</div>
+          <div class="stat-val" style="color:#34D399;">${totalSets}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">إجمالي حجم التدريب (Volume)</div>
+          <div class="stat-val" style="color:#FBBF24;">${totalVolume.toLocaleString()} kg</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">آخر حصة vs السابقة (${analyticsSelectedKey})</div>
+          <div class="stat-val" style="color:${lastVsPrevColor};">${lastVsPrevText}</div>
+        </div>
+      `;
 
-      let groups = {};
-      allFoodOptions.forEach(item => {
-        if (item.text.toLowerCase().includes(query) || item.value.toLowerCase().includes(query)) {
-          if (!groups[item.group]) groups[item.group] = [];
-          groups[item.group].push(item);
+      const exSelect = document.getElementById('analytics-exercise-select');
+      const exercises = WORKOUT_TEMPLATES[analyticsSelectedKey] || [];
+      exSelect.innerHTML = exercises.map(e => `<option value="${escapeAttr(e.name)}">${e.name} (${e.sets} sets × ${e.minReps}-${e.maxReps} reps)</option>`).join('');
+
+      renderAnalyticsExerciseDetails();
+    }
+
+    function renderAnalyticsExerciseDetails() {
+      const exName = document.getElementById('analytics-exercise-select').value;
+      const box = document.getElementById('analytics-exercise-details');
+      const sessionLogs = getLogsForSessionKey(analyticsSelectedKey);
+
+      const historyPoints = [];
+      sessionLogs.forEach(log => {
+        const found = (log.exercises || []).find(e => e.name === exName);
+        if (found) {
+          const maxWeight = Math.max(...found.sets.map(s => Number(s.weight) || 0), 0);
+          const totalReps = found.sets.reduce((acc, s) => acc + (Number(s.reps) || 0), 0);
+          historyPoints.push({
+            date: log.date,
+            cycleNumber: log.cycleNumber,
+            maxWeight,
+            totalReps,
+            volume: found.volume || 0,
+            sets: found.sets
+          });
         }
       });
 
-      for (let gName in groups) {
-        let optgroup = document.createElement('optgroup');
-        optgroup.label = gName;
-        groups[gName].forEach(item => {
-          let opt = document.createElement('option');
-          opt.value = item.value;
-          opt.innerText = item.text;
-          opt.setAttribute('data-p', item.p);
-          opt.setAttribute('data-c', item.c);
-          opt.setAttribute('data-f', item.f);
-          opt.setAttribute('data-cal', item.cal);
-          optgroup.appendChild(opt);
+      if (!historyPoints.length) {
+        box.innerHTML = `<div class="prev-perf-box" style="text-align:center;">لا توجد بيانات مسجلة بعد لتمرين <strong>${escapeHtml(exName)}</strong> ضمن حصة <strong>${analyticsSelectedKey}</strong>.</div>`;
+        return;
+      }
+
+      const maxVol = Math.max(...historyPoints.map(p => p.volume), 1);
+      const barsHtml = historyPoints.slice(-8).map((pt, idx) => {
+        const hPct = Math.max(8, Math.round((pt.volume / maxVol) * 100));
+        return `
+          <div class="bar-item">
+            <span style="font-size:0.7rem; color:#93C5FD; font-weight:700;">${pt.maxWeight}kg</span>
+            <div class="bar-col" style="height:${hPct}%;" title="Volume: ${pt.volume} kg | Reps: ${pt.totalReps}"></div>
+            <span style="font-size:0.68rem; color:var(--muted);">#${idx + 1}</span>
+          </div>
+        `;
+      }).join('');
+
+      const rowsHtml = [...historyPoints].reverse().map(pt => `
+        <div class="prev-perf-box" style="margin-top:8px;">
+          <div class="flex-between">
+            <strong style="color:#F8FAFC;">${formatDateAr(pt.date)}</strong>
+            <div class="flex-gap">
+              <span class="pill pill-green">أعلى وزن: ${pt.maxWeight} kg</span>
+              <span class="pill">مجموع التكرارات: ${pt.totalReps}</span>
+              <span class="pill pill-amber">Volume: ${pt.volume} kg</span>
+            </div>
+          </div>
+          <div dir="ltr" style="margin-top:6px; color:#CBD5E1;">
+            ${pt.sets.map((s, i) => `Set ${i + 1}: ${s.weight} kg × ${s.reps} reps`).join(' | ')}
+          </div>
+        </div>
+      `).join('');
+
+      box.innerHTML = `
+        <div style="margin-bottom:10px;">
+          <div class="muted" style="margin-bottom:6px;">رسم بياني لتطور الأداء وحجم التدريب لتمرين <strong dir="ltr">${escapeHtml(exName)}</strong> في <strong>${analyticsSelectedKey}</strong>:</div>
+          <div class="chart-wrap">${barsHtml}</div>
+        </div>
+        <div>
+          <strong style="font-size:0.9rem;">السجل التاريخي للتمرين داخل ${analyticsSelectedKey}:</strong>
+          ${rowsHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 9. HISTORY PAGE & EDITING PAST SESSIONS
+    // =========================================================
+    function renderHistoryPage() {
+      const filters = ['ALL', 'Upper A', 'Lower A', 'Upper B', 'Lower B', 'Boxing A', 'Boxing B', 'Rest 1', 'Rest 2'];
+      document.getElementById('history-filter-tabs').innerHTML = filters.map(f => `
+        <button class="nav-btn ${historyFilterKey === f ? 'active' : ''}" onclick="historyFilterKey='${f}'; renderHistoryPage();">
+          ${f === 'ALL' ? 'الكل' : f}
+        </button>
+      `).join('');
+
+      const filtered = [...appState.logs]
+        .filter(l => historyFilterKey === 'ALL' || l.sessionKey === historyFilterKey)
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      const listEl = document.getElementById('history-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="prev-perf-box" style="text-align:center;">لا توجد سجلات محفوظة في هذا القسم بعد.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(log => {
+        if (log.type !== 'strength') {
+          return `
+            <div class="ex-card">
+              <div class="flex-between">
+                <div>
+                  <span class="pill">${log.sessionKey}</span>
+                  <span class="muted" style="margin-right:6px;">${formatDateAr(log.date)}</span>
+                </div>
+                <span class="pill pill-green">مكتملة</span>
+              </div>
+              ${log.durationOrFocus ? `<div style="margin-top:6px;">${escapeHtml(log.durationOrFocus)}</div>` : ''}
+              ${log.notes ? `<div class="muted" style="margin-top:4px;">${escapeHtml(log.notes)}</div>` : ''}
+            </div>
+          `;
+        }
+
+        const exSummary = (log.exercises || []).map(ex => `
+          <div style="padding:6px 0; border-bottom:1px solid #1A233A; font-size:0.83rem;">
+            <strong dir="ltr" style="color:#93C5FD;">${escapeHtml(ex.name)}:</strong>
+            <span dir="ltr" style="color:#E2E8F0; margin-right:6px;">
+              ${ex.sets.map((s, idx) => `S${idx + 1}: ${s.weight}kg×${s.reps}`).join(' | ')}
+            </span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="ex-card">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <div>
+                <span class="pill pill-amber">${log.sessionKey}</span>
+                <span class="muted" style="margin-right:6px;">${formatDateAr(log.date)}</span>
+              </div>
+              <div class="flex-gap">
+                <span class="pill">Volume: ${log.totalVolume} kg</span>
+                <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="openEditSessionModal('${log.id}')">✏️ تعديل السجل</button>
+              </div>
+            </div>
+            ${exSummary}
+            ${log.notes ? `<div class="muted" style="margin-top:8px;">📝 ${escapeHtml(log.notes)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openEditSessionModal(logId) {
+      const log = appState.logs.find(l => l.id === logId);
+      if (!log || log.type !== 'strength') return;
+
+      document.getElementById('edit-modal-title').textContent = `تعديل سجل ${log.sessionKey} (${formatDateAr(log.date)})`;
+      const body = document.getElementById('edit-modal-body');
+
+      body.innerHTML = log.exercises.map((ex, exIdx) => `
+        <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+          <div style="font-weight:800; color:#60A5FA; margin-bottom:6px;" dir="ltr">${escapeHtml(ex.name)}</div>
+          ${ex.sets.map((s, setIdx) => `
+            <div class="set-row" style="grid-template-columns: 60px 1fr 1fr;">
+              <span style="font-size:0.8rem;">Set ${setIdx + 1}</span>
+              <div class="set-input-wrap">
+                <span>kg</span>
+                <input type="number" step="0.5" id="edit-w-${exIdx}-${setIdx}" value="${s.weight}" />
+              </div>
+              <div class="set-input-wrap">
+                <span>reps</span>
+                <input type="number" step="1" id="edit-r-${exIdx}-${setIdx}" value="${s.reps}" />
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('') + `
+        <div class="flex-gap" style="justify-content:flex-end;">
+          <button class="btn-secondary" onclick="closeEditModal()">إلغاء</button>
+          <button class="btn-primary" onclick="saveEditedSession('${log.id}')">حفظ التعديلات</button>
+        </div>
+      `;
+
+      document.getElementById('edit-modal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.remove('open');
+    }
+
+    function saveEditedSession(logId) {
+      const log = appState.logs.find(l => l.id === logId);
+      if (!log) return;
+
+      log.exercises.forEach((ex, exIdx) => {
+        ex.sets.forEach((s, setIdx) => {
+          const wEl = document.getElementById(`edit-w-${exIdx}-${setIdx}`);
+          const rEl = document.getElementById(`edit-r-${exIdx}-${setIdx}`);
+          if (wEl) s.weight = Number(wEl.value) || 0;
+          if (rEl) s.reps = Number(rEl.value) || 0;
         });
-        select.appendChild(optgroup);
-      }
-    }
-
-    // Smart Flexible Name Matching Helper
-    function cleanName(str) {
-      if (!str) return '';
-      return str.toLowerCase()
-        .replace(/\(.*\)/g, '')
-        .replace(/[^a-z0-9أ-ي]/g, '')
-        .trim();
-    }
-
-    function isSameExercise(name1, name2) {
-      if (name1 === name2) return true;
-      let c1 = cleanName(name1);
-      let c2 = cleanName(name2);
-      if (!c1 || !c2) return false;
-      return c1.includes(c2) || c2.includes(c1);
-    }
-
-    // Structured Exercises Map (Grouped into Categories inside the single dropdown)
-    const groupedExercisesMap = {
-      'صدر': {
-        '⬆️ الصدر العلوي': [
-          'Incline Dumbbell Press (إنكلاين دبل بريس)',
-          'Incline Barbell Press (بنش علوي بالبار)',
-          'Incline Cable Fly (فلاي كابل علوي)'
-        ],
-        '➡️ الصدر الأوسط / المستوي': [
-          'Bench Press (بنش بريس)',
-          'Flat Dumbbell Press (بنش بريس مستوي بالدمبل)',
-          'Chest Press Machine (جهاز ضغط الصدر)'
-        ],
-        '⬇️ الصدر السفلي / المتوازي': [
-          'Dips (متوازي)',
-          'Decline Bench Press (بنش مقلوب سفلي)'
-        ]
-      },
-      'ظهر': {
-        '🦅 اللاتس وعرض الظهر': [
-          'Lat Pulldown / Pull Up (سحب عالي / بول أب)',
-          'Single Arm Lat Pulldown (سحب عالي بيد واحدة)',
-          'Lat Pulldown Wide Grip (سحب عالي بالمسطرة واسع)'
-        ],
-        '🐟 السمكة ووسط الظهر': [
-          'Barbell Row (تجديف بار طويل)',
-          'Dumbbell Row (منشار)',
-          'Seated Cable Row (سحب أرضي كابل للوسط)'
-        ],
-        '🔺 الترابيس': [
-          'Barbell Shrugs (ترابيس بالبار)',
-          'Dumbbell Shrugs (ترابيس بالدمبل)'
-        ],
-        '🛡️ أسفل الظهر': [
-          'Hyperextensions (هايبر إكستنشن لأسفل الظهر)',
-          'Deadlift (ديدليفت)'
-        ]
-      },
-      'أرجل': {
-        '🦵 الفخذ الأمامي (Quads)': [
-          'Squat (سكوات)',
-          'Leg Press (ليج بريس للأرجل)',
-          'Leg Extension / Chair (تمرين الرجل فوق الكرسي)'
-        ],
-        '🍖 الفخذ الخلفي (Hamstrings)': [
-          'Hamstring Curl (فخذ خلفي بالكابل أو الجهاز)',
-          'Romanian Deadlift (ديدليفت روماني للبار الطويل أو الدمبل)'
-        ],
-        '🍑 الكلوتس والأرجل الخلفية': [
-          'Glutes Kickback / Thrust (تمرين الكلوتس والأرجل الخلفية)'
-        ],
-        '🐄 السمانة (Calves)': [
-          'Calf Raises (السمانة)'
-        ]
-      },
-      'أكتاف': {
-        '🌐 الأكتاف الأمامية والجانبية': [
-          'Overhead Press (ضغط أكتاف)',
-          'Lateral Raise (رفرفة جانبي)',
-          'Dumbbell Shoulder Press (ضغط أكتاف بالدمبل)'
-        ],
-        '🔙 الأكتاف الخلفية': [
-          'Rear Delt Fly (خلفي)',
-          'Face Pull (سحب الوجه بالكابل)'
-        ]
-      },
-      'بايسبس': {
-        '💪 البايسبس العادي والأمام': [
-          'Biceps Curl (بايسبس الكف نحو الأمام)',
-          'Barbell Biceps Curl (بايسبس بالبار)'
-        ],
-        '🔨 الهمر (Hammer)': [
-          'Hammer Curl (هامر كيرل - اليد في الأمام)'
-        ],
-        '🪑 عزل وكرسي الجيم': [
-          'Behind Back / Underhand Curl (بايسبس اليد خلف الظهر)'
-        ]
-      },
-      'ترايسبس': {
-        '⚡ الترايسبس بالكابل': [
-          'Triceps Pushdown (ترايسبس كابل)'
-        ],
-        '🔥 فوق الرأس والديبس': [
-          'Overhead Barbell/Dumbbell Extension (بار فوق الرأس)',
-          'Triceps Dips / Close Grip (ترايسبس إضافي / ضيق)'
-        ]
-      },
-      'ترابيس': {
-        '🔺 الترابيس العلوية': [
-          'Barbell Shrugs (ترابيس بالبار - بين العنق والظهر)',
-          'Dumbbell Shrugs (ترابيس بالدمبل)'
-        ]
-      },
-      'سواعد': {
-        '✊ السواعد والقبضة': [
-          'Forearm Cable Pull (سحب الساعد من الأعلى)',
-          'Barbell Wrist Curl (تمرين بار لاستهداف خلف الساعد)',
-          'Dead Hang / Bar Hold (التمسك بالبار لأطول وقت ممكن)'
-        ]
-      }
-    };
-
-    function updateExerciseDropdown() {
-      try {
-        const muscle = document.getElementById('muscle-group').value;
-        const exerciseSelect = document.getElementById('exercise-name');
-        if (!exerciseSelect) return;
-        exerciseSelect.innerHTML = '';
-
-        const categories = groupedExercisesMap[muscle] || {};
-        for (let catName in categories) {
-          const optgroup = document.createElement('optgroup');
-          optgroup.label = catName;
-          
-          categories[catName].forEach(ex => {
-            const opt = document.createElement('option');
-            opt.value = ex;
-            opt.innerText = ex;
-            optgroup.appendChild(opt);
-          });
-          exerciseSelect.appendChild(optgroup);
-        }
-
-        loadPreviousSetData();
-
-        if (muscle === 'أرجل' || muscle === 'ظهر' || muscle === 'صدر') {
-          startRestTimer(180);
-        } else if (muscle === 'أكتاف') {
-          startRestTimer(120);
-        } else {
-          startRestTimer(90);
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    function loadPreviousSetData() {
-      try {
-        const exName = document.getElementById('exercise-name')?.value;
-        if (!exName) return;
-        
-        let logs = JSON.parse(localStorage.getItem('scorpion_logs') || localStorage.getItem('smayka_logs') || '[]');
-        const matchedLogs = logs.filter(l => isSameExercise(l.exName, exName));
-        
-        for (let i = 1; i <= 4; i++) {
-          const wEl = document.getElementById(`s${i}-w`);
-          const rEl = document.getElementById(`s${i}-r`);
-          if (wEl) wEl.value = '';
-          if (rEl) rEl.value = '';
-        }
-
-        if (matchedLogs.length > 0) {
-          const lastRecord = matchedLogs[matchedLogs.length - 1];
-          if (lastRecord && lastRecord.sets) {
-            for (let i = 0; i < 4; i++) {
-              if (lastRecord.sets[i]) {
-                const wEl = document.getElementById(`s${i+1}-w`);
-                const rEl = document.getElementById(`s${i+1}-r`);
-                if (wEl && lastRecord.sets[i].weight > 0) wEl.value = lastRecord.sets[i].weight;
-                if (rEl && lastRecord.sets[i].reps > 0) rEl.value = lastRecord.sets[i].reps;
-              }
-            }
-          }
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    function filterChartExerciseOptions() {
-      try {
-        const filterGroup = document.getElementById('chart-muscle-filter')?.value;
-        const select = document.getElementById('chart-exercise-select');
-        if (!select) return;
-        select.innerHTML = '';
-
-        let list = [];
-        if (filterGroup === 'جميع العضلات') {
-          for (let m in groupedExercisesMap) {
-            for (let cat in groupedExercisesMap[m]) {
-              list.push(...groupedExercisesMap[m][cat]);
-            }
-          }
-        } else {
-          const cats = groupedExercisesMap[filterGroup] || {};
-          for (let cat in cats) {
-            list.push(...cats[cat]);
-          }
-        }
-
-        let logs = JSON.parse(localStorage.getItem('scorpion_logs') || localStorage.getItem('smayka_logs') || '[]');
-        logs.forEach(l => {
-          if (l.exName && !list.includes(l.exName)) list.push(l.exName);
-        });
-
-        list.forEach(ex => {
-          const opt = document.createElement('option');
-          opt.value = ex;
-          opt.innerText = ex;
-          select.appendChild(opt);
-        });
-        renderWorkoutChart();
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    // Workout Handler
-    function saveWorkout() {
-      try {
-        const exName = document.getElementById('exercise-name').value;
-        const muscle = document.getElementById('muscle-group').value;
-        const date = new Date().toLocaleDateString('ar-MA');
-
-        let sets = [];
-        for (let i = 1; i <= 4; i++) {
-          const w = document.getElementById(`s${i}-w`).value || 0;
-          const r = document.getElementById(`s${i}-r`).value || 0;
-          sets.push({ weight: parseFloat(w), reps: parseInt(r) });
-        }
-
-        const entry = { id: Date.now(), date, muscle, exName, sets };
-        
-        let logs = JSON.parse(localStorage.getItem('scorpion_logs') || localStorage.getItem('smayka_logs') || '[]');
-        logs.push(entry);
-        
-        localStorage.setItem('scorpion_logs', JSON.stringify(logs));
-        localStorage.setItem('smayka_logs', JSON.stringify(logs));
-
-        alert('تم حفظ التمرين في الأرشيف والمبيان بنجاح! 💪🦂');
-        populateArchiveExerciseDropdown();
-        loadAllArchives();
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    // Edit Workout Item Action
-    function editWorkoutItem(id) {
-      try {
-        let logs = JSON.parse(localStorage.getItem('scorpion_logs') || localStorage.getItem('smayka_logs') || '[]');
-        const item = logs.find(l => l.id === id);
-        if (!item) return;
-
-        for (let i = 0; i < 4; i++) {
-          let currentW = item.sets[i]?.weight || 0;
-          let currentR = item.sets[i]?.reps || 0;
-          
-          let newW = prompt(`تعديل الجلسة ${i+1} لتمرين (${item.exName})\nأدخل الوزن (كغ):`, currentW);
-          if (newW === null) return;
-          
-          let newR = prompt(`تعديل الجلسة ${i+1} لتمرين (${item.exName})\nأدخل التكرارات:`, currentR);
-          if (newR === null) return;
-
-          if (!item.sets[i]) item.sets[i] = {};
-          item.sets[i].weight = parseFloat(newW) || 0;
-          item.sets[i].reps = parseInt(newR) || 0;
-        }
-
-        localStorage.setItem('scorpion_logs', JSON.stringify(logs));
-        localStorage.setItem('smayka_logs', JSON.stringify(logs));
-        alert('تم تعديل السجل بنجاح! ✏️');
-        loadAllArchives();
-        renderWorkoutChart();
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    // Delete Item Actions
-    function deleteWorkoutItem(id) {
-      if (confirm('هل أنت متأكد من حذف هذا السجل الخاطئ؟')) {
-        let logs = JSON.parse(localStorage.getItem('scorpion_logs') || localStorage.getItem('smayka_logs') || '[]');
-        logs = logs.filter(l => l.id !== id);
-        localStorage.setItem('scorpion_logs', JSON.stringify(logs));
-        localStorage.setItem('smayka_logs', JSON.stringify(logs));
-        loadAllArchives();
-        renderWorkoutChart();
-      }
-    }
-
-    function deleteNutritionItem(index) {
-      if (confirm('هل أنت متأكد من حذف هذا السجل الخاطئ؟')) {
-        let nutritionLogs = JSON.parse(localStorage.getItem('scorpion_nutrition_logs') || '[]');
-        nutritionLogs.splice(index, 1);
-        localStorage.setItem('scorpion_nutrition_logs', JSON.stringify(nutritionLogs));
-        loadAllArchives();
-      }
-    }
-
-    function deleteWeightItem(index) {
-      if (confirm('هل أنت متأكد من حذف هذا السجل الخاطئ؟')) {
-        let weights = JSON.parse(localStorage.getItem('scorpion_weights') || '[]');
-        weights.splice(index, 1);
-        localStorage.setItem('scorpion_weights', JSON.stringify(weights));
-        loadAllArchives();
-        renderWeightChart();
-      }
-    }
-
-    // Nutrition & Macros Logic
-    let totalP = 0, totalC = 0, totalF = 0, totalCal = 0;
-    
-    function addFood() {
-      const select = document.getElementById('food-item');
-      if (!select || select.options.length === 0) return alert('الرجاء اختيار مادة غذائية صحيحة');
-      const opt = select.options[select.selectedIndex];
-      const weight = parseFloat(document.getElementById('food-weight').value) || 0;
-
-      if (weight <= 0) return alert('يرجى إدخال كمية صحيحة بالجرام');
-
-      const ratio = weight / 100;
-      totalP += parseFloat(opt.dataset.p) * ratio;
-      totalC += parseFloat(opt.dataset.c) * ratio;
-      totalF += parseFloat(opt.dataset.f) * ratio;
-      totalCal += parseFloat(opt.dataset.cal) * ratio;
-
-      document.getElementById('total-p').innerText = totalP.toFixed(1);
-      document.getElementById('total-c').innerText = totalC.toFixed(1);
-      document.getElementById('total-f').innerText = totalF.toFixed(1);
-      document.getElementById('total-cal').innerText = totalCal.toFixed(0);
-
-      renderMacrosChart();
-      updateAIFoodCoach();
-    }
-
-    function updateAIFoodCoach() {
-      const aiFoodBox = document.getElementById('ai-food-analysis');
-      if (!aiFoodBox) return;
-      if (totalCal === 0) {
-        aiFoodBox.innerHTML = '🤖 <b>تحليل المدرب الآلي:</b> لم تقم بإضافة أي طعام بعد اليوم.';
-      } else if (totalCal < 2000) {
-        aiFoodBox.innerHTML = `⚠️ <b>تنبيه المدرب الآلي:</b> مجموع سعراتك الحالي هو <b>${totalCal.toFixed(0)} Kcal</b> والبروتين <b>${totalP.toFixed(1)}غ</b>. هذه الكمية <b>قليلة جداً</b> مقارنة باحتياج البناء العضلي (الضخامة). حاول زيادة الوجبات!`;
-      } else if (totalCal >= 2000 && totalCal <= 3200) {
-        aiFoodBox.innerHTML = `🔥 <b>تحليل مميز من المدرب الآلي:</b> ممتاز جداً! سعراتك (${totalCal.toFixed(0)} Kcal) وبروتينك (${totalP.toFixed(1)}غ) متوازنة ومتاحة بشكل رائع لتغذية عضلاتك ودعم نموها. استمر! 💪`;
-      } else {
-        aiFoodBox.innerHTML = `🚀 <b>سعرات عالية جداً:</b> مجموعك وصل إلى <b>${totalCal.toFixed(0)} Kcal</b>. أنت في مرحلة فائض سعرات قوي جداً (Bulking قوية)، راقب وزنك الشهري لضمان عدم زيادة الدهون كثيراً!`;
-      }
-    }
-
-    function saveDailyMacros() {
-      if (totalCal <= 0) return alert('أضف أطعمة أولاً قبل الحفظ في الأرشيف!');
-      const date = new Date().toLocaleDateString('ar-MA');
-      const entry = { date, p: totalP.toFixed(1), c: totalC.toFixed(1), f: totalF.toFixed(1), cal: totalCal.toFixed(0) };
-      
-      let nutritionLogs = JSON.parse(localStorage.getItem('scorpion_nutrition_logs') || '[]');
-      nutritionLogs.push(entry);
-      localStorage.setItem('scorpion_nutrition_logs', JSON.stringify(nutritionLogs));
-
-      alert('تم حفظ يوميات الوجبة والماكروز في الأرشيف بنجاح! 🥗');
-      loadAllArchives();
-    }
-
-    function resetMacros() {
-      totalP = 0; totalC = 0; totalF = 0; totalCal = 0;
-      document.getElementById('total-p').innerText = '0';
-      document.getElementById('total-c').innerText = '0';
-      document.getElementById('total-f').innerText = '0';
-      document.getElementById('total-cal').innerText = '0';
-      renderMacrosChart();
-      updateAIFoodCoach();
-    }
-
-    let macrosChartInstance = null;
-    function renderMacrosChart() {
-      const canvasEl = document.getElementById('macrosChart');
-      if (!canvasEl) return;
-      const ctx = canvasEl.getContext('2d');
-      if (macrosChartInstance) macrosChartInstance.destroy();
-
-      macrosChartInstance = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: ['بروتين (غ)', 'كاربوهيدرات (غ)', 'دهون (غ)'],
-          datasets: [{
-            data: [totalP, totalC, totalF],
-            backgroundColor: ['#FF3038', '#2196F3', '#FF9800'],
-            borderWidth: 1
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: { legend: { labels: { color: '#fff' } } }
-        }
+        ex.volume = ex.sets.reduce((sum, s) => sum + (s.weight * s.reps), 0);
       });
+
+      log.totalVolume = log.exercises.reduce((sum, ex) => sum + ex.volume, 0);
+      log.totalSets = log.exercises.reduce((sum, ex) => sum + ex.sets.filter(s => s.reps > 0).length, 0);
+
+      saveState();
+      closeEditModal();
+      renderHistoryPage();
+      renderWorkoutPage();
+      showToast('تم تحديث السجل بنجاح');
     }
 
-    function saveBodyWeight() {
-      const wInput = document.getElementById('body-weight-input');
-      const w = parseFloat(wInput?.value);
-      if (!w) return alert('أدخل وزناً صحيحاً');
-      const date = new Date().toLocaleDateString('ar-MA', { year: 'numeric', month: 'long' });
-      let weights = JSON.parse(localStorage.getItem('scorpion_weights') || '[]');
-      weights.push({ date, weight: w });
-      localStorage.setItem('scorpion_weights', JSON.stringify(weights));
-      alert('تم حفظ الوزن الشهري في الأرشيف والمبيان! ⚖️');
-      renderWeightChart();
-      loadAllArchives();
+    // =========================================================
+    // 10. BACKUP EXPORT / IMPORT & NAVIGATION
+    // =========================================================
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gym-workout-tracker-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
     }
 
-    function populateArchiveExerciseDropdown() {
-      try {
-        let logs = JSON.parse(localStorage.getItem('scorpion_logs') || localStorage.getItem('smayka_logs') || '[]');
-        const select = document.getElementById('archive-exercise-select');
-        if (!select) return;
-        
-        const currentSelected = select.value;
-        select.innerHTML = '<option value="ALL">عرض كل التمارين المحفوظة</option>';
-
-        let uniqueExercises = [...new Set(logs.map(l => l.exName).filter(Boolean))];
-        uniqueExercises.forEach(ex => {
-          let opt = document.createElement('option');
-          opt.value = ex;
-          opt.innerText = ex;
-          select.appendChild(opt);
-        });
-
-        if (currentSelected) select.value = currentSelected;
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    function loadAllArchives() {
-      try {
-        let logs = JSON.parse(localStorage.getItem('scorpion_logs') || localStorage.getItem('smayka_logs') || '[]');
-        const workoutContainer = document.getElementById('history-list-workouts');
-        const selectedEx = document.getElementById('archive-exercise-select')?.value || 'ALL';
-
-        const filteredLogs = logs.filter(l => {
-          if (!l || !l.exName) return false;
-          if (selectedEx === 'ALL') return true;
-          return isSameExercise(l.exName, selectedEx);
-        });
-
-        if (workoutContainer) {
-          if (!filteredLogs || filteredLogs.length === 0) {
-            workoutContainer.innerHTML = '<p style="color:var(--text-muted);">لا توجد سجلات لهذا التمرين في الأرشيف.</p>';
-          } else {
-            workoutContainer.innerHTML = filteredLogs.slice().reverse().map(l => {
-              const setsArr = l.sets || [];
-              return `
-                <div class="history-item">
-                  <div>
-                    <b>🗓️ ${l.date || 'تاريخ'} | <span style="color:var(--accent-red);">${l.exName || 'تمرين'}</span></b>
-                    <div style="font-size:0.75rem; color:#2196F3;">العضلة: ${l.muscle || ''}</div>
-                    <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">
-                      ج1: ${setsArr[0]?.weight || 0}كغ (${setsArr[0]?.reps || 0}) |
-                      ج2: ${setsArr[1]?.weight || 0}كغ (${setsArr[1]?.reps || 0}) |
-                      ج3: ${setsArr[2]?.weight || 0}كغ (${setsArr[2]?.reps || 0}) |
-                      ج4: ${setsArr[3]?.weight || 0}كغ (${setsArr[3]?.reps || 0})
-                    </div>
-                  </div>
-                  <div class="action-btns">
-                    <button class="btn-edit-item" onclick="editWorkoutItem(${l.id || 0})">تعديل ✏️</button>
-                    <button class="btn-delete-item" onclick="deleteWorkoutItem(${l.id || 0})">حذف 🗑️</button>
-                  </div>
-                </div>
-              `;
-            }).join('');
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.logs)) {
+            appState = {
+              currentStepIndex: Number(parsed.currentStepIndex) || 0,
+              cycleCount: Number(parsed.cycleCount) || 1,
+              drafts: parsed.drafts || {},
+              logs: parsed.logs
+            };
+            saveState();
+            renderWorkoutPage();
+            renderHistoryPage();
+            showToast('تم استيراد النسخة الاحتياطية بنجاح');
           }
+        } catch (err) {
+          alert('تعذر قراءة ملف النسخة الاحتياطية.');
         }
-
-        let nutritionLogs = JSON.parse(localStorage.getItem('scorpion_nutrition_logs') || '[]');
-        const nutritionContainer = document.getElementById('history-list-nutrition');
-        if (nutritionContainer) {
-          if (!nutritionLogs || nutritionLogs.length === 0) {
-            nutritionContainer.innerHTML = '<p style="color:var(--text-muted);">لا توجد وجبات محفوظة بعد.</p>';
-          } else {
-            nutritionContainer.innerHTML = nutritionLogs.slice().reverse().map((n, idx) => `
-              <div class="history-item">
-                <div>
-                  <b>🗓️ ${n.date || ''} - مجموع اليوم</b>
-                  <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">
-                    بروتين: ${n.p || 0}غ | كارب: ${n.c || 0}غ | دهون: ${n.f || 0}غ | سعرات: ${n.cal || 0} Kcal
-                  </div>
-                </div>
-                <button class="btn-delete-item" onclick="deleteNutritionItem(${nutritionLogs.length - 1 - idx})">حذف 🗑️</button>
-              </div>
-            `).join('');
-          }
-        }
-
-        let weights = JSON.parse(localStorage.getItem('scorpion_weights') || '[]');
-        const weightsContainer = document.getElementById('history-list-weights');
-        if (weightsContainer) {
-          if (!weights || weights.length === 0) {
-            weightsContainer.innerHTML = '<p style="color:var(--text-muted);">لا توجد سجلات وزن شهرية محفوظة بعد.</p>';
-          } else {
-            weightsContainer.innerHTML = weights.slice().reverse().map((w, idx) => `
-              <div class="history-item">
-                <div>
-                  <b>🗓️ الفترة/الشهر: ${w.date || ''}</b> - الوزن المسجل: <b style="color:#FF9800;">${w.weight || 0} كغ</b>
-                </div>
-                <button class="btn-delete-item" onclick="deleteWeightItem(${weights.length - 1 - idx})">حذف 🗑️</button>
-              </div>
-            `).join('');
-          }
-        }
-      } catch (e) {
-        console.error(e);
-      }
+      };
+      reader.readAsText(file);
     }
 
-    let workoutChartInstance = null;
-    function renderWorkoutChart() {
-      try {
-        const exName = document.getElementById('chart-exercise-select')?.value;
-        if (!exName) return;
-        
-        let logs = JSON.parse(localStorage.getItem('scorpion_logs') || localStorage.getItem('smayka_logs') || '[]');
-        const filtered = logs.filter(l => l && l.exName && isSameExercise(l.exName, exName));
+    function switchTab(tabName) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + tabName).classList.add('active');
 
-        const labels = filtered.map(l => l.date || '');
-        const maxWeights = filtered.map(l => Math.max(...(l.sets || []).map(s => parseFloat(s.weight) || 0)));
-        const avgReps = filtered.map(l => {
-          let validReps = (l.sets || []).map(s => parseInt(s.reps) || 0).filter(r => r > 0);
-          if (validReps.length === 0) return 0;
-          let sum = validReps.reduce((a, b) => a + b, 0);
-          return (sum / validReps.length).toFixed(1);
-        });
+      document.querySelectorAll('.nav-btn[data-tab], .m-btn[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      });
 
-        const canvasEl = document.getElementById('workoutChart');
-        if (!canvasEl) return;
-        const ctx = canvasEl.getContext('2d');
-        if (workoutChartInstance) workoutChartInstance.destroy();
-
-        workoutChartInstance = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: labels.length ? labels : ['لا توجد بيانات'],
-            datasets: [
-              {
-                label: 'أعلى وزن (كغ)',
-                data: maxWeights.length ? maxWeights : [0],
-                borderColor: '#FF3038',
-                backgroundColor: 'rgba(255, 48, 56, 0.1)',
-                borderWidth: 3,
-                pointRadius: 5,
-                pointBackgroundColor: '#FF3038',
-                yAxisID: 'y',
-                fill: false,
-                tension: 0.1
-              },
-              {
-                label: 'متوسط التكرارات',
-                data: avgReps.length ? avgReps : [0],
-                borderColor: '#2196F3',
-                backgroundColor: 'rgba(33, 150, 243, 0.1)',
-                borderWidth: 3,
-                pointRadius: 5,
-                pointBackgroundColor: '#2196F3',
-                yAxisID: 'y1',
-                fill: false,
-                tension: 0.1
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            plugins: { 
-              legend: { 
-                display: true,
-                labels: { color: '#ffffff', font: { weight: 'bold' } } 
-              } 
-            },
-            scales: {
-              x: { 
-                grid: { color: '#232830', lineWidth: 1 }, 
-                ticks: { color: '#9EABBE', font: { weight: 'bold' } } 
-              },
-              y: {
-                type: 'linear',
-                display: true,
-                position: 'left',
-                grid: { color: '#232830', lineWidth: 1 },
-                ticks: { color: '#FF3038', font: { weight: 'bold' } },
-                title: { display: true, text: 'الوزن (كغ)', color: '#FF3038', font: { weight: 'bold' } }
-              },
-              y1: {
-                type: 'linear',
-                display: true,
-                position: 'right',
-                grid: { drawOnChartArea: false },
-                ticks: { color: '#2196F3', font: { weight: 'bold' } },
-                title: { display: true, text: 'التكرارات', color: '#2196F3', font: { weight: 'bold' } }
-              }
-            }
-          }
-        });
-
-        const aiBox = document.getElementById('ai-coach-analysis');
-        if (aiBox) {
-          if (maxWeights.length === 0) {
-            aiBox.innerHTML = '💡 <b>تحليل المدرب الذكي:</b> لا توجد سجلات بعد لهذا التمرين.';
-          } else if (maxWeights.length === 1) {
-            aiBox.innerHTML = `💡 <b>تحليل أول حصة:</b> تم تسجيل أول حصة لتمرين (${exName}) بأعلى وزن <b>${maxWeights[0]} كغ</b> بمتوسط تكرارات <b>${avgReps[0]}</b>. واصل الاستمرار للبدء في المقارنة والتطور! 💪`;
-          } else {
-            const lastW = maxWeights[maxWeights.length - 1];
-            const prevW = maxWeights[maxWeights.length - 2];
-            const lastR = avgReps[avgReps.length - 1];
-            
-            let diffMsg = "";
-            if (lastW > prevW) {
-              diffMsg = `ارتفع أعلى وزن من <b>${prevW} كغ</b> إلى <b>${lastW} كغ</b>! أداء ممتاز في تصاعد 🔥`;
-            } else if (lastW === prevW) {
-              diffMsg = `وزنك مستقر عند <b>${lastW} كغ</b>. حاول إضافة تكرار إضافي الحصة القادمة لكسر الثبات! ⚖️`;
-            } else {
-              diffMsg = `انخفض الوزن قليلاً عن الحصة السابقة (كان ${prevW} كغ). احرص على التغذية الجيدة والراحة! ⚠️`;
-            }
-
-            aiBox.innerHTML = `🔥 <b>تطور المنحنى المزدوج (${maxWeights.length} حصص مسجلة):</b> في آخر حصة لعبت بـ <b>${lastW} كغ</b> بمتوسط تكرارات <b>${lastR}</b>. ${diffMsg}`;
-          }
-        }
-      } catch (e) {
-        console.error(e);
-      }
+      if (tabName === 'workout') renderWorkoutPage();
+      if (tabName === 'cycle') renderCyclePage();
+      if (tabName === 'analytics') renderAnalyticsPage();
+      if (tabName === 'history') renderHistoryPage();
     }
 
-    let weightChartInstance = null;
-    function renderWeightChart() {
-      try {
-        let weights = JSON.parse(localStorage.getItem('scorpion_weights') || '[]');
-        const labels = weights.map(w => w.date || '');
-        const data = weights.map(w => w.weight || 0);
-
-        const canvasEl = document.getElementById('weightChart');
-        if (!canvasEl) return;
-        const ctx = canvasEl.getContext('2d');
-        if (weightChartInstance) weightChartInstance.destroy();
-
-        weightChartInstance = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: labels.length ? labels : ['لا توجد بيانات'],
-            datasets: [{
-              label: 'وزن الجسم الشهري (كغ)',
-              data: data.length ? data : [0],
-              borderColor: '#2196F3',
-              backgroundColor: 'rgba(33, 150, 243, 0.1)',
-              borderWidth: 3,
-              pointRadius: 5,
-              pointBackgroundColor: '#2196F3',
-              fill: false
-            }]
-          },
-          options: {
-            responsive: true,
-            plugins: { legend: { labels: { color: '#ffffff', font: { weight: 'bold' } } } },
-            scales: {
-              x: { grid: { color: '#232830' }, ticks: { color: '#9EABBE', font: { weight: 'bold' } } },
-              y: { grid: { color: '#232830' }, ticks: { color: '#9EABBE', font: { weight: 'bold' } } }
-            }
-          }
-        });
-
-        const aiWeightBox = document.getElementById('ai-weight-analysis');
-        if (aiWeightBox && data.length >= 2) {
-          const diff = data[data.length - 1] - data[0];
-          if (diff > 0) {
-            aiWeightBox.innerHTML = `📈 <b>تحليل الوزن الشهري:</b> لقد زاد وزنك بـ <b>+${diff.toFixed(1)} كغ</b> عبر الفترات المسجلة. تقدم ممتاز في مرحلة البناء والضخامة!`;
-          } else if (diff < 0) {
-            aiWeightBox.innerHTML = `📉 <b>تحليل الوزن الشهري:</b> لقد انخفض وزنك بـ <b>${diff.toFixed(1)} كغ</b>. متابعة جيدة لمرحلة التنشيف (Cut).`;
-          } else {
-            aiWeightBox.innerHTML = `⚖️ <b>تحليل الوزن الشهري:</b> وزنك مستقر وثابت بين السجلات.`;
-          }
-        }
-      } catch (e) {
-        console.error(e);
-      }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // Initialize App safely on load
-    window.onload = function() {
-      try {
-        updateExerciseDropdown();
-        filterChartExerciseOptions();
-        renderMacrosChart();
-      } catch (e) {
-        console.error(e);
-      }
-    };
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    loadState();
+    renderWorkoutPage();
   </script>
 </body>
 </html>
