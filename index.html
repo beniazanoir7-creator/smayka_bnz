@@ -39,7 +39,7 @@
     }
 
     .header-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -72,6 +72,7 @@
     .desktop-nav {
       display: none;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     @media (min-width: 768px) {
@@ -93,8 +94,8 @@
     .nav-btn {
       background: transparent;
       color: var(--muted);
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      padding: 8px 11px;
+      font-size: 0.83rem;
     }
 
     .nav-btn.active, .nav-btn:hover {
@@ -110,7 +111,7 @@
     .btn-secondary { background: var(--bg-sub); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; font-size: 0.85rem; }
 
     main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -184,6 +185,10 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
+    }
+
+    .ex-card.done-card {
+      border-color: rgba(16, 185, 129, 0.55);
     }
 
     .ex-header {
@@ -302,6 +307,37 @@
       flex-wrap: wrap;
     }
 
+    .boxing-timer-card {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(59, 130, 246, 0.12));
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .timer-clock {
+      font-size: 2.3rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 2px;
+      margin: 8px 0;
+    }
+
+    .timer-config-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .boxing-points {
+      margin: 8px 0 0;
+      padding-right: 18px;
+      color: #CBD5E1;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
     .rest-bar {
       position: fixed;
       bottom: 66px;
@@ -387,8 +423,8 @@
       background: rgba(13, 19, 34, 0.98);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px;
     }
 
     @media (min-width: 768px) {
@@ -401,7 +437,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       gap: 3px;
       padding: 5px 2px;
     }
@@ -457,7 +493,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- Rest Timer Floating Bar -->
+  <!-- Rest Timer Floating Bar (Strength Sets) -->
   <div id="rest-bar" class="rest-bar">
     <div>
       <div style="font-size:0.75rem; color:#93C5FD;">⏱️ مؤقت الراحة بين المجموعات</div>
@@ -479,6 +515,7 @@
 
       <div class="desktop-nav">
         <button class="nav-btn active" data-tab="workout" onclick="switchTab('workout')">🏋️‍♂️ الحصة الحالية</button>
+        <button class="nav-btn" data-tab="boxing" onclick="switchTab('boxing')">🥊 Boxing</button>
         <button class="nav-btn" data-tab="cycle" onclick="switchTab('cycle')">🔄 الدورة التدريبية</button>
         <button class="nav-btn" data-tab="analytics" onclick="switchTab('analytics')">📊 التحليلات (Analytics)</button>
         <button class="nav-btn" data-tab="history" onclick="switchTab('history')">📜 السجل التاريخي</button>
@@ -496,7 +533,7 @@
             <h1 style="margin:6px 0 2px; font-size:1.35rem;" id="active-session-title">Upper A – Chest & Back Focus</h1>
             <div class="muted" id="active-session-subtitle">حفظ تلقائي لكل مجموعة • مقارنة مستقلة مع آخر Upper A فقط</div>
           </div>
-          <div class="flex-gap">
+          <div class="flex-gap" id="workout-header-actions">
             <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(90)">⏱️ مؤقت 90ث</button>
             <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(120)">⏱️ مؤقت 120ث</button>
           </div>
@@ -519,16 +556,59 @@
       <div id="workout-body"></div>
     </section>
 
-    <!-- 2. TRAINING CYCLE OVERVIEW -->
+    <!-- 2. INDEPENDENT BOXING SECTION (BOXING A & BOXING B) -->
+    <section id="page-boxing" class="page">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0; font-size:1.2rem;">🥊 قسم الملاكمة — BOXING PROGRAM A & B</h2>
+            <div class="muted">الأولوية للتقنية الصحيحة والسلامة • يُسجّل بالجولات والمدة وشدة الأداء والملاحظات</div>
+          </div>
+          <div class="flex-gap">
+            <button class="nav-btn" id="btn-box-tab-a" onclick="selectBoxingSession('Boxing A')">Boxing A – Technique & Defense</button>
+            <button class="nav-btn" id="btn-box-tab-b" onclick="selectBoxingSession('Boxing B')">Boxing B – Attack & Conditioning</button>
+          </div>
+        </div>
+
+        <!-- Round & Rest Timer -->
+        <div class="boxing-timer-card">
+          <div class="flex-between">
+            <span class="pill" id="round-phase-badge">🥊 جاهز لبدء الجولة (ROUND)</span>
+            <span class="muted" id="round-counter-label">الجولة: 1</span>
+          </div>
+          <div class="timer-clock" id="round-timer-display" dir="ltr">02:00</div>
+          <div class="flex-gap" style="justify-content:center;">
+            <button class="btn-green" onclick="startRoundTimer()">▶ Start Round</button>
+            <button class="btn-amber" onclick="pauseRoundTimer()">⏸ Pause</button>
+            <button class="btn-secondary" onclick="resetRoundTimer()">↺ Reset</button>
+            <button class="btn-primary" style="font-size:0.8rem;" onclick="triggerRestPhase()">⏭ راحة (Rest)</button>
+          </div>
+          <div class="timer-config-grid">
+            <div>
+              <label style="display:block; font-size:0.75rem; color:var(--muted); margin-bottom:3px;">مدة الجولة (بالثواني — الافتراضي 120 = دقيقتان):</label>
+              <input type="number" min="10" max="900" step="5" id="cfg-round-sec" onchange="updateBoxingTimerConfig()" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.75rem; color:var(--muted); margin-bottom:3px;">مدة الراحة (بالثواني — الافتراضي 60 = دقيقة):</label>
+              <input type="number" min="5" max="600" step="5" id="cfg-rest-sec" onchange="updateBoxingTimerConfig()" />
+            </div>
+          </div>
+        </div>
+
+        <div id="boxing-session-content"></div>
+      </div>
+    </section>
+
+    <!-- 3. TRAINING CYCLE OVERVIEW -->
     <section id="page-cycle" class="page">
       <div class="card">
         <h2 style="margin:0 0 6px; font-size:1.15rem;">🔄 نظام الدورة التدريبية المتكررة (Training Cycle)</h2>
-        <p class="muted" style="margin:0 0 12px;">البرنامج غير مرتبط بأيام الأسبوع. عند إكمال أي حصة أو تسجيل يوم راحة، ينتقل التطبيق تلقائياً إلى الحصة التالية ويعيد الدورة من البداية بعد الخطوة 8.</p>
+        <p class="muted" style="margin:0 0 12px;">الترتيب: Upper A → Lower A → Boxing A → Rest → Upper B → Lower B → Boxing B → Rest ثم إعادة الدورة من البداية.</p>
         <div id="cycle-full-list"></div>
       </div>
     </section>
 
-    <!-- 3. ANALYTICS PAGE -->
+    <!-- 4. ANALYTICS PAGE -->
     <section id="page-analytics" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
@@ -540,16 +620,19 @@
 
         <div class="grid-4" id="analytics-summary-grid"></div>
 
-        <div style="margin-top:12px;">
-          <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:6px;">اختر التمرين لعرض تطور الوزن والتكرارات وحجم التدريب (Volume):</label>
-          <select id="analytics-exercise-select" onchange="renderAnalyticsExerciseDetails()"></select>
+        <div id="analytics-strength-section">
+          <div style="margin-top:12px;">
+            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:6px;">اختر التمرين لعرض تطور الوزن والتكرارات وحجم التدريب (Volume):</label>
+            <select id="analytics-exercise-select" onchange="renderAnalyticsExerciseDetails()"></select>
+          </div>
+          <div id="analytics-exercise-details" style="margin-top:12px;"></div>
         </div>
 
-        <div id="analytics-exercise-details" style="margin-top:12px;"></div>
+        <div id="analytics-boxing-section" style="display:none; margin-top:12px;"></div>
       </div>
     </section>
 
-    <!-- 4. HISTORY & BACKUP PAGE -->
+    <!-- 5. HISTORY & BACKUP PAGE -->
     <section id="page-history" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
@@ -586,6 +669,7 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-nav">
     <button class="m-btn active" data-tab="workout" onclick="switchTab('workout')"><span>🏋️‍♂️</span><span>الحصة</span></button>
+    <button class="m-btn" data-tab="boxing" onclick="switchTab('boxing')"><span>🥊</span><span>Boxing</span></button>
     <button class="m-btn" data-tab="cycle" onclick="switchTab('cycle')"><span>🔄</span><span>الدورة</span></button>
     <button class="m-btn" data-tab="analytics" onclick="switchTab('analytics')"><span>📊</span><span>التحليلات</span></button>
     <button class="m-btn" data-tab="history" onclick="switchTab('history')"><span>📜</span><span>السجل</span></button>
@@ -598,11 +682,11 @@
     const TRAINING_CYCLE = [
       { stepIndex: 0, key: 'Upper A', title: 'Upper A – Chest & Back Focus', type: 'strength' },
       { stepIndex: 1, key: 'Lower A', title: 'Lower A – Quad Focus', type: 'strength' },
-      { stepIndex: 2, key: 'Boxing B', title: 'Boxing B', type: 'boxing' },
+      { stepIndex: 2, key: 'Boxing A', title: 'BOXING A — TECHNIQUE & DEFENSE', type: 'boxing' },
       { stepIndex: 3, key: 'Rest 1', title: 'Rest (يوم راحة)', type: 'rest' },
       { stepIndex: 4, key: 'Upper B', title: 'Upper B – Shoulders & Arms Focus', type: 'strength' },
       { stepIndex: 5, key: 'Lower B', title: 'Lower B – Hamstrings & Glutes Focus', type: 'strength' },
-      { stepIndex: 6, key: 'Boxing A', title: 'Boxing A', type: 'boxing' },
+      { stepIndex: 6, key: 'Boxing B', title: 'BOXING B — ATTACK & CONDITIONING', type: 'boxing' },
       { stepIndex: 7, key: 'Rest 2', title: 'Rest (يوم راحة)', type: 'rest' }
     ];
 
@@ -638,32 +722,212 @@
       ]
     };
 
-    const STORAGE_KEY = 'gym_cycle_tracker_v1';
+    const BOXING_PROGRAMS = {
+      'Boxing A': {
+        key: 'Boxing A',
+        title: 'BOXING A — TECHNIQUE & DEFENSE',
+        durationEstimate: '50–55 دقيقة تقريباً',
+        goal: 'تطوير التقنية، التوازن، حركة القدمين، الدفاع، الدقة والتحكم في الجسم.',
+        exercises: [
+          {
+            id: 'ba_1',
+            name: '1. Jump Rope',
+            format: 'المدة: 5 دقائق',
+            details: [
+              'قفز الحبل بوتيرة تدريجية.',
+              'تحسين التنسيق بين اليدين والقدمين.',
+              'الهدف هو الإحماء ورفع نبض القلب.'
+            ]
+          },
+          {
+            id: 'ba_2',
+            name: '2. Shadow Boxing',
+            format: '3 جولات × دقيقتان • الراحة: دقيقة بين الجولات',
+            details: [
+              'التدريب أمام المرآة أو في مساحة فارغة.',
+              'التركيز على الوقفة الصحيحة، الحراسة، Jab وCross.',
+              'الحفاظ على التوازن وعدم إسقاط اليدين بعد اللكم.'
+            ]
+          },
+          {
+            id: 'ba_3',
+            name: '3. Footwork Training',
+            format: '3 جولات × دقيقتان',
+            details: [
+              'التحرك للأمام والخلف.',
+              'التحرك يميناً ويساراً.',
+              'الدخول والخروج من مسافة الخصم.',
+              'الحفاظ على الوقفة القتالية وعدم تقاطع القدمين.',
+              'التركيز على الحركة دون فقدان التوازن.'
+            ]
+          },
+          {
+            id: 'ba_4',
+            name: '4. Defense Training',
+            format: '3 جولات × دقيقتان',
+            details: [
+              'Slipping: تفادي اللكمات بتحريك الرأس.',
+              'Blocking: صد اللكمات بالحراسة.',
+              'Rolling: الانخفاض والدوران لتفادي اللكمات.',
+              'Pull Back: سحب الرأس والجسم للخلف لتفادي اللكمة.',
+              'العودة إلى وضعية الحراسة بعد كل حركة دفاعية.'
+            ]
+          },
+          {
+            id: 'ba_5',
+            name: '5. Shadow Boxing — Defense & Counter',
+            format: 'جولتان × دقيقتان',
+            details: [
+              'الجمع بين المراوغة والهجوم المضاد.',
+              'مثال: Slip ثم Cross.',
+              'مثال: Block ثم Jab-Cross.',
+              'مثال: Roll ثم Hook.',
+              'التركيز على سرعة الاستجابة والتوازن.'
+            ]
+          },
+          {
+            id: 'ba_6',
+            name: '6. Heavy Bag — Technical Rounds',
+            format: '3 جولات × دقيقتان • الراحة: دقيقة',
+            details: [
+              'اللكم على الكيس بقوة متوسطة.',
+              'التركيز على الدقة والتقنية.',
+              'استخدام Jab وCross وHook وUppercut.',
+              'الرجوع إلى الحراسة بعد كل مجموعة.',
+              'عدم التضحية بالتقنية من أجل القوة.'
+            ]
+          },
+          {
+            id: 'ba_7',
+            name: '7. Core — Plank',
+            format: '3 مجموعات • 30–45 ثانية لكل مجموعة • الراحة: 30–45 ثانية',
+            details: [
+              'الحفاظ على استقامة الجسم وشد عضلات البطن.'
+            ]
+          }
+        ]
+      },
+      'Boxing B': {
+        key: 'Boxing B',
+        title: 'BOXING B — ATTACK & CONDITIONING',
+        durationEstimate: '50–60 دقيقة تقريباً',
+        goal: 'تطوير الهجوم، قوة وسرعة اللكمات، مجموعات اللكمات، التحمل والقدرة على الاستمرار أثناء القتال.',
+        exercises: [
+          {
+            id: 'bb_1',
+            name: '1. Jump Rope',
+            format: 'المدة: 5 دقائق',
+            details: [
+              'البدء بوتيرة خفيفة ثم زيادة السرعة تدريجياً.',
+              'التركيز على التنسيق والتحمل.'
+            ]
+          },
+          {
+            id: 'bb_2',
+            name: '2. Shadow Boxing',
+            format: 'جولتان × دقيقتان',
+            details: [
+              'مراجعة الوقفة والحراسة.',
+              'التحرك مع اللكمات.',
+              'التركيز على السرعة والدقة.'
+            ]
+          },
+          {
+            id: 'bb_3',
+            name: '3. Punch Combinations',
+            format: '3 جولات × دقيقتين',
+            details: [
+              'التدريب على مجموعات اللكمات التالية: Jab → Cross، Jab → Cross → Hook، Jab → Hook → Cross، Cross → Hook → Uppercut.',
+              'التركيز على ربط اللكمات بسلاسة.',
+              'تدوير الوركين والكتفين بطريقة صحيحة.',
+              'عدم التضحية بالتوازن والعودة إلى الحراسة.'
+            ]
+          },
+          {
+            id: 'bb_4',
+            name: '4. Heavy Bag — Attack Rounds',
+            format: '4 جولات × دقيقتان • الراحة: دقيقة',
+            details: [
+              'الجولة الأولى: التركيز على Jab وCross.',
+              'الجولة الثانية: التركيز على Hook وUppercut.',
+              'الجولة الثالثة: مجموعات من 2–4 لكمات.',
+              'الجولة الرابعة: الجمع بين الحركة واللكمات.',
+              'تغيير الزوايا والتحرك حول الكيس.',
+              'زيادة شدة الأداء تدريجياً دون استخدام القوة القصوى باستمرار.'
+            ]
+          },
+          {
+            id: 'bb_5',
+            name: '5. Defensive Movement + Counter Punching',
+            format: 'جولتان × دقيقتان',
+            details: [
+              'التحرك وتفادي اللكمات الافتراضية.',
+              'تنفيذ هجوم مضاد بعد كل حركة دفاعية (أمثلة: Slip → Cross، وRoll → Hook).',
+              'التركيز على سرعة الانتقال من الدفاع إلى الهجوم.'
+            ]
+          },
+          {
+            id: 'bb_6',
+            name: '6. Conditioning',
+            format: '3 جولات • Jump Squats: 10 تكرارات + Mountain Climbers: 20 تكراراً لكل جانب • الراحة: 45–60 ثانية بين الجولات',
+            details: [
+              'الحفاظ على التقنية وعدم الاستمرار عند فقدان التحكم في الحركة.'
+            ]
+          },
+          {
+            id: 'bb_7',
+            name: '7. Core — Reverse Crunch',
+            format: '3 مجموعات × 12–15 تكراراً • الراحة: 30–45 ثانية',
+            details: [
+              'رفع الحوض باستخدام عضلات البطن.',
+              'تجنب التأرجح واستخدام الزخم.'
+            ]
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'gym_cycle_tracker_v2';
+    const LEGACY_STORAGE_KEY = 'gym_cycle_tracker_v1';
 
     let appState = {
       currentStepIndex: 0,
       cycleCount: 1,
-      drafts: {},   // Per stepIndex active draft so auto-save never loses in-progress sets
-      logs: []      // Permanent independent history of completed sessions
+      roundDurationSec: 120,
+      restDurationSec: 60,
+      drafts: {},
+      logs: []
     };
 
     let dismissedOverloadSuggestions = {};
+    let selectedBoxingKey = 'Boxing A';
     let analyticsSelectedKey = 'Upper A';
     let historyFilterKey = 'ALL';
+
+    // Strength set rest timer
     let restTimerInterval = null;
     let restSecondsRemaining = 90;
+
+    // Boxing round/rest timer state
+    let roundTimerInterval = null;
+    let roundPhase = 'round'; // 'round' | 'rest'
+    let roundSecondsLeft = 120;
+    let roundIsRunning = false;
+    let currentRoundNumber = 1;
 
     // =========================================================
     // 2. PERSISTENCE (AUTO-SAVE WITHOUT OVERWRITING HISTORY)
     // =========================================================
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = {
             currentStepIndex: Number(parsed.currentStepIndex) || 0,
             cycleCount: Number(parsed.cycleCount) || 1,
+            roundDurationSec: Number(parsed.roundDurationSec) || 120,
+            restDurationSec: Number(parsed.restDurationSec) || 60,
             drafts: parsed.drafts || {},
             logs: Array.isArray(parsed.logs) ? parsed.logs : []
           };
@@ -671,6 +935,7 @@
       } catch (e) {
         console.error('Failed to load state', e);
       }
+      roundSecondsLeft = appState.roundDurationSec;
     }
 
     function saveState() {
@@ -700,7 +965,7 @@
     }
 
     // =========================================================
-    // 3. ISOLATED SESSION LOOKUP (Upper A ONLY vs Upper A, etc.)
+    // 3. ISOLATED SESSION LOOKUP
     // =========================================================
     function getLogsForSessionKey(sessionKey) {
       return appState.logs
@@ -717,6 +982,25 @@
       const lastLog = getLastLogForSessionKey(sessionKey);
       if (!lastLog || !Array.isArray(lastLog.exercises)) return null;
       return lastLog.exercises.find(ex => ex.name === exerciseName) || null;
+    }
+
+    function getBoxingDraft(boxKey) {
+      const key = 'box_' + boxKey;
+      const prog = BOXING_PROGRAMS[boxKey];
+      if (!appState.drafts[key]) {
+        const completedMap = {};
+        prog.exercises.forEach(ex => { completedMap[ex.id] = false; });
+        appState.drafts[key] = {
+          sessionKey: boxKey,
+          completedExercises: completedMap,
+          roundsCompleted: 0,
+          totalMinutes: '',
+          intensity: 'متوسطة (Moderate)',
+          notes: ''
+        };
+        saveState();
+      }
+      return appState.drafts[key];
     }
 
     function ensureDraftForCurrentStep() {
@@ -752,11 +1036,12 @@
           };
           saveState();
         }
+      } else if (step.type === 'boxing') {
+        return getBoxingDraft(step.key);
       } else {
         if (!appState.drafts[draftKey]) {
           appState.drafts[draftKey] = {
             sessionKey: step.key,
-            durationOrFocus: '',
             notes: ''
           };
           saveState();
@@ -776,7 +1061,6 @@
       const validSets = prevExData.sets.filter(s => Number(s.weight) > 0 && Number(s.reps) > 0);
       if (validSets.length < exTemplate.sets) return null;
 
-      // All sets reached or exceeded maxReps at the working weight
       const allHitMax = validSets.every(s => Number(s.reps) >= exTemplate.maxReps);
       if (!allHitMax) return null;
 
@@ -848,39 +1132,39 @@
 
       const body = document.getElementById('workout-body');
 
-      if (step.type !== 'strength') {
+      if (step.type === 'boxing') {
         document.getElementById('active-session-subtitle').textContent =
-          step.type === 'boxing'
-            ? 'حصة ملاكمة مستقلة في الدورة التدريبية'
-            : 'يوم استشفاء وراحة عضلية قبل استكمال الدورة';
+          `حصة ملاكمة مستقلة • مقارنة مع آخر ${step.key} فقط`;
+        document.getElementById('session-progress-text').textContent = 'قسم Boxing';
+        document.getElementById('session-progress-bar').style.width = '50%';
+        body.innerHTML = `
+          <div class="card">
+            <h3 style="margin:0 0 8px;">🥊 ${escapeHtml(step.title)}</h3>
+            <p class="muted" style="margin:0 0 12px;">افتح قسم الملاكمة لإدارة مؤقت الجولات والراحة وتسجيل إنجاز التمارين وحفظ الحصة.</p>
+            <button class="btn-primary" onclick="selectedBoxingKey='${step.key}'; switchTab('boxing');">فتح قسم ${step.key}</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (step.type === 'rest') {
+        document.getElementById('active-session-subtitle').textContent =
+          'يوم استشفاء وراحة عضلية قبل استكمال الدورة';
         document.getElementById('session-progress-text').textContent = 'جاهز للتسجيل';
         document.getElementById('session-progress-bar').style.width = '100%';
 
-        const lastNonStrength = getLastLogForSessionKey(step.key);
-
+        const lastRest = getLastLogForSessionKey(step.key);
         body.innerHTML = `
           <div class="card">
-            <h3 style="margin:0 0 8px;">${step.type === 'boxing' ? '🥊 تسجيل حصة ' + step.key : '🛌 تسجيل يوم الراحة (Rest)'}</h3>
-            <p class="muted" style="margin:0 0 12px;">
-              ${step.type === 'boxing'
-                ? 'سجّل ملاحظاتك أو مدة التمرين لهذه الحصة، ثم اضغط إكمال للانتقال تلقائياً إلى الحصة التالية في الدورة.'
-                : 'سجّل يوم الراحة للانتقال تلقائياً إلى الحصة التالية في الدورة التدريبية.'}
-            </p>
-            ${step.type === 'boxing' ? `
-              <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">مدة / تركيز حصة البوكسينغ (اختياري):</label>
-              <input type="text" value="${escapeAttr(draft.durationOrFocus || '')}" placeholder="مثال: 45 دقيقة جولات سرعة ولياقة" oninput="updateNonStrengthDraft('durationOrFocus', this.value)" style="margin-bottom:10px;" />
-            ` : ''}
-            <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">ملاحظات (اختياري):</label>
-            <textarea rows="2" placeholder="أضف ملاحظة حول طاقتك أو استشفائك..." oninput="updateNonStrengthDraft('notes', this.value)">${escapeHtml(draft.notes || '')}</textarea>
-
-            ${lastNonStrength ? `
+            <h3 style="margin:0 0 8px;">🛌 تسجيل يوم الراحة (Rest)</h3>
+            <p class="muted" style="margin:0 0 12px;">سجّل يوم الراحة للانتقال تلقائياً إلى الحصة التالية في الدورة التدريبية.</p>
+            <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">ملاحظات الاستشفاء (اختياري):</label>
+            <textarea rows="2" placeholder="أضف ملاحظة حول النوم أو الاستشفاء..." oninput="updateNonStrengthDraft('notes', this.value)">${escapeHtml(draft.notes || '')}</textarea>
+            ${lastRest ? `
               <div class="prev-perf-box" style="margin-top:10px;">
-                آخر تسجيل لـ <strong>${step.key}</strong> (${formatDateAr(lastNonStrength.date)}):
-                ${lastNonStrength.durationOrFocus ? `<span>${escapeHtml(lastNonStrength.durationOrFocus)}</span>` : ''}
-                ${lastNonStrength.notes ? ` — <em>${escapeHtml(lastNonStrength.notes)}</em>` : ''}
+                آخر تسجيل لـ <strong>${step.key}</strong> (${formatDateAr(lastRest.date)})${lastRest.notes ? `: <em>${escapeHtml(lastRest.notes)}</em>` : ''}
               </div>
             ` : ''}
-
             <div style="margin-top:14px;">
               <button class="btn-green" style="width:100%; padding:13px;" onclick="completeCurrentSession()">
                 ✅ إكمال ${step.key} والانتقال للحصة التالية
@@ -914,7 +1198,6 @@
         const suggestion = checkDoubleProgression(step.key, tpl, prevEx);
         const isDismissed = dismissedOverloadSuggestions[`${step.key}_${ex.name}`];
 
-        // Calculate current vs previous volume for this exercise in this specific session type
         const currVol = ex.sets.reduce((acc, s) => acc + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0);
         const prevVol = prevEx
           ? prevEx.sets.reduce((acc, s) => acc + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0)
@@ -1012,7 +1295,6 @@
       const val = rawVal === '' ? '' : Number(rawVal);
       draft.exercises[exIdx].sets[setIdx][field] = val;
       saveState();
-      // Update progress/volume header smoothly without losing input focus
       updateHeaderProgressOnly();
     }
 
@@ -1080,7 +1362,7 @@
         const totalVolume = exercisesCopy.reduce((sum, ex) => sum + ex.volume, 0);
         const totalSetsCompleted = exercisesCopy.reduce((sum, ex) => sum + ex.sets.filter(s => s.reps > 0).length, 0);
 
-        const logEntry = {
+        appState.logs.push({
           id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           sessionKey: step.key,
           sessionTitle: step.title,
@@ -1091,27 +1373,21 @@
           totalVolume,
           totalSets: totalSetsCompleted,
           exercises: exercisesCopy
-        };
-
-        appState.logs.push(logEntry);
+        });
       } else {
-        const logEntry = {
+        appState.logs.push({
           id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           sessionKey: step.key,
           sessionTitle: step.title,
           type: step.type,
           cycleNumber: appState.cycleCount,
           date: new Date().toISOString(),
-          durationOrFocus: draft.durationOrFocus || '',
           notes: draft.notes || ''
-        };
-        appState.logs.push(logEntry);
+        });
       }
 
-      // Clear draft for this completed step so next cycle loads fresh from latest log
       delete appState.drafts[String(step.stepIndex)];
 
-      // Advance training cycle (1 -> 2 -> ... -> 8 -> 1)
       if (appState.currentStepIndex === TRAINING_CYCLE.length - 1) {
         appState.currentStepIndex = 0;
         appState.cycleCount += 1;
@@ -1127,7 +1403,246 @@
     }
 
     // =========================================================
-    // 6. REST TIMER BETWEEN SETS
+    // 6. BOXING SECTION (BOXING A & B, TIMER, COMPLETION, LOGS)
+    // =========================================================
+    function selectBoxingSession(boxKey) {
+      selectedBoxingKey = boxKey;
+      renderBoxingPage();
+    }
+
+    function updateBoxingTimerConfig() {
+      const rVal = Math.max(10, Number(document.getElementById('cfg-round-sec').value) || 120);
+      const restVal = Math.max(5, Number(document.getElementById('cfg-rest-sec').value) || 60);
+      appState.roundDurationSec = rVal;
+      appState.restDurationSec = restVal;
+      saveState();
+      if (!roundIsRunning) {
+        roundSecondsLeft = roundPhase === 'round' ? appState.roundDurationSec : appState.restDurationSec;
+        renderRoundTimerDisplay();
+      }
+    }
+
+    function renderRoundTimerDisplay() {
+      const mins = String(Math.floor(roundSecondsLeft / 60)).padStart(2, '0');
+      const secs = String(roundSecondsLeft % 60).padStart(2, '0');
+      const clockEl = document.getElementById('round-timer-display');
+      const badgeEl = document.getElementById('round-phase-badge');
+      const countEl = document.getElementById('round-counter-label');
+      if (clockEl) clockEl.textContent = `${mins}:${secs}`;
+      if (badgeEl) {
+        badgeEl.textContent = roundPhase === 'round' ? '🥊 وقت الجولة (ROUND)' : '😮‍💨 وقت الراحة (REST)';
+        badgeEl.className = roundPhase === 'round' ? 'pill pill-red' : 'pill pill-green';
+      }
+      if (countEl) countEl.textContent = `الجولة: ${currentRoundNumber}`;
+    }
+
+    function startRoundTimer() {
+      if (roundIsRunning) return;
+      roundIsRunning = true;
+      clearInterval(roundTimerInterval);
+      roundTimerInterval = setInterval(() => {
+        roundSecondsLeft--;
+        if (roundSecondsLeft <= 0) {
+          if (roundPhase === 'round') {
+            // Automatically show rest timer after round ends
+            const boxDraft = getBoxingDraft(selectedBoxingKey);
+            boxDraft.roundsCompleted = (Number(boxDraft.roundsCompleted) || 0) + 1;
+            saveState();
+            roundPhase = 'rest';
+            roundSecondsLeft = appState.restDurationSec;
+            showToast('انتهت الجولة! بدأ وقت الراحة تلقائياً');
+          } else {
+            // Rest finished -> prepare next round
+            currentRoundNumber += 1;
+            roundPhase = 'round';
+            roundSecondsLeft = appState.roundDurationSec;
+            roundIsRunning = false;
+            clearInterval(roundTimerInterval);
+            showToast('انتهت الراحة! جاهز للجولة التالية');
+          }
+          renderBoxingPage();
+        }
+        renderRoundTimerDisplay();
+      }, 1000);
+      renderRoundTimerDisplay();
+    }
+
+    function pauseRoundTimer() {
+      roundIsRunning = false;
+      clearInterval(roundTimerInterval);
+      renderRoundTimerDisplay();
+    }
+
+    function resetRoundTimer() {
+      roundIsRunning = false;
+      clearInterval(roundTimerInterval);
+      roundPhase = 'round';
+      roundSecondsLeft = appState.roundDurationSec;
+      renderRoundTimerDisplay();
+    }
+
+    function triggerRestPhase() {
+      roundIsRunning = false;
+      clearInterval(roundTimerInterval);
+      roundPhase = 'rest';
+      roundSecondsLeft = appState.restDurationSec;
+      renderBoxingPage();
+      startRoundTimer();
+    }
+
+    function toggleBoxingExerciseDone(boxKey, exId) {
+      const draft = getBoxingDraft(boxKey);
+      draft.completedExercises[exId] = !draft.completedExercises[exId];
+      saveState();
+      renderBoxingPage();
+    }
+
+    function updateBoxingDraftField(boxKey, field, val) {
+      const draft = getBoxingDraft(boxKey);
+      draft[field] = val;
+      saveState();
+    }
+
+    function saveCompletedBoxingSession(boxKey) {
+      const prog = BOXING_PROGRAMS[boxKey];
+      const draft = getBoxingDraft(boxKey);
+      const completedNames = prog.exercises
+        .filter(ex => Boolean(draft.completedExercises[ex.id]))
+        .map(ex => ex.name);
+
+      const logEntry = {
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        sessionKey: boxKey,
+        sessionTitle: prog.title,
+        type: 'boxing',
+        cycleNumber: appState.cycleCount,
+        date: new Date().toISOString(),
+        roundsCompleted: Number(draft.roundsCompleted) || 0,
+        totalMinutes: Number(draft.totalMinutes) || 0,
+        intensity: draft.intensity || 'متوسطة (Moderate)',
+        completedExercises: completedNames,
+        notes: draft.notes || ''
+      };
+
+      appState.logs.push(logEntry);
+
+      // If current cycle step matches this boxing session, advance cycle step
+      const currStep = TRAINING_CYCLE[appState.currentStepIndex];
+      if (currStep && currStep.key === boxKey) {
+        if (appState.currentStepIndex === TRAINING_CYCLE.length - 1) {
+          appState.currentStepIndex = 0;
+          appState.cycleCount += 1;
+        } else {
+          appState.currentStepIndex += 1;
+        }
+      }
+
+      // Reset draft for next time while keeping all historical logs intact
+      delete appState.drafts['box_' + boxKey];
+      saveState();
+      renderBoxingPage();
+      renderWorkoutPage();
+      showToast(`تم حفظ حصة ${boxKey} في السجل التاريخي!`);
+    }
+
+    function renderBoxingPage() {
+      document.getElementById('btn-box-tab-a').classList.toggle('active', selectedBoxingKey === 'Boxing A');
+      document.getElementById('btn-box-tab-b').classList.toggle('active', selectedBoxingKey === 'Boxing B');
+
+      document.getElementById('cfg-round-sec').value = appState.roundDurationSec;
+      document.getElementById('cfg-rest-sec').value = appState.restDurationSec;
+      renderRoundTimerDisplay();
+
+      const prog = BOXING_PROGRAMS[selectedBoxingKey];
+      const draft = getBoxingDraft(selectedBoxingKey);
+      const lastLog = getLastLogForSessionKey(selectedBoxingKey);
+
+      const doneCount = prog.exercises.filter(ex => Boolean(draft.completedExercises[ex.id])).length;
+      const pct = prog.exercises.length ? Math.round((doneCount / prog.exercises.length) * 100) : 0;
+
+      const exHtml = prog.exercises.map(ex => {
+        const isDone = Boolean(draft.completedExercises[ex.id]);
+        return `
+          <div class="ex-card ${isDone ? 'done-card' : ''}">
+            <div class="ex-header">
+              <div>
+                <h3 class="ex-title" dir="ltr">${escapeHtml(ex.name)}</h3>
+                <div style="margin-top:5px;">
+                  <span class="pill pill-amber">${escapeHtml(ex.format)}</span>
+                </div>
+              </div>
+              <button class="check-btn ${isDone ? 'completed' : ''}" onclick="toggleBoxingExerciseDone('${selectedBoxingKey}', '${ex.id}')">
+                ${isDone ? '✔ مكتمل' : 'تسجيل الإنجاز'}
+              </button>
+            </div>
+            <ul class="boxing-points">
+              ${ex.details.map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+
+      const prevBoxHtml = lastLog
+        ? `<div class="prev-perf-box" style="margin-bottom:12px;">
+            <strong>آخر حصة ${selectedBoxingKey} مسجلة (${formatDateAr(lastLog.date)}):</strong>
+            المدة: <strong>${lastLog.totalMinutes || 0} دقيقة</strong> •
+            الجولات: <strong>${lastLog.roundsCompleted || 0}</strong> •
+            الشدة: <strong>${escapeHtml(lastLog.intensity || '-')}</strong> •
+            التمارين المنجزة: <strong>${(lastLog.completedExercises || []).length}/${prog.exercises.length}</strong>
+            ${lastLog.notes ? `<div style="margin-top:4px;">ملاحظات: <em>${escapeHtml(lastLog.notes)}</em></div>` : ''}
+          </div>`
+        : `<div class="prev-perf-box" style="margin-bottom:12px;">لا توجد حصة سابقة مسجلة لـ <strong>${selectedBoxingKey}</strong> بعد.</div>`;
+
+      document.getElementById('boxing-session-content').innerHTML = `
+        <div class="card" style="margin-bottom:12px;">
+          <div class="flex-between">
+            <div>
+              <h3 style="margin:0; font-size:1.12rem;">${escapeHtml(prog.title)}</h3>
+              <div class="muted" style="margin-top:4px;">المدة التقديرية الإجمالية: <strong>${escapeHtml(prog.durationEstimate)}</strong></div>
+            </div>
+            <span class="pill pill-green">${doneCount} / ${prog.exercises.length} تمارين (${pct}%)</span>
+          </div>
+          <p class="muted" style="margin:8px 0 0;"><strong>الهدف:</strong> ${escapeHtml(prog.goal)}</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+        </div>
+
+        ${prevBoxHtml}
+        ${exHtml}
+
+        <div class="card">
+          <h4 style="margin:0 0 10px;">تسجيل بيانات حصة ${selectedBoxingKey} (بدون أوزان حديد)</h4>
+          <div class="timer-config-grid">
+            <div>
+              <label style="display:block; font-size:0.76rem; color:var(--muted); margin-bottom:3px;">المدة الفعلية (دقيقة):</label>
+              <input type="number" min="0" max="240" dir="ltr" value="${draft.totalMinutes}" placeholder="55"
+                oninput="updateBoxingDraftField('${selectedBoxingKey}', 'totalMinutes', this.value)" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.76rem; color:var(--muted); margin-bottom:3px;">عدد الجولات المنجزة:</label>
+              <input type="number" min="0" max="50" dir="ltr" value="${draft.roundsCompleted}" placeholder="15"
+                oninput="updateBoxingDraftField('${selectedBoxingKey}', 'roundsCompleted', this.value)" />
+            </div>
+          </div>
+          <label style="display:block; font-size:0.76rem; color:var(--muted); margin:8px 0 3px;">شدة الأداء والتركيز على التقنية:</label>
+          <select onchange="updateBoxingDraftField('${selectedBoxingKey}', 'intensity', this.value)">
+            <option value="خفيفة — تركيز على التقنية" ${draft.intensity === 'خفيفة — تركيز على التقنية' ? 'selected' : ''}>خفيفة — تركيز على التقنية</option>
+            <option value="متوسطة (Moderate)" ${draft.intensity === 'متوسطة (Moderate)' ? 'selected' : ''}>متوسطة (Moderate)</option>
+            <option value="عالية — مع الحفاظ على التقنية" ${draft.intensity === 'عالية — مع الحفاظ على التقنية' ? 'selected' : ''}>عالية — مع الحفاظ على التقنية</option>
+          </select>
+          <label style="display:block; font-size:0.76rem; color:var(--muted); margin:8px 0 3px;">ملاحظات الحصة:</label>
+          <textarea rows="2" placeholder="ملاحظات حول حركة القدمين، الدفاع، المجموعات، أو اللياقة..."
+            oninput="updateBoxingDraftField('${selectedBoxingKey}', 'notes', this.value)">${escapeHtml(draft.notes || '')}</textarea>
+          <button class="btn-green" style="width:100%; padding:13px; margin-top:10px;" onclick="saveCompletedBoxingSession('${selectedBoxingKey}')">
+            ✅ حفظ حصة ${selectedBoxingKey} في السجل
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 7. STRENGTH SET REST TIMER
     // =========================================================
     function startRestTimer(seconds = 90) {
       stopRestTimer();
@@ -1164,7 +1679,7 @@
     }
 
     // =========================================================
-    // 7. CYCLE OVERVIEW PAGE
+    // 8. CYCLE OVERVIEW PAGE
     // =========================================================
     function renderCyclePage() {
       const box = document.getElementById('cycle-full-list');
@@ -1175,7 +1690,14 @@
           ? `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
               ${WORKOUT_TEMPLATES[step.key].map(e => `<span class="pill" dir="ltr">${e.name} (${e.sets}×${e.minReps}-${e.maxReps})</span>`).join('')}
             </div>`
-          : '';
+          : (step.type === 'boxing'
+            ? `<div style="margin-top:8px;"><span class="pill pill-red">${BOXING_PROGRAMS[step.key].title} • ${BOXING_PROGRAMS[step.key].durationEstimate}</span></div>`
+            : '');
+
+        const openAction = step.type === 'boxing'
+          ? `selectedBoxingKey='${step.key}'; switchTab('boxing');`
+          : `jumpToCycleStep(${step.stepIndex}); switchTab('workout');`;
+
         return `
           <div class="ex-card" style="border-color:${isCurr ? 'var(--primary)' : 'var(--border)'};">
             <div class="flex-between">
@@ -1185,7 +1707,7 @@
               </div>
               <div class="flex-gap">
                 <span class="muted">مرات الإكمال: <strong>${countDone}</strong></span>
-                <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="jumpToCycleStep(${step.stepIndex}); switchTab('workout');">فتح الحصة</button>
+                <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="${openAction}">فتح الحصة</button>
               </div>
             </div>
             ${exList}
@@ -1195,16 +1717,68 @@
     }
 
     // =========================================================
-    // 8. ANALYTICS PAGE (ISOLATED PER SESSION TYPE)
+    // 9. ANALYTICS PAGE (ISOLATED PER SESSION TYPE)
     // =========================================================
     function renderAnalyticsPage() {
-      const strengthKeys = ['Upper A', 'Lower A', 'Upper B', 'Lower B'];
+      const allKeys = ['Upper A', 'Lower A', 'Upper B', 'Lower B', 'Boxing A', 'Boxing B'];
       const tabsEl = document.getElementById('analytics-session-tabs');
-      tabsEl.innerHTML = strengthKeys.map(k => `
+      tabsEl.innerHTML = allKeys.map(k => `
         <button class="nav-btn ${analyticsSelectedKey === k ? 'active' : ''}" onclick="analyticsSelectedKey='${k}'; renderAnalyticsPage();">${k}</button>
       `).join('');
 
       const sessionLogs = getLogsForSessionKey(analyticsSelectedKey);
+      const isBoxingTab = analyticsSelectedKey.startsWith('Boxing');
+
+      if (isBoxingTab) {
+        const totalSessions = sessionLogs.length;
+        const totalMinutes = sessionLogs.reduce((acc, l) => acc + (Number(l.totalMinutes) || 0), 0);
+        const totalRounds = sessionLogs.reduce((acc, l) => acc + (Number(l.roundsCompleted) || 0), 0);
+        const lastLog = sessionLogs.length ? sessionLogs[sessionLogs.length - 1] : null;
+
+        document.getElementById('analytics-summary-grid').innerHTML = `
+          <div class="stat-box">
+            <div class="stat-label">حصص ${analyticsSelectedKey} المكتملة</div>
+            <div class="stat-val" style="color:#60A5FA;">${totalSessions}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">إجمالي الجولات</div>
+            <div class="stat-val" style="color:#34D399;">${totalRounds}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">إجمالي الدقائق</div>
+            <div class="stat-val" style="color:#FBBF24;">${totalMinutes} min</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">آخر حصة ${analyticsSelectedKey}</div>
+            <div class="stat-val" style="font-size:0.95rem; color:#CBD5E1;">${lastLog ? formatDateAr(lastLog.date) : 'لا يوجد'}</div>
+          </div>
+        `;
+
+        document.getElementById('analytics-strength-section').style.display = 'none';
+        const boxSec = document.getElementById('analytics-boxing-section');
+        boxSec.style.display = 'block';
+        boxSec.innerHTML = sessionLogs.length
+          ? [...sessionLogs].reverse().map(l => `
+              <div class="prev-perf-box" style="margin-top:8px;">
+                <div class="flex-between">
+                  <strong style="color:#F8FAFC;">${formatDateAr(l.date)}</strong>
+                  <div class="flex-gap">
+                    <span class="pill pill-green">الجولات: ${l.roundsCompleted || 0}</span>
+                    <span class="pill pill-amber">المدة: ${l.totalMinutes || 0} دقيقة</span>
+                    <span class="pill">${escapeHtml(l.intensity || '')}</span>
+                  </div>
+                </div>
+                <div class="muted" style="margin-top:6px;">التمارين المنجزة: ${(l.completedExercises || []).length}</div>
+                ${l.notes ? `<div class="muted" style="margin-top:4px;">ملاحظات: ${escapeHtml(l.notes)}</div>` : ''}
+              </div>
+            `).join('')
+          : `<div class="prev-perf-box" style="text-align:center;">لا توجد حصص مسجلة لـ <strong>${analyticsSelectedKey}</strong> بعد.</div>`;
+        return;
+      }
+
+      document.getElementById('analytics-strength-section').style.display = 'block';
+      document.getElementById('analytics-boxing-section').style.display = 'none';
+
       const totalSessions = sessionLogs.length;
       const totalSets = sessionLogs.reduce((acc, l) => acc + (Number(l.totalSets) || 0), 0);
       const totalVolume = sessionLogs.reduce((acc, l) => acc + (Number(l.totalVolume) || 0), 0);
@@ -1315,10 +1889,10 @@
     }
 
     // =========================================================
-    // 9. HISTORY PAGE & EDITING PAST SESSIONS
+    // 10. HISTORY PAGE & EDITING PAST SESSIONS
     // =========================================================
     function renderHistoryPage() {
-      const filters = ['ALL', 'Upper A', 'Lower A', 'Upper B', 'Lower B', 'Boxing A', 'Boxing B', 'Rest 1', 'Rest 2'];
+      const filters = ['ALL', 'Upper A', 'Lower A', 'Boxing A', 'Rest 1', 'Upper B', 'Lower B', 'Boxing B', 'Rest 2'];
       document.getElementById('history-filter-tabs').innerHTML = filters.map(f => `
         <button class="nav-btn ${historyFilterKey === f ? 'active' : ''}" onclick="historyFilterKey='${f}'; renderHistoryPage();">
           ${f === 'ALL' ? 'الكل' : f}
@@ -1336,6 +1910,25 @@
       }
 
       listEl.innerHTML = filtered.map(log => {
+        if (log.type === 'boxing') {
+          return `
+            <div class="ex-card">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <div>
+                  <span class="pill pill-red">${log.sessionKey}</span>
+                  <span class="muted" style="margin-right:6px;">${formatDateAr(log.date)}</span>
+                </div>
+                <div class="flex-gap">
+                  <span class="pill pill-green">${log.totalMinutes || 0} min • ${log.roundsCompleted || 0} rounds</span>
+                  <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="openEditSessionModal('${log.id}')">✏️ تعديل السجل</button>
+                </div>
+              </div>
+              <div class="muted">الشدة: <strong>${escapeHtml(log.intensity || '-')}</strong> • التمارين المنجزة: <strong>${(log.completedExercises || []).length}</strong></div>
+              ${log.notes ? `<div class="muted" style="margin-top:6px;">📝 ${escapeHtml(log.notes)}</div>` : ''}
+            </div>
+          `;
+        }
+
         if (log.type !== 'strength') {
           return `
             <div class="ex-card">
@@ -1346,8 +1939,7 @@
                 </div>
                 <span class="pill pill-green">مكتملة</span>
               </div>
-              ${log.durationOrFocus ? `<div style="margin-top:6px;">${escapeHtml(log.durationOrFocus)}</div>` : ''}
-              ${log.notes ? `<div class="muted" style="margin-top:4px;">${escapeHtml(log.notes)}</div>` : ''}
+              ${log.notes ? `<div class="muted" style="margin-top:6px;">${escapeHtml(log.notes)}</div>` : ''}
             </div>
           `;
         }
@@ -1382,10 +1974,29 @@
 
     function openEditSessionModal(logId) {
       const log = appState.logs.find(l => l.id === logId);
-      if (!log || log.type !== 'strength') return;
+      if (!log) return;
 
       document.getElementById('edit-modal-title').textContent = `تعديل سجل ${log.sessionKey} (${formatDateAr(log.date)})`;
       const body = document.getElementById('edit-modal-body');
+
+      if (log.type === 'boxing') {
+        body.innerHTML = `
+          <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">المدة (دقيقة):</label>
+          <input type="number" id="edit-box-min" value="${log.totalMinutes || 0}" style="margin-bottom:10px;" />
+          <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">عدد الجولات:</label>
+          <input type="number" id="edit-box-rnd" value="${log.roundsCompleted || 0}" style="margin-bottom:10px;" />
+          <label style="display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">ملاحظات:</label>
+          <textarea rows="2" id="edit-box-notes">${escapeHtml(log.notes || '')}</textarea>
+          <div class="flex-gap" style="justify-content:flex-end; margin-top:10px;">
+            <button class="btn-secondary" onclick="closeEditModal()">إلغاء</button>
+            <button class="btn-primary" onclick="saveEditedBoxingSession('${log.id}')">حفظ التعديلات</button>
+          </div>
+        `;
+        document.getElementById('edit-modal').classList.add('open');
+        return;
+      }
+
+      if (log.type !== 'strength') return;
 
       body.innerHTML = log.exercises.map((ex, exIdx) => `
         <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
@@ -1412,6 +2023,18 @@
       `;
 
       document.getElementById('edit-modal').classList.add('open');
+    }
+
+    function saveEditedBoxingSession(logId) {
+      const log = appState.logs.find(l => l.id === logId);
+      if (!log) return;
+      log.totalMinutes = Number(document.getElementById('edit-box-min').value) || 0;
+      log.roundsCompleted = Number(document.getElementById('edit-box-rnd').value) || 0;
+      log.notes = document.getElementById('edit-box-notes').value || '';
+      saveState();
+      closeEditModal();
+      renderHistoryPage();
+      showToast('تم تحديث سجل الملاكمة بنجاح');
     }
 
     function closeEditModal() {
@@ -1443,7 +2066,7 @@
     }
 
     // =========================================================
-    // 10. BACKUP EXPORT / IMPORT & NAVIGATION
+    // 11. BACKUP EXPORT / IMPORT & NAVIGATION
     // =========================================================
     function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
@@ -1464,9 +2087,12 @@
             appState = {
               currentStepIndex: Number(parsed.currentStepIndex) || 0,
               cycleCount: Number(parsed.cycleCount) || 1,
+              roundDurationSec: Number(parsed.roundDurationSec) || 120,
+              restDurationSec: Number(parsed.restDurationSec) || 60,
               drafts: parsed.drafts || {},
               logs: parsed.logs
             };
+            roundSecondsLeft = appState.roundDurationSec;
             saveState();
             renderWorkoutPage();
             renderHistoryPage();
@@ -1488,6 +2114,7 @@
       });
 
       if (tabName === 'workout') renderWorkoutPage();
+      if (tabName === 'boxing') renderBoxingPage();
       if (tabName === 'cycle') renderCyclePage();
       if (tabName === 'analytics') renderAnalyticsPage();
       if (tabName === 'history') renderHistoryPage();
