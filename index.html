@@ -707,12 +707,14 @@
         { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 }
       ],
       'Upper B': [
+        { name: 'Hammer Curl', sets: 3, minReps: 10, maxReps: 15 },
         { name: 'Dips', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Incline Dumbbell Curl', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Triceps Pushdown', sets: 3, minReps: 10, maxReps: 15 },
+        { name: 'Overhead Triceps Extension', sets: 3, minReps: 10, maxReps: 15 },
         { name: 'One-Arm Row', sets: 3, minReps: 8, maxReps: 12 },
         { name: 'Lateral Raises', sets: 3, minReps: 12, maxReps: 20 },
-        { name: 'Rear Delt Fly', sets: 3, minReps: 12, maxReps: 20 },
-        { name: 'Hammer Curl', sets: 3, minReps: 10, maxReps: 15 },
-        { name: 'Triceps Pushdown', sets: 3, minReps: 10, maxReps: 15 }
+        { name: 'Rear Delt Fly', sets: 3, minReps: 12, maxReps: 20 }
       ],
       'Lower B': [
         { name: 'Romanian Deadlift', sets: 3, minReps: 8, maxReps: 12 },
@@ -904,20 +906,15 @@
     let analyticsSelectedKey = 'Upper A';
     let historyFilterKey = 'ALL';
 
-    // Strength set rest timer
     let restTimerInterval = null;
     let restSecondsRemaining = 90;
 
-    // Boxing round/rest timer state
     let roundTimerInterval = null;
-    let roundPhase = 'round'; // 'round' | 'rest'
+    let roundPhase = 'round';
     let roundSecondsLeft = 120;
     let roundIsRunning = false;
     let currentRoundNumber = 1;
 
-    // =========================================================
-    // 2. PERSISTENCE (AUTO-SAVE WITHOUT OVERWRITING HISTORY)
-    // =========================================================
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
@@ -964,9 +961,6 @@
       }
     }
 
-    // =========================================================
-    // 3. ISOLATED SESSION LOOKUP
-    // =========================================================
     function getLogsForSessionKey(sessionKey) {
       return appState.logs
         .filter(log => log.sessionKey === sessionKey)
@@ -1050,9 +1044,6 @@
       return appState.drafts[draftKey];
     }
 
-    // =========================================================
-    // 4. DOUBLE PROGRESSION ENGINE (SUGGESTION ONLY)
-    // =========================================================
     function checkDoubleProgression(sessionKey, exTemplate, prevExData) {
       if (!prevExData || !Array.isArray(prevExData.sets) || prevExData.sets.length < exTemplate.sets) {
         return null;
@@ -1099,9 +1090,6 @@
       renderWorkoutPage();
     }
 
-    // =========================================================
-    // 5. RENDER ACTIVE WORKOUT PAGE
-    // =========================================================
     function renderCycleStrip() {
       const strip = document.getElementById('cycle-strip');
       strip.innerHTML = TRAINING_CYCLE.map(s => {
@@ -1175,7 +1163,6 @@
         return;
       }
 
-      // Strength Session (Upper A, Lower A, Upper B, Lower B)
       document.getElementById('active-session-subtitle').textContent =
         `حفظ تلقائي بعد كل مجموعة • مقارنة مستقلة مع آخر ${step.key} فقط`;
 
@@ -1402,9 +1389,6 @@
       showToast(`تم حفظ ${step.key}! الحصة القادمة: ${nextStep.key}`);
     }
 
-    // =========================================================
-    // 6. BOXING SECTION (BOXING A & B, TIMER, COMPLETION, LOGS)
-    // =========================================================
     function selectBoxingSession(boxKey) {
       selectedBoxingKey = boxKey;
       renderBoxingPage();
@@ -1444,7 +1428,6 @@
         roundSecondsLeft--;
         if (roundSecondsLeft <= 0) {
           if (roundPhase === 'round') {
-            // Automatically show rest timer after round ends
             const boxDraft = getBoxingDraft(selectedBoxingKey);
             boxDraft.roundsCompleted = (Number(boxDraft.roundsCompleted) || 0) + 1;
             saveState();
@@ -1452,7 +1435,6 @@
             roundSecondsLeft = appState.restDurationSec;
             showToast('انتهت الجولة! بدأ وقت الراحة تلقائياً');
           } else {
-            // Rest finished -> prepare next round
             currentRoundNumber += 1;
             roundPhase = 'round';
             roundSecondsLeft = appState.roundDurationSec;
@@ -1526,7 +1508,6 @@
 
       appState.logs.push(logEntry);
 
-      // If current cycle step matches this boxing session, advance cycle step
       const currStep = TRAINING_CYCLE[appState.currentStepIndex];
       if (currStep && currStep.key === boxKey) {
         if (appState.currentStepIndex === TRAINING_CYCLE.length - 1) {
@@ -1537,7 +1518,6 @@
         }
       }
 
-      // Reset draft for next time while keeping all historical logs intact
       delete appState.drafts['box_' + boxKey];
       saveState();
       renderBoxingPage();
@@ -1641,9 +1621,6 @@
       `;
     }
 
-    // =========================================================
-    // 7. STRENGTH SET REST TIMER
-    // =========================================================
     function startRestTimer(seconds = 90) {
       stopRestTimer();
       restSecondsRemaining = seconds;
@@ -1678,9 +1655,6 @@
       document.getElementById('rest-bar').style.display = 'none';
     }
 
-    // =========================================================
-    // 8. CYCLE OVERVIEW PAGE
-    // =========================================================
     function renderCyclePage() {
       const box = document.getElementById('cycle-full-list');
       box.innerHTML = TRAINING_CYCLE.map(step => {
@@ -1716,9 +1690,6 @@
       }).join('');
     }
 
-    // =========================================================
-    // 9. ANALYTICS PAGE (ISOLATED PER SESSION TYPE)
-    // =========================================================
     function renderAnalyticsPage() {
       const allKeys = ['Upper A', 'Lower A', 'Upper B', 'Lower B', 'Boxing A', 'Boxing B'];
       const tabsEl = document.getElementById('analytics-session-tabs');
@@ -1888,9 +1859,6 @@
       `;
     }
 
-    // =========================================================
-    // 10. HISTORY PAGE & EDITING PAST SESSIONS
-    // =========================================================
     function renderHistoryPage() {
       const filters = ['ALL', 'Upper A', 'Lower A', 'Boxing A', 'Rest 1', 'Upper B', 'Lower B', 'Boxing B', 'Rest 2'];
       document.getElementById('history-filter-tabs').innerHTML = filters.map(f => `
@@ -2065,9 +2033,6 @@
       showToast('تم تحديث السجل بنجاح');
     }
 
-    // =========================================================
-    // 11. BACKUP EXPORT / IMPORT & NAVIGATION
-    // =========================================================
     function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
