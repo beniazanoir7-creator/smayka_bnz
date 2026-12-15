@@ -269,6 +269,11 @@
       font-weight: 500;
     }
 
+    select {
+      text-align: right;
+      padding: 10px 12px;
+    }
+
     .check-btn {
       padding: 9px 6px;
       border-radius: 9px;
@@ -382,36 +387,30 @@
     .stat-label { font-size: 0.78rem; color: var(--muted); }
     .stat-val { font-size: 1.35rem; font-weight: 900; margin-top: 4px; }
 
-    .chart-wrap {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-      height: 165px;
-      padding: 18px 8px 6px;
+    .dual-chart-card {
       background: #090E1A;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 14px;
       overflow-x: auto;
     }
 
-    .bar-item {
-      flex: 1;
-      min-width: 54px;
+    .chart-legend {
       display: flex;
-      flex-direction: column;
+      gap: 16px;
+      flex-wrap: wrap;
       align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-      gap: 5px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
     }
 
-    .bar-col {
-      width: 100%;
-      max-width: 36px;
-      background: linear-gradient(180deg, #60A5FA, var(--primary-dark));
-      border-radius: 7px 7px 0 0;
-      min-height: 6px;
-      transition: height 0.3s;
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-left: 6px;
     }
 
     .mobile-nav {
@@ -496,7 +495,7 @@
   <!-- Rest Timer Floating Bar (Strength Sets) -->
   <div id="rest-bar" class="rest-bar">
     <div>
-      <div style="font-size:0.75rem; color:#93C5FD;">⏱️ مؤقت الراحة بين المجموعات</div>
+      <div style="font-size:0.75rem; color:#93C5FD;">⏱️ مؤقت الراحة بين المجموعات (نزول بطيء 2–3ث • 1–2 RIR)</div>
       <div id="rest-time-display" style="font-size:1.35rem; font-weight:900; color:#fff;" dir="ltr">01:30</div>
     </div>
     <div class="flex-gap">
@@ -517,7 +516,7 @@
         <button class="nav-btn active" data-tab="workout" onclick="switchTab('workout')">🏋️‍♂️ الحصة الحالية</button>
         <button class="nav-btn" data-tab="boxing" onclick="switchTab('boxing')">🥊 Boxing</button>
         <button class="nav-btn" data-tab="cycle" onclick="switchTab('cycle')">🔄 الدورة التدريبية</button>
-        <button class="nav-btn" data-tab="analytics" onclick="switchTab('analytics')">📊 التحليلات (Analytics)</button>
+        <button class="nav-btn" data-tab="analytics" onclick="switchTab('analytics')">📈 المبيان والتحليلات</button>
         <button class="nav-btn" data-tab="history" onclick="switchTab('history')">📜 السجل التاريخي</button>
       </div>
     </div>
@@ -531,7 +530,7 @@
           <div>
             <span class="pill pill-amber" id="cycle-step-badge">الخطوة 1 من 8 في الدورة</span>
             <h1 style="margin:6px 0 2px; font-size:1.35rem;" id="active-session-title">Upper A – Chest & Back Focus</h1>
-            <div class="muted" id="active-session-subtitle">حفظ تلقائي لكل مجموعة • مقارنة مستقلة مع آخر Upper A فقط</div>
+            <div class="muted" id="active-session-subtitle">حفظ تلقائي لكل مجموعة • كل تمرين مستقل في المقارنة والسجل</div>
           </div>
           <div class="flex-gap" id="workout-header-actions">
             <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(90)">⏱️ مؤقت 90ث</button>
@@ -562,7 +561,7 @@
         <div class="flex-between" style="margin-bottom:10px;">
           <div>
             <h2 style="margin:0; font-size:1.2rem;">🥊 قسم الملاكمة — BOXING PROGRAM A & B</h2>
-            <div class="muted">الأولوية للتقنية الصحيحة والسلامة • يُسجّل بالجولات والمدة وشدة الأداء والملاحظات</div>
+            <div class="muted">شدة متوسطة إلى عالية • الأولوية للتقنية الصحيحة والسلامة</div>
           </div>
           <div class="flex-gap">
             <button class="nav-btn" id="btn-box-tab-a" onclick="selectBoxingSession('Boxing A')">Boxing A – Technique & Defense</button>
@@ -602,18 +601,18 @@
     <!-- 3. TRAINING CYCLE OVERVIEW -->
     <section id="page-cycle" class="page">
       <div class="card">
-        <h2 style="margin:0 0 6px; font-size:1.15rem;">🔄 نظام الدورة التدريبية المتكررة (Training Cycle)</h2>
-        <p class="muted" style="margin:0 0 12px;">الترتيب: Upper A → Lower A → Boxing A → Rest → Upper B → Lower B → Boxing B → Rest ثم إعادة الدورة من البداية.</p>
+        <h2 style="margin:0 0 6px; font-size:1.15rem;">🔄 نظام الدورة التدريبية المتكررة (8 وحدات)</h2>
+        <p class="muted" style="margin:0 0 12px;">Upper A → Lower A → Boxing A → Rest → Upper B → Lower B → Boxing B → Rest ثم إعادة الدورة من البداية.</p>
         <div id="cycle-full-list"></div>
       </div>
     </section>
 
-    <!-- 4. ANALYTICS PAGE -->
+    <!-- 4. ANALYTICS & DUAL CHART PAGE -->
     <section id="page-analytics" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
-          <h2 style="margin:0; font-size:1.15rem;">📊 سجل التقدم والإحصائيات (Analytics)</h2>
-          <span class="pill">بيانات كل حصة منفصلة تماماً</span>
+          <h2 style="margin:0; font-size:1.15rem;">📈 مبيان الأوزان والتكرارات والتحليلات</h2>
+          <span class="pill">كل حصة وكل تمرين مستقل تماماً</span>
         </div>
 
         <div class="flex-gap" id="analytics-session-tabs" style="margin-bottom:12px;"></div>
@@ -622,10 +621,12 @@
 
         <div id="analytics-strength-section">
           <div style="margin-top:12px;">
-            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:6px;">اختر التمرين لعرض تطور الوزن والتكرارات وحجم التدريب (Volume):</label>
+            <label style="display:block; font-size:0.84rem; color:#93C5FD; font-weight:700; margin-bottom:6px;">
+              لائحة اختيار التمرين لعرض مبيان تصاعد الأوزان والتكرارات:
+            </label>
             <select id="analytics-exercise-select" onchange="renderAnalyticsExerciseDetails()"></select>
           </div>
-          <div id="analytics-exercise-details" style="margin-top:12px;"></div>
+          <div id="analytics-exercise-details" style="margin-top:14px;"></div>
         </div>
 
         <div id="analytics-boxing-section" style="display:none; margin-top:12px;"></div>
@@ -671,7 +672,7 @@
     <button class="m-btn active" data-tab="workout" onclick="switchTab('workout')"><span>🏋️‍♂️</span><span>الحصة</span></button>
     <button class="m-btn" data-tab="boxing" onclick="switchTab('boxing')"><span>🥊</span><span>Boxing</span></button>
     <button class="m-btn" data-tab="cycle" onclick="switchTab('cycle')"><span>🔄</span><span>الدورة</span></button>
-    <button class="m-btn" data-tab="analytics" onclick="switchTab('analytics')"><span>📊</span><span>التحليلات</span></button>
+    <button class="m-btn" data-tab="analytics" onclick="switchTab('analytics')"><span>📈</span><span>المبيان</span></button>
     <button class="m-btn" data-tab="history" onclick="switchTab('history')"><span>📜</span><span>السجل</span></button>
   </nav>
 
@@ -681,10 +682,10 @@
     // =========================================================
     const TRAINING_CYCLE = [
       { stepIndex: 0, key: 'Upper A', title: 'Upper A – Chest & Back Focus', type: 'strength' },
-      { stepIndex: 1, key: 'Lower A', title: 'Lower A – Quad Focus', type: 'strength' },
+      { stepIndex: 1, key: 'Lower A', title: 'Lower A – Quadriceps Focus', type: 'strength' },
       { stepIndex: 2, key: 'Boxing A', title: 'BOXING A — TECHNIQUE & DEFENSE', type: 'boxing' },
       { stepIndex: 3, key: 'Rest 1', title: 'Rest (يوم راحة)', type: 'rest' },
-      { stepIndex: 4, key: 'Upper B', title: 'Upper B – Shoulders & Arms Focus', type: 'strength' },
+      { stepIndex: 4, key: 'Upper B', title: 'Upper B – Arms & Shoulders Focus', type: 'strength' },
       { stepIndex: 5, key: 'Lower B', title: 'Lower B – Hamstrings & Glutes Focus', type: 'strength' },
       { stepIndex: 6, key: 'Boxing B', title: 'BOXING B — ATTACK & CONDITIONING', type: 'boxing' },
       { stepIndex: 7, key: 'Rest 2', title: 'Rest (يوم راحة)', type: 'rest' }
@@ -696,31 +697,37 @@
         { name: 'Flat Bench Press', sets: 3, minReps: 8, maxReps: 12 },
         { name: 'T-Bar Row', sets: 3, minReps: 8, maxReps: 12 },
         { name: 'Lat Pulldown', sets: 3, minReps: 10, maxReps: 12 },
-        { name: 'Lateral Raises', sets: 3, minReps: 12, maxReps: 20 },
-        { name: 'Behind-the-Body Curl', sets: 3, minReps: 10, maxReps: 15 },
+        { name: 'Dumbbell Lateral Raises', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Behind-the-Body Cable Curl', sets: 3, minReps: 10, maxReps: 15 },
         { name: 'Overhead Triceps Extension', sets: 3, minReps: 10, maxReps: 15 }
       ],
-      'Lower A': [
-        { name: 'Squat', sets: 3, minReps: 6, maxReps: 12 },
-        { name: 'Bulgarian Split Squat', sets: 3, minReps: 8, maxReps: 12 },
-        { name: 'Cable Hamstring Curl', sets: 3, minReps: 10, maxReps: 15 },
-        { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 }
-      ],
       'Upper B': [
-        { name: 'Hammer Curl', sets: 3, minReps: 10, maxReps: 15 },
-        { name: 'Dips', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Dips (Chest Focus)', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Seated Cable Row', sets: 2, minReps: 8, maxReps: 12 },
+        { name: 'One-Arm Lat Pulldown', sets: 2, minReps: 10, maxReps: 12 },
         { name: 'Incline Dumbbell Curl', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Hammer Curl', sets: 3, minReps: 10, maxReps: 15 },
         { name: 'Triceps Pushdown', sets: 3, minReps: 10, maxReps: 15 },
-        { name: 'Overhead Triceps Extension', sets: 3, minReps: 10, maxReps: 15 },
-        { name: 'One-Arm Row', sets: 3, minReps: 8, maxReps: 12 },
-        { name: 'Lateral Raises', sets: 3, minReps: 12, maxReps: 20 },
-        { name: 'Rear Delt Fly', sets: 3, minReps: 12, maxReps: 20 }
+        { name: 'Lying Dumbbell Triceps Extension', sets: 2, minReps: 10, maxReps: 15 },
+        { name: 'Cable Lateral Raise', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Rear Delt Fly', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Wrist Curl', sets: 2, minReps: 12, maxReps: 20 },
+        { name: 'Reverse Wrist Curl', sets: 2, minReps: 12, maxReps: 20 }
+      ],
+      'Lower A': [
+        { name: 'Barbell Squat', sets: 3, minReps: 6, maxReps: 10 },
+        { name: 'Bulgarian Split Squat', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Standing Cable Leg Curl', sets: 2, minReps: 10, maxReps: 15 },
+        { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Cable Crunch', sets: 3, minReps: 10, maxReps: 15 }
       ],
       'Lower B': [
-        { name: 'Romanian Deadlift', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Romanian Deadlift (RDL)', sets: 2, minReps: 8, maxReps: 12 },
+        { name: 'Lying Cable Leg Curl', sets: 2, minReps: 10, maxReps: 15 },
         { name: 'Hip Thrust', sets: 3, minReps: 8, maxReps: 12 },
-        { name: 'Reverse Nordic', sets: 3, minReps: 8, maxReps: 12 },
-        { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 }
+        { name: 'Reverse Nordic Curl', sets: 2, minReps: 8, maxReps: 12 },
+        { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Hanging Knee Raises', sets: 3, minReps: 10, maxReps: 15 }
       ]
     };
 
@@ -728,7 +735,7 @@
       'Boxing A': {
         key: 'Boxing A',
         title: 'BOXING A — TECHNIQUE & DEFENSE',
-        durationEstimate: '50–55 دقيقة تقريباً',
+        durationEstimate: 'حوالي 75 دقيقة (شدة متوسطة إلى عالية)',
         goal: 'تطوير التقنية، التوازن، حركة القدمين، الدفاع، الدقة والتحكم في الجسم.',
         exercises: [
           {
@@ -812,7 +819,7 @@
       'Boxing B': {
         key: 'Boxing B',
         title: 'BOXING B — ATTACK & CONDITIONING',
-        durationEstimate: '50–60 دقيقة تقريباً',
+        durationEstimate: 'حوالي 75 دقيقة (شدة متوسطة إلى عالية)',
         goal: 'تطوير الهجوم، قوة وسرعة اللكمات، مجموعات اللكمات، التحمل والقدرة على الاستمرار أثناء القتال.',
         exercises: [
           {
@@ -915,6 +922,9 @@
     let roundIsRunning = false;
     let currentRoundNumber = 1;
 
+    // =========================================================
+    // 2. PERSISTENCE (ISOLATED STORAGE FOR GYM TRACKER ONLY)
+    // =========================================================
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
@@ -973,9 +983,14 @@
     }
 
     function getPreviousExerciseData(sessionKey, exerciseName) {
-      const lastLog = getLastLogForSessionKey(sessionKey);
-      if (!lastLog || !Array.isArray(lastLog.exercises)) return null;
-      return lastLog.exercises.find(ex => ex.name === exerciseName) || null;
+      const sessionLogs = getLogsForSessionKey(sessionKey);
+      for (let i = sessionLogs.length - 1; i >= 0; i--) {
+        const log = sessionLogs[i];
+        if (!Array.isArray(log.exercises)) continue;
+        const found = log.exercises.find(ex => ex.name === exerciseName && ex.sets.some(s => Number(s.weight) > 0 || Number(s.reps) > 0));
+        if (found) return found;
+      }
+      return null;
     }
 
     function getBoxingDraft(boxKey) {
@@ -989,7 +1004,7 @@
           completedExercises: completedMap,
           roundsCompleted: 0,
           totalMinutes: '',
-          intensity: 'متوسطة (Moderate)',
+          intensity: 'متوسطة إلى عالية',
           notes: ''
         };
         saveState();
@@ -1005,10 +1020,15 @@
         const tpl = WORKOUT_TEMPLATES[step.key];
         const existing = appState.drafts[draftKey];
 
-        if (!existing || !Array.isArray(existing.exercises) || existing.exercises.length !== tpl.length) {
+        const matchesTemplate = existing &&
+          Array.isArray(existing.exercises) &&
+          existing.exercises.length === tpl.length &&
+          existing.exercises.every((ex, idx) => ex.name === tpl[idx].name && ex.sets.length === tpl[idx].sets);
+
+        if (!matchesTemplate) {
           appState.drafts[draftKey] = {
             sessionKey: step.key,
-            notes: '',
+            notes: existing && existing.notes ? existing.notes : '',
             exercises: tpl.map(ex => {
               const prevEx = getPreviousExerciseData(step.key, ex.name);
               const setsArr = [];
@@ -1044,6 +1064,9 @@
       return appState.drafts[draftKey];
     }
 
+    // =========================================================
+    // 3. DOUBLE PROGRESSION ENGINE (SUGGESTION ONLY)
+    // =========================================================
     function checkDoubleProgression(sessionKey, exTemplate, prevExData) {
       if (!prevExData || !Array.isArray(prevExData.sets) || prevExData.sets.length < exTemplate.sets) {
         return null;
@@ -1090,6 +1113,9 @@
       renderWorkoutPage();
     }
 
+    // =========================================================
+    // 4. RENDER ACTIVE WORKOUT PAGE
+    // =========================================================
     function renderCycleStrip() {
       const strip = document.getElementById('cycle-strip');
       strip.innerHTML = TRAINING_CYCLE.map(s => {
@@ -1164,7 +1190,7 @@
       }
 
       document.getElementById('active-session-subtitle').textContent =
-        `حفظ تلقائي بعد كل مجموعة • مقارنة مستقلة مع آخر ${step.key} فقط`;
+        `تسجيل مستقل لكل تمرين داخل ${step.key} • يمكنك تسجيل التمارين التي لعبتها فقط وحفظ الحصة`;
 
       const templates = WORKOUT_TEMPLATES[step.key];
       let totalSets = 0;
@@ -1223,17 +1249,17 @@
 
         const prevPerfHtml = prevEx
           ? `<div class="prev-perf-box">
-              <strong>آخر أداء مسجل في ${step.key}:</strong>
+              <strong>آخر أداء مسجل لتمرين <span dir="ltr">${escapeHtml(ex.name)}</span> في ${step.key}:</strong>
               <span dir="ltr" style="color:#E2E8F0; margin-right:6px;">
                 ${prevEx.sets.map((ps, i) => `Set ${i + 1}: ${ps.weight || 0} kg × ${ps.reps || 0} reps`).join(' | ')}
               </span>
             </div>`
-          : `<div class="prev-perf-box">أول مرة تسجّل هذا التمرين ضمن <strong>${step.key}</strong> — سيُحفظ كمرجع للحصة القادمة.</div>`;
+          : `<div class="prev-perf-box">أول مرة تسجّل هذا التمرين ضمن <strong>${step.key}</strong> — سيُحفظ كمرجع مستقل للحصة القادمة.</div>`;
 
         const overloadHtml = (suggestion && !isDismissed)
           ? `<div class="overload-banner">
               <div style="font-size:0.84rem;">
-                <strong style="color:#FBBF24;">🚀 اقتراح Double Progression:</strong>
+                <strong style="color:#FBBF24;">🚀 اقتراح Progressive Overload:</strong>
                 أكملت الحد الأعلى (${suggestion.maxReps} تكرارات) في جميع المجموعات بوزن ${suggestion.baseWeight} kg.
                 هل تريد رفع الوزن إلى <strong>${suggestion.suggestedWeight} kg</strong> والبدء من <strong>${suggestion.minReps} تكرارات</strong>؟
               </div>
@@ -1255,7 +1281,10 @@
                   ${diffBadge}
                 </div>
               </div>
-              <div class="muted" style="font-size:0.78rem;">Volume: <strong>${currVol} kg</strong></div>
+              <div class="flex-gap">
+                <span class="muted" style="font-size:0.78rem;">Volume: <strong>${currVol} kg</strong></span>
+                <button class="btn-secondary" style="padding:5px 9px; font-size:0.75rem;" onclick="openExerciseChartFromWorkout('${step.key}', '${escapeAttr(ex.name)}')">📈 المبيان</button>
+              </div>
             </div>
 
             ${setsHtml}
@@ -1269,12 +1298,22 @@
         ${cardsHtml}
         <div class="card">
           <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:6px;">ملاحظات الحصة (اختياري):</label>
-          <textarea rows="2" placeholder="ملاحظاتك حول الأداء أو التركيز في هذه الحصة..." oninput="updateNonStrengthDraft('notes', this.value)">${escapeHtml(draft.notes || '')}</textarea>
+          <textarea rows="2" placeholder="ملاحظاتك حول الأداء، التحكم في النزول 2–3ث، أو RIR..." oninput="updateNonStrengthDraft('notes', this.value)">${escapeHtml(draft.notes || '')}</textarea>
           <button class="btn-green" style="width:100%; padding:14px; font-size:1rem; margin-top:10px;" onclick="completeCurrentSession()">
-            ✅ إنهاء وحفظ حصة ${step.key} والانتقال للتالي في الدورة
+            ✅ حفظ التمارين المسجلة في ${step.key} والانتقال للتالي في الدورة
           </button>
         </div>
       `;
+    }
+
+    function openExerciseChartFromWorkout(sessionKey, exerciseName) {
+      analyticsSelectedKey = sessionKey;
+      switchTab('analytics');
+      const sel = document.getElementById('analytics-exercise-select');
+      if (sel) {
+        sel.value = exerciseName;
+        renderAnalyticsExerciseDetails();
+      }
     }
 
     function updateSetField(exIdx, setIdx, field, rawVal) {
@@ -1326,7 +1365,7 @@
           ex.sets.some(s => (Number(s.weight) > 0 || Number(s.reps) > 0))
         );
         if (!hasAnyInput) {
-          alert('يرجى إدخال الوزن أو التكرارات لمجموعة واحدة على الأقل قبل حفظ الحصة.');
+          alert('يرجى إدخال الوزن أو التكرارات لتمرين واحد على الأقل قبل حفظ الحصة.');
           return;
         }
 
@@ -1389,6 +1428,9 @@
       showToast(`تم حفظ ${step.key}! الحصة القادمة: ${nextStep.key}`);
     }
 
+    // =========================================================
+    // 5. BOXING SECTION (BOXING A & B, TIMER, COMPLETION, LOGS)
+    // =========================================================
     function selectBoxingSession(boxKey) {
       selectedBoxingKey = boxKey;
       renderBoxingPage();
@@ -1501,7 +1543,7 @@
         date: new Date().toISOString(),
         roundsCompleted: Number(draft.roundsCompleted) || 0,
         totalMinutes: Number(draft.totalMinutes) || 0,
-        intensity: draft.intensity || 'متوسطة (Moderate)',
+        intensity: draft.intensity || 'متوسطة إلى عالية',
         completedExercises: completedNames,
         notes: draft.notes || ''
       };
@@ -1595,8 +1637,8 @@
           <h4 style="margin:0 0 10px;">تسجيل بيانات حصة ${selectedBoxingKey} (بدون أوزان حديد)</h4>
           <div class="timer-config-grid">
             <div>
-              <label style="display:block; font-size:0.76rem; color:var(--muted); margin-bottom:3px;">المدة الفعلية (دقيقة):</label>
-              <input type="number" min="0" max="240" dir="ltr" value="${draft.totalMinutes}" placeholder="55"
+              <label style="display:block; font-size:0.76rem; color:var(--muted); margin-bottom:3px;">المدة الفعلية (دقيقة — حوالي 75):</label>
+              <input type="number" min="0" max="240" dir="ltr" value="${draft.totalMinutes}" placeholder="75"
                 oninput="updateBoxingDraftField('${selectedBoxingKey}', 'totalMinutes', this.value)" />
             </div>
             <div>
@@ -1605,10 +1647,11 @@
                 oninput="updateBoxingDraftField('${selectedBoxingKey}', 'roundsCompleted', this.value)" />
             </div>
           </div>
-          <label style="display:block; font-size:0.76rem; color:var(--muted); margin:8px 0 3px;">شدة الأداء والتركيز على التقنية:</label>
+          <label style="display:block; font-size:0.76rem; color:var(--muted); margin:8px 0 3px;">شدة الأداء:</label>
           <select onchange="updateBoxingDraftField('${selectedBoxingKey}', 'intensity', this.value)">
             <option value="خفيفة — تركيز على التقنية" ${draft.intensity === 'خفيفة — تركيز على التقنية' ? 'selected' : ''}>خفيفة — تركيز على التقنية</option>
             <option value="متوسطة (Moderate)" ${draft.intensity === 'متوسطة (Moderate)' ? 'selected' : ''}>متوسطة (Moderate)</option>
+            <option value="متوسطة إلى عالية" ${draft.intensity === 'متوسطة إلى عالية' ? 'selected' : ''}>متوسطة إلى عالية</option>
             <option value="عالية — مع الحفاظ على التقنية" ${draft.intensity === 'عالية — مع الحفاظ على التقنية' ? 'selected' : ''}>عالية — مع الحفاظ على التقنية</option>
           </select>
           <label style="display:block; font-size:0.76rem; color:var(--muted); margin:8px 0 3px;">ملاحظات الحصة:</label>
@@ -1621,6 +1664,9 @@
       `;
     }
 
+    // =========================================================
+    // 6. STRENGTH SET REST TIMER
+    // =========================================================
     function startRestTimer(seconds = 90) {
       stopRestTimer();
       restSecondsRemaining = seconds;
@@ -1655,6 +1701,9 @@
       document.getElementById('rest-bar').style.display = 'none';
     }
 
+    // =========================================================
+    // 7. CYCLE OVERVIEW PAGE
+    // =========================================================
     function renderCyclePage() {
       const box = document.getElementById('cycle-full-list');
       box.innerHTML = TRAINING_CYCLE.map(step => {
@@ -1690,8 +1739,11 @@
       }).join('');
     }
 
+    // =========================================================
+    // 8. ANALYTICS & DUAL-COLOR LINE CHART (WEIGHT VS REPS)
+    // =========================================================
     function renderAnalyticsPage() {
-      const allKeys = ['Upper A', 'Lower A', 'Upper B', 'Lower B', 'Boxing A', 'Boxing B'];
+      const allKeys = ['Upper A', 'Upper B', 'Lower A', 'Lower B', 'Boxing A', 'Boxing B'];
       const tabsEl = document.getElementById('analytics-session-tabs');
       tabsEl.innerHTML = allKeys.map(k => `
         <button class="nav-btn ${analyticsSelectedKey === k ? 'active' : ''}" onclick="analyticsSelectedKey='${k}'; renderAnalyticsPage();">${k}</button>
@@ -1786,10 +1838,79 @@
       `;
 
       const exSelect = document.getElementById('analytics-exercise-select');
+      const prevSelected = exSelect.value;
       const exercises = WORKOUT_TEMPLATES[analyticsSelectedKey] || [];
-      exSelect.innerHTML = exercises.map(e => `<option value="${escapeAttr(e.name)}">${e.name} (${e.sets} sets × ${e.minReps}-${e.maxReps} reps)</option>`).join('');
+      exSelect.innerHTML = exercises.map(e =>
+        `<option value="${escapeAttr(e.name)}">${e.name} (${e.sets} sets × ${e.minReps}-${e.maxReps} reps)</option>`
+      ).join('');
+      if (exercises.some(e => e.name === prevSelected)) {
+        exSelect.value = prevSelected;
+      }
 
       renderAnalyticsExerciseDetails();
+    }
+
+    function buildDualLineSVG(points) {
+      const recent = points.slice(-10);
+      const count = recent.length;
+      const svgW = Math.max(520, count * 76);
+      const svgH = 230;
+      const padL = 48;
+      const padR = 48;
+      const padT = 28;
+      const padB = 42;
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+
+      const weights = recent.map(p => p.maxWeight);
+      const reps = recent.map(p => p.totalReps);
+
+      const minW = Math.max(0, Math.min(...weights) - 2.5);
+      const maxW = Math.max(...weights, minW + 5);
+      const minR = Math.max(0, Math.min(...reps) - 2);
+      const maxR = Math.max(...reps, minR + 5);
+
+      const getX = (idx) => count === 1 ? padL + plotW / 2 : padL + (idx / (count - 1)) * plotW;
+      const getYW = (w) => padT + plotH - ((w - minW) / (maxW - minW)) * plotH;
+      const getYR = (r) => padT + plotH - ((r - minR) / (maxR - minR)) * plotH;
+
+      const weightCoords = recent.map((p, i) => ({ x: getX(i), y: getYW(p.maxWeight), val: p.maxWeight, label: `#${p.sessionNum}` }));
+      const repsCoords = recent.map((p, i) => ({ x: getX(i), y: getYR(p.totalReps), val: p.totalReps }));
+
+      const weightPath = weightCoords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const repsPath = repsCoords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+
+      const gridLines = [0, 0.5, 1].map(ratio => {
+        const y = padT + plotH - ratio * plotH;
+        const wTick = (minW + ratio * (maxW - minW)).toFixed(1);
+        const rTick = Math.round(minR + ratio * (maxR - minR));
+        return `
+          <line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="#1E293B" stroke-dasharray="4 4" />
+          <text x="${padL - 8}" y="${y + 4}" fill="#FCA5A5" font-size="10" text-anchor="end">${wTick}kg</text>
+          <text x="${svgW - padR + 8}" y="${y + 4}" fill="#6EE7B7" font-size="10" text-anchor="start">${rTick}r</text>
+        `;
+      }).join('');
+
+      const weightDots = weightCoords.map(c => `
+        <circle cx="${c.x}" cy="${c.y}" r="5" fill="#EF4444" stroke="#090E1A" stroke-width="2" />
+        <text x="${c.x}" y="${c.y - 9}" fill="#FCA5A5" font-size="11" font-weight="800" text-anchor="middle">${c.val}kg</text>
+        <text x="${c.x}" y="${svgH - 12}" fill="#94A3B8" font-size="11" text-anchor="middle">${c.label}</text>
+      `).join('');
+
+      const repsDots = repsCoords.map(c => `
+        <circle cx="${c.x}" cy="${c.y}" r="5" fill="#10B981" stroke="#090E1A" stroke-width="2" />
+        <text x="${c.x}" y="${c.y + 16}" fill="#6EE7B7" font-size="11" font-weight="800" text-anchor="middle">${c.val} reps</text>
+      `).join('');
+
+      return `
+        <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" dir="ltr" style="display:block; margin:0 auto;">
+          ${gridLines}
+          ${count > 1 ? `<path d="${weightPath}" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round" />` : ''}
+          ${count > 1 ? `<path d="${repsPath}" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="6 3" stroke-linecap="round" />` : ''}
+          ${weightDots}
+          ${repsDots}
+        </svg>
+      `;
     }
 
     function renderAnalyticsExerciseDetails() {
@@ -1799,11 +1920,12 @@
 
       const historyPoints = [];
       sessionLogs.forEach(log => {
-        const found = (log.exercises || []).find(e => e.name === exName);
+        const found = (log.exercises || []).find(e => e.name === exName && e.sets.some(s => Number(s.weight) > 0 || Number(s.reps) > 0));
         if (found) {
           const maxWeight = Math.max(...found.sets.map(s => Number(s.weight) || 0), 0);
           const totalReps = found.sets.reduce((acc, s) => acc + (Number(s.reps) || 0), 0);
           historyPoints.push({
+            sessionNum: historyPoints.length + 1,
             date: log.date,
             cycleNumber: log.cycleNumber,
             maxWeight,
@@ -1819,25 +1941,31 @@
         return;
       }
 
-      const maxVol = Math.max(...historyPoints.map(p => p.volume), 1);
-      const barsHtml = historyPoints.slice(-8).map((pt, idx) => {
-        const hPct = Math.max(8, Math.round((pt.volume / maxVol) * 100));
-        return `
-          <div class="bar-item">
-            <span style="font-size:0.7rem; color:#93C5FD; font-weight:700;">${pt.maxWeight}kg</span>
-            <div class="bar-col" style="height:${hPct}%;" title="Volume: ${pt.volume} kg | Reps: ${pt.totalReps}"></div>
-            <span style="font-size:0.68rem; color:var(--muted);">#${idx + 1}</span>
+      let trendSummary = '';
+      if (historyPoints.length >= 2) {
+        const last = historyPoints[historyPoints.length - 1];
+        const prev = historyPoints[historyPoints.length - 2];
+        const wDiff = Number((last.maxWeight - prev.maxWeight).toFixed(2));
+        const rDiff = last.totalReps - prev.totalReps;
+
+        const wStatus = wDiff > 0 ? `📈 تصاعد (+${wDiff} kg)` : (wDiff < 0 ? `📉 تناقص (${wDiff} kg)` : `⚖️ ثابت (${last.maxWeight} kg)`);
+        const rStatus = rDiff > 0 ? `📈 تصاعد (+${rDiff} تكرار)` : (rDiff < 0 ? `📉 تناقص (${rDiff} تكرار)` : `⚖️ ثابت (${last.totalReps} تكرار)`);
+
+        trendSummary = `
+          <div class="flex-gap" style="margin-bottom:10px;">
+            <span class="pill pill-red">الأوزان: ${wStatus}</span>
+            <span class="pill pill-green">التكرارات: ${rStatus}</span>
           </div>
         `;
-      }).join('');
+      }
 
       const rowsHtml = [...historyPoints].reverse().map(pt => `
         <div class="prev-perf-box" style="margin-top:8px;">
           <div class="flex-between">
-            <strong style="color:#F8FAFC;">${formatDateAr(pt.date)}</strong>
+            <strong style="color:#F8FAFC;">الحصة #${pt.sessionNum} • ${formatDateAr(pt.date)}</strong>
             <div class="flex-gap">
-              <span class="pill pill-green">أعلى وزن: ${pt.maxWeight} kg</span>
-              <span class="pill">مجموع التكرارات: ${pt.totalReps}</span>
+              <span class="pill pill-red">أعلى وزن: ${pt.maxWeight} kg</span>
+              <span class="pill pill-green">مجموع التكرارات: ${pt.totalReps}</span>
               <span class="pill pill-amber">Volume: ${pt.volume} kg</span>
             </div>
           </div>
@@ -1848,17 +1976,27 @@
       `).join('');
 
       box.innerHTML = `
-        <div style="margin-bottom:10px;">
-          <div class="muted" style="margin-bottom:6px;">رسم بياني لتطور الأداء وحجم التدريب لتمرين <strong dir="ltr">${escapeHtml(exName)}</strong> في <strong>${analyticsSelectedKey}</strong>:</div>
-          <div class="chart-wrap">${barsHtml}</div>
+        <div class="dual-chart-card" style="margin-bottom:12px;">
+          <div class="flex-between" style="margin-bottom:6px;">
+            <strong style="font-size:0.95rem;" dir="ltr">${escapeHtml(exName)} — ${analyticsSelectedKey}</strong>
+            <div class="chart-legend">
+              <span style="color:#FCA5A5;"><span class="legend-dot" style="background:#EF4444;"></span>الأوزان (Weight - kg)</span>
+              <span style="color:#6EE7B7;"><span class="legend-dot" style="background:#10B981;"></span>إجمالي التكرارات (Reps)</span>
+            </div>
+          </div>
+          ${trendSummary}
+          ${buildDualLineSVG(historyPoints)}
         </div>
         <div>
-          <strong style="font-size:0.9rem;">السجل التاريخي للتمرين داخل ${analyticsSelectedKey}:</strong>
+          <strong style="font-size:0.9rem;">السجل التفصيلي لتمرين <span dir="ltr">${escapeHtml(exName)}</span> داخل ${analyticsSelectedKey}:</strong>
           ${rowsHtml}
         </div>
       `;
     }
 
+    // =========================================================
+    // 9. HISTORY PAGE & EDITING PAST SESSIONS
+    // =========================================================
     function renderHistoryPage() {
       const filters = ['ALL', 'Upper A', 'Lower A', 'Boxing A', 'Rest 1', 'Upper B', 'Lower B', 'Boxing B', 'Rest 2'];
       document.getElementById('history-filter-tabs').innerHTML = filters.map(f => `
@@ -1912,7 +2050,8 @@
           `;
         }
 
-        const exSummary = (log.exercises || []).map(ex => `
+        const loggedExercises = (log.exercises || []).filter(ex => ex.sets.some(s => Number(s.weight) > 0 || Number(s.reps) > 0));
+        const exSummary = loggedExercises.map(ex => `
           <div style="padding:6px 0; border-bottom:1px solid #1A233A; font-size:0.83rem;">
             <strong dir="ltr" style="color:#93C5FD;">${escapeHtml(ex.name)}:</strong>
             <span dir="ltr" style="color:#E2E8F0; margin-right:6px;">
@@ -2033,6 +2172,9 @@
       showToast('تم تحديث السجل بنجاح');
     }
 
+    // =========================================================
+    // 10. BACKUP EXPORT / IMPORT & NAVIGATION
+    // =========================================================
     function exportBackupJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
