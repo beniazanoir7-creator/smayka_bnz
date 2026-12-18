@@ -697,7 +697,7 @@
         { name: 'T-Bar Row', sets: 2, minReps: 8, maxReps: 12 },
         { name: 'Lat Pulldown', sets: 2, minReps: 10, maxReps: 12 },
         { name: 'Dumbbell Lateral Raise', sets: 2, minReps: 12, maxReps: 20 },
-        { name: 'Behind-the-Body Cable Curl', sets: 2, minReps: 10, maxReps: 15 },
+        { name: 'Preacher Curl', sets: 3, minReps: 10, maxReps: 15 },
         { name: 'Overhead Triceps Extension', sets: 2, minReps: 10, maxReps: 15 },
         { name: 'Wrist Curl', sets: 2, minReps: 12, maxReps: 20 }
       ],
@@ -1402,7 +1402,6 @@
       renderAnalyticsExerciseDetails();
     }
 
-    // Smaica-inspired clean dual smooth line chart with subtle gradient fills
     function buildSmaicaDualChartSVG(points) {
       const recent = points.slice(-10);
       const count = recent.length;
