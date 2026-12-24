@@ -143,13 +143,7 @@
     .stat-label { font-size: 0.78rem; color: var(--muted); }
     .stat-val { font-size: 1.32rem; font-weight: 900; margin-top: 4px; }
 
-    .chart-shell {
-      background: #070C17;
-      border: 1px solid #24365C;
-      border-radius: 16px;
-      padding: 16px;
-      overflow-x: auto;
-    }
+    .chart-shell { background: #070C17; border: 1px solid #24365C; border-radius: 16px; padding: 16px; overflow-x: auto; }
     .chart-legend { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 0.85rem; font-weight: 800; }
     .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 6px; }
 
@@ -220,13 +214,12 @@
   </header>
 
   <main>
-    <!-- 1. WORKOUT -->
     <section id="page-workout" class="page active">
       <div class="card">
         <div class="flex-between">
           <div>
             <span class="pill pill-amber" id="cycle-step-badge">الدورة #1 • الخطوة 1/8</span>
-            <h1 style="margin:6px 0 2px; font-size:1.3rem;" id="active-session-title">Upper A — Notebook (10–18 / 6–8)</h1>
+            <h1 style="margin:6px 0 2px; font-size:1.3rem;" id="active-session-title">Upper A (أ 1)</h1>
             <div class="muted" id="active-session-subtitle">حفظ تلقائي + مقارنة دقيقة مع الحصة السابقة</div>
           </div>
           <div class="flex-gap">
@@ -244,13 +237,10 @@
         <div class="cycle-strip" id="cycle-strip"></div>
       </div>
 
-      <!-- Smart Coach Bot (Prev Session Changes & Memory) -->
       <div id="coach-bot-panel" class="bot-box"></div>
-
       <div id="workout-body"></div>
     </section>
 
-    <!-- 2. NUTRITION (CALORIES, PROTEIN, CARBS, FATS & FOODS) -->
     <section id="page-nutrition" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:12px;">
@@ -264,7 +254,7 @@
         <div class="grid-4" id="nutrition-totals-grid"></div>
 
         <div class="grid-form" style="margin-bottom:10px;">
-          <input type="text" id="food-name" placeholder="اسم الطعام (مثلاً: صدر دجاج / شوفان)" />
+          <input type="text" id="food-name" placeholder="اسم الطعام" />
           <input type="number" id="food-cal" placeholder="الكالوريز (kcal)" dir="ltr" />
           <input type="number" step="0.1" id="food-pro" placeholder="البروتين (g)" dir="ltr" />
           <input type="number" step="0.1" id="food-carb" placeholder="الكارب (g)" dir="ltr" />
@@ -287,7 +277,6 @@
       </div>
     </section>
 
-    <!-- 3. BOXING -->
     <section id="page-boxing" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
@@ -301,15 +290,13 @@
       </div>
     </section>
 
-    <!-- 4. CYCLE -->
     <section id="page-cycle" class="page">
       <div class="card">
-        <h2 style="margin:0 0 10px; font-size:1.15rem;">🔄 الدورة التدريبية (8 وحدات)</h2>
+        <h2 style="margin:0 0 10px; font-size:1.15rem;">🔄 الدورة التدريبية (Upper A → Lower A → Boxing A → Rest 1 → Upper B → Lower B → Boxing B → Rest 2)</h2>
         <div id="cycle-full-list"></div>
       </div>
     </section>
 
-    <!-- 5. ANALYTICS & CLASSIC BLUE/RED DUAL CHART -->
     <section id="page-analytics" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
@@ -325,7 +312,6 @@
       </div>
     </section>
 
-    <!-- 6. HISTORY -->
     <section id="page-history" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
@@ -354,14 +340,14 @@
 
   <script>
     const TRAINING_CYCLE = [
-      { stepIndex: 0, key: 'Upper A', title: 'Upper A — Notebook (10–18 / 6–8)', type: 'strength' },
-      { stepIndex: 1, key: 'Upper B', title: 'Upper B — Notebook (12–15 / 8–12)', type: 'strength' },
+      { stepIndex: 0, key: 'Upper A', title: 'Upper A — أ 1 (10–18 / 6–8)', type: 'strength' },
+      { stepIndex: 1, key: 'Lower A', title: 'Lower A — أرجل (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
       { stepIndex: 2, key: 'Boxing A', title: 'Boxing A — Technique & Defense', type: 'boxing' },
-      { stepIndex: 3, key: 'Rest 1', title: 'Rest', type: 'rest' },
-      { stepIndex: 4, key: 'Upper A', title: 'Upper A (Repeat)', type: 'strength' },
-      { stepIndex: 5, key: 'Upper B', title: 'Upper B (Repeat)', type: 'strength' },
+      { stepIndex: 3, key: 'Rest 1', title: 'Rest 1 (راحة واستشفاء)', type: 'rest' },
+      { stepIndex: 4, key: 'Upper B', title: 'Upper B — أ 2 (12–15 / 8–12)', type: 'strength' },
+      { stepIndex: 5, key: 'Lower B', title: 'Lower B — خلفيات وأرداف (RDL، كابل، هيب ثرست)', type: 'strength' },
       { stepIndex: 6, key: 'Boxing B', title: 'Boxing B — Attack & Conditioning', type: 'boxing' },
-      { stepIndex: 7, key: 'Rest 2', title: 'Rest', type: 'rest' }
+      { stepIndex: 7, key: 'Rest 2', title: 'Rest 2 (راحة واستشفاء)', type: 'rest' }
     ];
 
     const WORKOUT_TEMPLATES = {
@@ -379,6 +365,13 @@
         { name: 'Wrist Curl (ريست كيرل)', sets: 2, minReps: 10, maxReps: 18 },
         { name: 'Abs Top Pull (بطن سحب علوي)', sets: 3, minReps: 10, maxReps: 18 }
       ],
+      'Lower A': [
+        { name: 'Quad Squat / Smith (فخذ أمامي سكواد)', sets: 3, minReps: 8, maxReps: 15 },
+        { name: 'Leg Curl Machine (فخذ خلفي مشين)', sets: 3, minReps: 10, maxReps: 15 },
+        { name: 'Cable Adduction (فخذ داخلي كابل)', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Barbell Glutes (جلوتس بار)', sets: 4, minReps: 8, maxReps: 12 },
+        { name: 'Calves (سمانة)', sets: 3, minReps: 12, maxReps: 20 }
+      ],
       'Upper B': [
         { name: 'Incline Press (صدر علوي)', sets: 3, minReps: 12, maxReps: 15 },
         { name: 'Lower Chest (صدر سفلي)', sets: 2, minReps: 12, maxReps: 15 },
@@ -391,6 +384,14 @@
         { name: 'Forearms Extensors (سواعد أمامية)', sets: 2, minReps: 12, maxReps: 15 },
         { name: 'Reverse Curl (ريفيرس كيرل)', sets: 2, minReps: 12, maxReps: 15 },
         { name: 'Abs 3 Pulls (بطن 3 سحب)', sets: 3, minReps: 12, maxReps: 15 }
+      ],
+      'Lower B': [
+        { name: 'Romanian Deadlift (RDL)', sets: 3, minReps: 8, maxReps: 12 },
+        { name: 'Lying Cable Leg Curl', sets: 2, minReps: 10, maxReps: 15 },
+        { name: 'Hip Thrust', sets: 2, minReps: 8, maxReps: 12 },
+        { name: 'Reverse Nordic Curl', sets: 2, minReps: 8, maxReps: 12 },
+        { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 },
+        { name: 'Hanging Knee Raises', sets: 2, minReps: 10, maxReps: 15 }
       ]
     };
 
@@ -399,16 +400,8 @@
       'Boxing B': { title: 'Boxing B — Attack & Conditioning', exercises: ['Jump Rope', 'Punch Combinations', 'Heavy Bag', 'Mountain Climbers'] }
     };
 
-    const STORAGE_KEY = 'gym_notebook_tracker_v2';
-    let appState = {
-      currentStepIndex: 0,
-      cycleCount: 1,
-      drafts: {},
-      logs: [],
-      todayFoods: [],
-      nutritionLogs: []
-    };
-
+    const STORAGE_KEY = 'gym_notebook_tracker_v4';
+    let appState = { currentStepIndex: 0, cycleCount: 1, drafts: {}, logs: [], todayFoods: [], nutritionLogs: [] };
     let selectedBoxingKey = 'Boxing A';
     let analyticsSelectedKey = 'Upper A';
     let restTimerInterval = null;
@@ -416,7 +409,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gym_notebook_tracker_v1');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gym_notebook_tracker_v3') || localStorage.getItem('gym_notebook_tracker_v2') || localStorage.getItem('gym_notebook_tracker_v1');
         if (raw) {
           const p = JSON.parse(raw);
           appState = {
@@ -435,7 +428,6 @@
     function formatDateAr(iso) { try { const d = new Date(iso); return d.toLocaleDateString('ar-MA', { month: 'short', day: 'numeric' }) + ' • ' + d.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
     function getLogsForSessionKey(k) { return appState.logs.filter(l => l.sessionKey === k).sort((a, b) => new Date(a.date) - new Date(b.date)); }
 
-    // Accurate per-exercise comparison (no false direction flips)
     function compareExerciseLogs(prevEx, currEx) {
       if (!prevEx || !currEx) return null;
       const prevMaxW = Math.max(...prevEx.sets.map(s => Number(s.weight) || 0), 0);
@@ -449,14 +441,13 @@
       const rDiff = currReps - prevReps;
       const vDiff = Number((currVol - prevVol).toFixed(1));
 
-      let status = 'ثابت';
-      let pill = 'pill';
+      let status = 'ثابت', pill = 'pill';
       if (wDiff > 0 || (wDiff === 0 && rDiff > 0)) { status = 'ارتفاع / تطور'; pill = 'pill-green'; }
       else if (wDiff < 0 || (wDiff === 0 && rDiff < 0)) { status = 'تناقص'; pill = 'pill-red'; }
       else if (vDiff > 0) { status = 'ارتفاع حجم'; pill = 'pill-blue'; }
       else if (vDiff < 0) { status = 'تناقص حجم'; pill = 'pill-amber'; }
 
-      return { prevMaxW, currMaxW, wDiff, prevReps, currReps, rDiff, status, pill };
+      return { wDiff, rDiff, status, pill };
     }
 
     function getPreviousExerciseData(k, name) {
@@ -533,7 +524,7 @@
     function jumpToCycleStep(i) { appState.currentStepIndex = i; saveState(); renderWorkoutPage(); }
 
     function renderWorkoutPage() {
-      document.getElementById('cycle-strip').innerHTML = TRAINING_CYCLE.map(s => `<div class="cycle-step ${s.stepIndex === appState.currentStepIndex ? 'active' : ''}" onclick="jumpToCycleStep(${s.stepIndex})"><span class="step-num">#${s.stepIndex+1}</span><span>${s.key.replace(' 1','').replace(' 2','')}</span></div>`).join('');
+      document.getElementById('cycle-strip').innerHTML = TRAINING_CYCLE.map(s => `<div class="cycle-step ${s.stepIndex === appState.currentStepIndex ? 'active' : ''}" onclick="jumpToCycleStep(${s.stepIndex})"><span class="step-num">#${s.stepIndex+1}</span><span>${s.key}</span></div>`).join('');
       const step = TRAINING_CYCLE[appState.currentStepIndex];
       const draft = ensureDraft();
       document.getElementById('cycle-step-badge').textContent = `الدورة #${appState.cycleCount} • الخطوة ${step.stepIndex+1}/8`;
@@ -596,7 +587,6 @@
       stopRestTimer(); saveState(); renderWorkoutPage(); showToast(`تم حفظ ${step.key}`);
     }
 
-    // NUTRITION
     function addFoodItem() {
       const name = document.getElementById('food-name').value.trim();
       const cal = Number(document.getElementById('food-cal').value) || 0;
@@ -633,7 +623,6 @@
         : `<div class="prev-perf-box" style="text-align:center;">لا يوجد سجل تغذية محفوظ بعد.</div>`;
     }
 
-    // BOXING & CYCLE
     function selectBoxingSession(k) { selectedBoxingKey = k; renderBoxingPage(); }
     function renderBoxingPage() {
       document.getElementById('btn-box-tab-a').classList.toggle('active', selectedBoxingKey === 'Boxing A');
@@ -645,7 +634,6 @@
       document.getElementById('cycle-full-list').innerHTML = TRAINING_CYCLE.map(s => `<div class="ex-card"><div class="flex-between"><strong>#${s.stepIndex+1} — ${s.title}</strong><button class="btn-secondary" style="padding:5px 10px;" onclick="jumpToCycleStep(${s.stepIndex});switchTab('workout');">فتح</button></div></div>`).join('');
     }
 
-    // CLASSIC BLUE (WEIGHT) & RED (REPS) DUAL CHART
     function buildClassicBlueRedChartSVG(points) {
       const recent = points.slice(-10), n = recent.length;
       const svgW = Math.max(560, n * 86), svgH = 260, padL = 54, padR = 54, padT = 34, padB = 44;
@@ -691,7 +679,7 @@
     }
 
     function renderAnalyticsPage() {
-      const keys = ['Upper A', 'Upper B'];
+      const keys = ['Upper A', 'Lower A', 'Upper B', 'Lower B'];
       document.getElementById('analytics-session-tabs').innerHTML = keys.map(k => `<button class="nav-btn ${analyticsSelectedKey===k?'active':''}" onclick="analyticsSelectedKey='${k}';renderAnalyticsPage();">${k}</button>`).join('');
       const logs = getLogsForSessionKey(analyticsSelectedKey);
       document.getElementById('analytics-summary-grid').innerHTML = `
@@ -705,7 +693,7 @@
       if (logs.length >= 2) {
         const last = logs[logs.length - 1], prev = logs[logs.length - 2];
         const vDiff = (last.totalVolume || 0) - (prev.totalVolume || 0);
-        botEl.innerHTML = `<strong>🤖 الروبوت التحليلي:</strong> مقارنة آخر حصتين في <b>${analyticsSelectedKey}</b>: إجمالي الحجم <b>${vDiff>=0?'ارتفع +' : 'تناقص '}${vDiff} kg</b> (السبب الدقيق يظهر في كل تمرين أسفله).`;
+        botEl.innerHTML = `<strong>🤖 الروبوت التحليلي:</strong> مقارنة آخر حصتين في <b>${analyticsSelectedKey}</b>: إجمالي الحجم <b>${vDiff>=0?'ارتفع +' : 'تناقص '}${vDiff} kg</b>.`;
       } else {
         botEl.innerHTML = `<strong>🤖 الروبوت التحليلي:</strong> تحتاج إلى حصتين مسجلتين على الأقل في <b>${analyticsSelectedKey}</b> للمقارنة الدقيقة.`;
       }
@@ -761,7 +749,7 @@
     function updateRestDisplay() { document.getElementById('rest-time-display').textContent = `${String(Math.floor(restSecondsRemaining/60)).padStart(2,'0')}:${String(restSecondsRemaining%60).padStart(2,'0')}`; }
     function stopRestTimer() { clearInterval(restTimerInterval); restTimerInterval = null; document.getElementById('rest-bar').style.display = 'none'; }
 
-    function exportBackupJSON() { const b = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gym-nutrition-backup.json'; a.click(); }
+    function exportBackupJSON() { const b = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gym-cycle-backup.json'; a.click(); }
     function importBackupJSON(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (p && Array.isArray(p.logs)) { appState = { ...appState, ...p }; saveState(); renderWorkoutPage(); renderNutritionPage(); renderHistoryPage(); showToast('تم الاستيراد'); } } catch (err) {} }; r.readAsText(f); }
 
     function switchTab(t) {
