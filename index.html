@@ -357,16 +357,30 @@
   </nav>
 
   <script>
-    // Exact 8-step cycle requested: Upper, Lower, Boxing, Rest, Upper, Lower, Boxing, Rest
     const TRAINING_CYCLE = [
       { stepIndex: 0, key: 'Upper A', title: 'Upper A — أ 1 (10–18 / 6–8)', type: 'strength' },
       { stepIndex: 1, key: 'Lower A', title: 'Lower A — الدفتر (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
       { stepIndex: 2, key: 'Boxing A', title: 'Boxing A — Technique & Defense', type: 'boxing' },
       { stepIndex: 3, key: 'Rest 1', title: 'Rest 1 (راحة واستشفاء)', type: 'rest' },
-      { stepIndex: 4, key: 'Upper B', title: 'Upper B — أ 2 (12–15 / 8–12)', type: 'strength' },
+      { stepIndex: 4, key: 'Upper B', title: 'Upper B — نفس تمارين Upper A', type: 'strength' },
       { stepIndex: 5, key: 'Lower B', title: 'Lower B — الدفتر (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
       { stepIndex: 6, key: 'Boxing B', title: 'Boxing B — Attack & Conditioning', type: 'boxing' },
       { stepIndex: 7, key: 'Rest 2', title: 'Rest 2 (راحة واستشفاء)', type: 'rest' }
+    ];
+
+    const UPPER_EXERCISES = [
+      { name: 'Incline Press (صدر علوي)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Mid Chest (صدر وسط)', sets: 2, minReps: 10, maxReps: 18 },
+      { name: 'Lat Pulldown (ظهر لاتس)', sets: 3, minReps: 6, maxReps: 8 },
+      { name: 'Lower Back (أسفل الظهر)', sets: 2, minReps: 6, maxReps: 8 },
+      { name: 'Rear Delt Fly + Triceps (خلفي + ترايسبس)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Biceps Long Head (بايسبس طويلة)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Triceps Lateral Head (ترايسبس جانبية)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Side Delt (أكتاف جانبية)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Front Delt (أكتاف أمامية)', sets: 2, minReps: 10, maxReps: 18 },
+      { name: 'Forearms Flexors (سواعد)', sets: 2, minReps: 10, maxReps: 18 },
+      { name: 'Wrist Curl (ريست كيرل)', sets: 2, minReps: 10, maxReps: 18 },
+      { name: 'Abs Top Pull (بطن سحب علوي)', sets: 3, minReps: 10, maxReps: 18 }
     ];
 
     const LOWER_NOTEBOOK_EXERCISES = [
@@ -378,34 +392,9 @@
     ];
 
     const WORKOUT_TEMPLATES = {
-      'Upper A': [
-        { name: 'Incline Press (صدر علوي)', sets: 3, minReps: 10, maxReps: 18 },
-        { name: 'Mid Chest (صدر وسط)', sets: 2, minReps: 10, maxReps: 18 },
-        { name: 'Lat Pulldown (ظهر لاتس)', sets: 3, minReps: 6, maxReps: 8 },
-        { name: 'Lower Back (أسفل الظهر)', sets: 2, minReps: 6, maxReps: 8 },
-        { name: 'Rear Delt Fly + Triceps (خلفي + ترايسبس)', sets: 3, minReps: 10, maxReps: 18 },
-        { name: 'Biceps Long Head (بايسبس طويلة)', sets: 3, minReps: 10, maxReps: 18 },
-        { name: 'Triceps Lateral Head (ترايسبس جانبية)', sets: 3, minReps: 10, maxReps: 18 },
-        { name: 'Side Delt (أكتاف جانبية)', sets: 3, minReps: 10, maxReps: 18 },
-        { name: 'Front Delt (أكتاف أمامية)', sets: 2, minReps: 10, maxReps: 18 },
-        { name: 'Forearms Flexors (سواعد)', sets: 2, minReps: 10, maxReps: 18 },
-        { name: 'Wrist Curl (ريست كيرل)', sets: 2, minReps: 10, maxReps: 18 },
-        { name: 'Abs Top Pull (بطن سحب علوي)', sets: 3, minReps: 10, maxReps: 18 }
-      ],
+      'Upper A': UPPER_EXERCISES,
       'Lower A': LOWER_NOTEBOOK_EXERCISES,
-      'Upper B': [
-        { name: 'Incline Press (صدر علوي)', sets: 3, minReps: 12, maxReps: 15 },
-        { name: 'Lower Chest (صدر سفلي)', sets: 2, minReps: 12, maxReps: 15 },
-        { name: 'Lat Pulldown (ظهر لاتس)', sets: 3, minReps: 8, maxReps: 12 },
-        { name: 'Dumbbell Mid Chest (صدر وسط دامبل)', sets: 2, minReps: 8, maxReps: 12 },
-        { name: 'Rear Delt Fly + Triceps (خلفي + ترايسبس)', sets: 3, minReps: 12, maxReps: 15 },
-        { name: 'Biceps Long Head (بايسبس طويلة)', sets: 3, minReps: 12, maxReps: 15 },
-        { name: 'Triceps Lateral Head (ترايسبس جانبية)', sets: 3, minReps: 12, maxReps: 15 },
-        { name: 'Front Delt (أكتاف أمامية)', sets: 2, minReps: 12, maxReps: 15 },
-        { name: 'Forearms Extensors (سواعد أمامية)', sets: 2, minReps: 12, maxReps: 15 },
-        { name: 'Reverse Curl (ريفيرس كيرل)', sets: 2, minReps: 12, maxReps: 15 },
-        { name: 'Abs 3 Pulls (بطن 3 سحب)', sets: 3, minReps: 12, maxReps: 15 }
-      ],
+      'Upper B': UPPER_EXERCISES,
       'Lower B': LOWER_NOTEBOOK_EXERCISES
     };
 
@@ -431,7 +420,7 @@
       }
     };
 
-    const STORAGE_KEY = 'gym_notebook_tracker_v8';
+    const STORAGE_KEY = 'gym_notebook_tracker_v9';
     let appState = {
       currentStepIndex: 0,
       cycleCount: 1,
@@ -457,6 +446,7 @@
       try {
         const raw =
           localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('gym_notebook_tracker_v8') ||
           localStorage.getItem('gym_notebook_tracker_v7') ||
           localStorage.getItem('gym_notebook_tracker_v6') ||
           localStorage.getItem('gym_notebook_tracker_v5') ||
@@ -512,11 +502,13 @@
       return appState.logs.filter(l => l.sessionKey === k).sort((a, b) => new Date(a.date) - new Date(b.date));
     }
 
-    // Keep previous weights & reps inside the inputs so they never disappear
     function getPreviousExerciseData(sessionKey, exerciseName) {
-      const sameKeyLogs = getLogsForSessionKey(sessionKey);
-      for (let i = sameKeyLogs.length - 1; i >= 0; i--) {
-        const found = (sameKeyLogs[i].exercises || []).find(e => e.name === exerciseName && e.sets.some(s => Number(s.weight) > 0 || Number(s.reps) > 0));
+      const keysToCheck = (sessionKey === 'Upper A' || sessionKey === 'Upper B') ? ['Upper A', 'Upper B'] : [sessionKey];
+      const candidates = appState.logs
+        .filter(l => keysToCheck.includes(l.sessionKey))
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+      for (let i = candidates.length - 1; i >= 0; i--) {
+        const found = (candidates[i].exercises || []).find(e => e.name === exerciseName && e.sets.some(s => Number(s.weight) > 0 || Number(s.reps) > 0));
         if (found) return found;
       }
       return null;
@@ -821,7 +813,6 @@
       document.getElementById('cycle-full-list').innerHTML = TRAINING_CYCLE.map(s => `<div class="ex-card"><div class="flex-between"><strong>#${s.stepIndex+1} — ${s.title}</strong><button class="btn-secondary" style="padding:5px 10px;" onclick="jumpToCycleStep(${s.stepIndex});switchTab('workout');">فتح</button></div></div>`).join('');
     }
 
-    // Compact dual-axis chart: Left = Weight (red), Right = Reps (blue), Bottom = Date with upward arrows
     function buildCompactDualAxisChartSVG(points) {
       const recent = points.slice(-7), n = recent.length;
       const svgW = Math.max(420, n * 68), svgH = 215, padL = 46, padR = 46, padT = 22, padB = 34;
@@ -849,7 +840,6 @@
               <path d="M0,0 L7,3.5 L0,7 z" fill="#3B82F6" />
             </marker>
           </defs>
-          <!-- Left axis (Weight) + Right axis (Reps) + Connected bottom axis (Date) -->
           <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#EF4444" stroke-width="2" />
           <line x1="${svgW-padR}" y1="${padT}" x2="${svgW-padR}" y2="${padT+plotH}" stroke="#3B82F6" stroke-width="2" />
           <line x1="${padL}" y1="${padT+plotH}" x2="${svgW-padR}" y2="${padT+plotH}" stroke="#94A3B8" stroke-width="2" />
