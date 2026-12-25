@@ -77,8 +77,8 @@
 
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
 
-    .cycle-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    @media (min-width: 700px) { .cycle-strip { grid-template-columns: repeat(9, 1fr); } }
+    .cycle-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    @media (min-width: 680px) { .cycle-strip { grid-template-columns: repeat(8, 1fr); } }
     .cycle-step { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 5px; text-align: center; font-size: 0.72rem; color: var(--muted); cursor: pointer; }
     .cycle-step.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.18); color: #fff; font-weight: 800; }
     .cycle-step .step-num { display: block; font-size: 0.66rem; opacity: 0.8; margin-bottom: 2px; }
@@ -97,6 +97,16 @@
     .set-row.done { border-color: var(--green); background: rgba(16, 185, 129, 0.1); }
     .set-input-wrap { display: flex; flex-direction: column; gap: 2px; }
     .set-input-wrap span { font-size: 0.68rem; color: var(--muted); text-align: center; }
+
+    input[type="number"], input[type="text"], textarea, select {
+      width: 100%; background: #090E1A; border: 1px solid #283553; color: var(--text);
+      border-radius: 9px; padding: 8px 8px; font-size: 0.92rem; font-weight: 700; text-align: center; font-family: inherit;
+    }
+    textarea, input[type="text"] { text-align: right; padding: 10px 12px; font-weight: 500; }
+    select { text-align: right; padding: 10px 12px; }
+
+    .check-btn { padding: 9px 6px; border-radius: 9px; font-size: 0.8rem; background: #1E293B; color: #CBD5E1; border: 1px solid #334155; }
+    .check-btn.completed { background: var(--green); color: #052E16; border-color: var(--green); }
 
     .box-drill-card {
       background: var(--bg-sub);
@@ -132,18 +142,6 @@
       color: #6EE7B7;
     }
 
-    input[type="number"], input[type="text"], textarea, select {
-      width: 100%; background: #090E1A; border: 1px solid #283553; color: var(--text);
-      border-radius: 9px; padding: 8px 8px; font-size: 0.92rem; font-weight: 700; text-align: center; font-family: inherit;
-    }
-    textarea, input[type="text"] { text-align: right; padding: 10px 12px; font-weight: 500; }
-    select { text-align: right; padding: 10px 12px; }
-
-    .check-btn { padding: 9px 6px; border-radius: 9px; font-size: 0.8rem; background: #1E293B; color: #CBD5E1; border: 1px solid #334155; }
-    .check-btn.completed { background: var(--green); color: #052E16; border-color: var(--green); }
-
-    .prev-perf-box { margin-top: 10px; padding: 10px 12px; background: #090E1A; border: 1px solid var(--border); border-radius: 11px; font-size: 0.82rem; color: var(--muted); }
-
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (min-width: 768px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
     .grid-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -153,15 +151,17 @@
     .stat-val { font-size: 1.32rem; font-weight: 900; margin-top: 4px; }
 
     .chart-shell {
-      background: #F8FAFC;
-      color: #0F172A;
-      border: 2px solid #1E293B;
-      border-radius: 16px;
-      padding: 14px;
+      max-width: 580px;
+      margin: 0 auto;
+      background: #0B1220;
+      color: #F8FAFC;
+      border: 1px solid #263654;
+      border-radius: 14px;
+      padding: 12px;
       overflow-x: auto;
     }
-    .chart-legend { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 0.86rem; font-weight: 900; }
-    .legend-line { display: inline-block; width: 18px; height: 4px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+    .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 0.8rem; font-weight: 800; }
+    .legend-line { display: inline-block; width: 16px; height: 3.5px; border-radius: 999px; margin-left: 5px; vertical-align: middle; }
 
     .food-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -194,6 +194,7 @@
     .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .muted { color: var(--muted); font-size: 0.84rem; }
+    .prev-perf-box { margin-top: 10px; padding: 10px 12px; background: #090E1A; border: 1px solid var(--border); border-radius: 11px; font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -203,7 +204,7 @@
   <div id="rest-bar" class="rest-bar">
     <div>
       <div id="rest-label" style="font-size:0.75rem; color:#93C5FD;">⏱️ مؤقت التوقيت</div>
-      <div id="rest-time-display" style="font-size:1.35rem; font-weight:900; color:#fff;" dir="ltr">02:00</div>
+      <div id="rest-time-display" style="font-size:1.35rem; font-weight:900; color:#fff;" dir="ltr">01:30</div>
     </div>
     <div class="flex-gap">
       <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="adjustRestTimer(-15)">-15s</button>
@@ -234,7 +235,7 @@
       <div class="card">
         <div class="flex-between">
           <div>
-            <span class="pill pill-amber" id="cycle-step-badge">الدورة #1 • الخطوة 1/9</span>
+            <span class="pill pill-amber" id="cycle-step-badge">الدورة #1 • الخطوة 1/8</span>
             <h1 style="margin:6px 0 2px; font-size:1.3rem;" id="active-session-title">Upper A</h1>
             <div class="muted" id="active-session-subtitle">حفظ تلقائي للعدادات</div>
           </div>
@@ -297,7 +298,7 @@
         <div class="flex-between" style="margin-bottom:10px;">
           <div>
             <h2 style="margin:0; font-size:1.2rem;">🥊 Boxing A & B — تعديل الجولات والتوقيت</h2>
-            <div class="muted">عدّل عدد المجموعات، مدة كل جولة بالدقائق، والراحة — وزِد الجولات أسبوعياً كيفما بغيتي</div>
+            <div class="muted">عدّل عدد المجموعات، مدة كل جولة بالدقائق، والراحة</div>
           </div>
           <div class="flex-gap">
             <button class="nav-btn" id="btn-box-tab-a" onclick="selectBoxingSession('Boxing A')">Boxing A</button>
@@ -310,7 +311,7 @@
 
     <section id="page-cycle" class="page">
       <div class="card">
-        <h2 style="margin:0 0 10px; font-size:1.15rem;">🔄 الدورة التدريبية (Upper A → Lower → Boxing A → Upper B → Rest 1 → Upper A → Lower → Boxing B → Rest 2)</h2>
+        <h2 style="margin:0 0 10px; font-size:1.15rem;">🔄 الدورة التدريبية (Upper A → Lower A → Boxing A → Rest 1 → Upper B → Lower B → Boxing B → Rest 2)</h2>
         <div id="cycle-full-list"></div>
       </div>
     </section>
@@ -318,8 +319,8 @@
     <section id="page-analytics" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
-          <h2 style="margin:0; font-size:1.15rem;">📈 مبيان الأوزان (أزرق) والتكرارات (أحمر)</h2>
-          <span class="pill">منحنى الأوزان والتكرارات</span>
+          <h2 style="margin:0; font-size:1.15rem;">📈 مبيان الأوزان (أحمر) والتكرارات (أزرق)</h2>
+          <span class="pill">حسب التاريخ</span>
         </div>
         <div class="flex-gap" id="analytics-session-tabs" style="margin-bottom:12px;"></div>
         <div class="grid-4" id="analytics-summary-grid"></div>
@@ -356,16 +357,24 @@
   </nav>
 
   <script>
+    // Exact 8-step cycle requested: Upper, Lower, Boxing, Rest, Upper, Lower, Boxing, Rest
     const TRAINING_CYCLE = [
       { stepIndex: 0, key: 'Upper A', title: 'Upper A — أ 1 (10–18 / 6–8)', type: 'strength' },
-      { stepIndex: 1, key: 'Lower', title: 'Lower — الدفتر (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
+      { stepIndex: 1, key: 'Lower A', title: 'Lower A — الدفتر (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
       { stepIndex: 2, key: 'Boxing A', title: 'Boxing A — Technique & Defense', type: 'boxing' },
-      { stepIndex: 3, key: 'Upper B', title: 'Upper B — أ 2 (12–15 / 8–12)', type: 'strength' },
-      { stepIndex: 4, key: 'Rest 1', title: 'Rest 1 (راحة واستشفاء)', type: 'rest' },
-      { stepIndex: 5, key: 'Upper A', title: 'Upper A — أ 1 (10–18 / 6–8)', type: 'strength' },
-      { stepIndex: 6, key: 'Lower', title: 'Lower — الدفتر (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
-      { stepIndex: 7, key: 'Boxing B', title: 'Boxing B — Attack & Conditioning', type: 'boxing' },
-      { stepIndex: 8, key: 'Rest 2', title: 'Rest 2 (راحة واستشفاء)', type: 'rest' }
+      { stepIndex: 3, key: 'Rest 1', title: 'Rest 1 (راحة واستشفاء)', type: 'rest' },
+      { stepIndex: 4, key: 'Upper B', title: 'Upper B — أ 2 (12–15 / 8–12)', type: 'strength' },
+      { stepIndex: 5, key: 'Lower B', title: 'Lower B — الدفتر (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
+      { stepIndex: 6, key: 'Boxing B', title: 'Boxing B — Attack & Conditioning', type: 'boxing' },
+      { stepIndex: 7, key: 'Rest 2', title: 'Rest 2 (راحة واستشفاء)', type: 'rest' }
+    ];
+
+    const LOWER_NOTEBOOK_EXERCISES = [
+      { name: 'Quad Squat / Smith (فخذ أمامي سكواد)', sets: 3, minReps: 8, maxReps: 15 },
+      { name: 'Leg Curl Machine (فخذ خلفي مشين)', sets: 3, minReps: 10, maxReps: 15 },
+      { name: 'Cable Adduction (فخذ داخلي كابل)', sets: 3, minReps: 12, maxReps: 20 },
+      { name: 'Barbell Glutes (جلوتس بار)', sets: 4, minReps: 8, maxReps: 12 },
+      { name: 'Calves (سمانة)', sets: 3, minReps: 12, maxReps: 20 }
     ];
 
     const WORKOUT_TEMPLATES = {
@@ -383,13 +392,7 @@
         { name: 'Wrist Curl (ريست كيرل)', sets: 2, minReps: 10, maxReps: 18 },
         { name: 'Abs Top Pull (بطن سحب علوي)', sets: 3, minReps: 10, maxReps: 18 }
       ],
-      'Lower': [
-        { name: 'Quad Squat / Smith (فخذ أمامي سكواد)', sets: 3, minReps: 8, maxReps: 15 },
-        { name: 'Leg Curl Machine (فخذ خلفي مشين)', sets: 3, minReps: 10, maxReps: 15 },
-        { name: 'Cable Adduction (فخذ داخلي كابل)', sets: 3, minReps: 12, maxReps: 20 },
-        { name: 'Barbell Glutes (جلوتس بار)', sets: 4, minReps: 8, maxReps: 12 },
-        { name: 'Calves (سمانة)', sets: 3, minReps: 12, maxReps: 20 }
-      ],
+      'Lower A': LOWER_NOTEBOOK_EXERCISES,
       'Upper B': [
         { name: 'Incline Press (صدر علوي)', sets: 3, minReps: 12, maxReps: 15 },
         { name: 'Lower Chest (صدر سفلي)', sets: 2, minReps: 12, maxReps: 15 },
@@ -402,7 +405,8 @@
         { name: 'Forearms Extensors (سواعد أمامية)', sets: 2, minReps: 12, maxReps: 15 },
         { name: 'Reverse Curl (ريفيرس كيرل)', sets: 2, minReps: 12, maxReps: 15 },
         { name: 'Abs 3 Pulls (بطن 3 سحب)', sets: 3, minReps: 12, maxReps: 15 }
-      ]
+      ],
+      'Lower B': LOWER_NOTEBOOK_EXERCISES
     };
 
     const BOXING_DEFAULTS = {
@@ -427,7 +431,7 @@
       }
     };
 
-    const STORAGE_KEY = 'gym_notebook_tracker_v7';
+    const STORAGE_KEY = 'gym_notebook_tracker_v8';
     let appState = {
       currentStepIndex: 0,
       cycleCount: 1,
@@ -444,12 +448,8 @@
 
     function cloneBoxingDefaults() {
       return {
-        'Boxing A': {
-          drills: BOXING_DEFAULTS['Boxing A'].drills.map(d => ({ ...d, completedRounds: Array(d.rounds).fill(false) }))
-        },
-        'Boxing B': {
-          drills: BOXING_DEFAULTS['Boxing B'].drills.map(d => ({ ...d, completedRounds: Array(d.rounds).fill(false) }))
-        }
+        'Boxing A': { drills: BOXING_DEFAULTS['Boxing A'].drills.map(d => ({ ...d, completedRounds: Array(d.rounds).fill(false) })) },
+        'Boxing B': { drills: BOXING_DEFAULTS['Boxing B'].drills.map(d => ({ ...d, completedRounds: Array(d.rounds).fill(false) })) }
       };
     }
 
@@ -457,6 +457,7 @@
       try {
         const raw =
           localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('gym_notebook_tracker_v7') ||
           localStorage.getItem('gym_notebook_tracker_v6') ||
           localStorage.getItem('gym_notebook_tracker_v5') ||
           localStorage.getItem('gym_notebook_tracker_v4') ||
@@ -500,8 +501,25 @@
       } catch (e) { return iso; }
     }
 
+    function formatShortDay(iso) {
+      try {
+        const d = new Date(iso);
+        return `${d.getDate()}/${d.getMonth() + 1}`;
+      } catch (e) { return ''; }
+    }
+
     function getLogsForSessionKey(k) {
       return appState.logs.filter(l => l.sessionKey === k).sort((a, b) => new Date(a.date) - new Date(b.date));
+    }
+
+    // Keep previous weights & reps inside the inputs so they never disappear
+    function getPreviousExerciseData(sessionKey, exerciseName) {
+      const sameKeyLogs = getLogsForSessionKey(sessionKey);
+      for (let i = sameKeyLogs.length - 1; i >= 0; i--) {
+        const found = (sameKeyLogs[i].exercises || []).find(e => e.name === exerciseName && e.sets.some(s => Number(s.weight) > 0 || Number(s.reps) > 0));
+        if (found) return found;
+      }
+      return null;
     }
 
     function ensureDraft() {
@@ -514,12 +532,15 @@
           appState.drafts[dk] = {
             sessionKey: step.key,
             notes: '',
-            exercises: tpl.map(t => ({
-              name: t.name,
-              minReps: t.minReps,
-              maxReps: t.maxReps,
-              sets: Array.from({ length: t.sets }, () => ({ weight: '', reps: '', completed: false }))
-            }))
+            exercises: tpl.map(t => {
+              const prev = getPreviousExerciseData(step.key, t.name);
+              const sets = [];
+              for (let i = 0; i < t.sets; i++) {
+                const ps = prev && prev.sets[i] ? prev.sets[i] : null;
+                sets.push({ weight: ps ? ps.weight : '', reps: ps ? ps.reps : '', completed: false });
+              }
+              return { name: t.name, minReps: t.minReps, maxReps: t.maxReps, sets };
+            })
           };
           saveState();
         }
@@ -545,7 +566,7 @@
 
       const step = TRAINING_CYCLE[appState.currentStepIndex];
       const draft = ensureDraft();
-      document.getElementById('cycle-step-badge').textContent = `الدورة #${appState.cycleCount} • الخطوة ${step.stepIndex + 1}/9`;
+      document.getElementById('cycle-step-badge').textContent = `الدورة #${appState.cycleCount} • الخطوة ${step.stepIndex + 1}/8`;
       document.getElementById('active-session-title').textContent = step.title;
 
       const body = document.getElementById('workout-body');
@@ -647,8 +668,7 @@
           type: 'boxing',
           date: new Date().toISOString(),
           notes: draft.notes || '',
-          boxingSummary: `${totalRoundsDone} جولات • ${totalMinutesDone} دقيقة`,
-          drills: drills.map(d => ({ name: d.name, rounds: d.rounds, minutes: d.minutes, done: (d.completedRounds || []).filter(Boolean).length }))
+          boxingSummary: `${totalRoundsDone} جولات • ${totalMinutesDone} دقيقة`
         });
       } else {
         appState.logs.push({
@@ -731,56 +751,24 @@
       drill.rounds = r;
       const old = drill.completedRounds || [];
       drill.completedRounds = Array.from({ length: r }, (_, i) => Boolean(old[i]));
-      saveState();
-      renderBoxingPage();
+      saveState(); renderBoxingPage();
     }
-    function updateDrillMinutes(key, di, mins) {
-      appState.boxingConfig[key].drills[di].minutes = Math.max(0.5, Number(mins) || 1);
-      saveState();
-    }
-    function updateDrillRest(key, di, restSec) {
-      appState.boxingConfig[key].drills[di].restSec = Math.max(0, Number(restSec) || 0);
-      saveState();
-    }
+    function updateDrillMinutes(key, di, mins) { appState.boxingConfig[key].drills[di].minutes = Math.max(0.5, Number(mins) || 1); saveState(); }
+    function updateDrillRest(key, di, restSec) { appState.boxingConfig[key].drills[di].restSec = Math.max(0, Number(restSec) || 0); saveState(); }
     function toggleBoxingRound(key, di, ri) {
       const drill = appState.boxingConfig[key].drills[di];
       drill.completedRounds[ri] = !drill.completedRounds[ri];
-      saveState();
-      renderBoxingPage();
-      if (drill.completedRounds[ri] && drill.restSec > 0) {
-        startRestTimer(drill.restSec, `🥊 راحة ${drill.name}`);
-      }
+      saveState(); renderBoxingPage();
+      if (drill.completedRounds[ri] && drill.restSec > 0) startRestTimer(drill.restSec, `🥊 راحة ${drill.name}`);
     }
-    function addBoxingDrill(key) {
-      appState.boxingConfig[key].drills.push({
-        name: 'تمرين جديد',
-        rounds: 3,
-        minutes: 3,
-        restSec: 60,
-        completedRounds: [false, false, false]
-      });
-      saveState();
-      renderBoxingPage();
-    }
-    function removeBoxingDrill(key, di) {
-      appState.boxingConfig[key].drills.splice(di, 1);
-      saveState();
-      renderBoxingPage();
-    }
+    function addBoxingDrill(key) { appState.boxingConfig[key].drills.push({ name: 'تمرين جديد', rounds: 3, minutes: 3, restSec: 60, completedRounds: [false,false,false] }); saveState(); renderBoxingPage(); }
+    function removeBoxingDrill(key, di) { appState.boxingConfig[key].drills.splice(di, 1); saveState(); renderBoxingPage(); }
     function saveBoxingToHistory(key) {
       const drills = appState.boxingConfig[key]?.drills || [];
       const totalRoundsDone = drills.reduce((acc, d) => acc + (d.completedRounds || []).filter(Boolean).length, 0);
       const totalMinutesDone = drills.reduce((acc, d) => acc + (d.completedRounds || []).filter(Boolean).length * (Number(d.minutes) || 0), 0);
-      appState.logs.push({
-        id: 'log_' + Date.now(),
-        sessionKey: key,
-        type: 'boxing',
-        date: new Date().toISOString(),
-        boxingSummary: `${totalRoundsDone} جولات • ${totalMinutesDone} دقيقة`,
-        drills: drills.map(d => ({ name: d.name, rounds: d.rounds, minutes: d.minutes, done: (d.completedRounds || []).filter(Boolean).length }))
-      });
-      saveState();
-      showToast(`تم حفظ ${key} في السجل`);
+      appState.logs.push({ id: 'log_' + Date.now(), sessionKey: key, type: 'boxing', date: new Date().toISOString(), boxingSummary: `${totalRoundsDone} جولات • ${totalMinutesDone} دقيقة` });
+      saveState(); showToast(`تم حفظ ${key} في السجل`);
     }
 
     function renderBoxingPage() {
@@ -806,27 +794,15 @@
                   <input type="text" style="max-width:290px;" value="${escapeAttr(d.name)}" oninput="appState.boxingConfig['${selectedBoxingKey}'].drills[${di}].name=this.value;saveState();" />
                   <div class="flex-gap">
                     <span class="pill pill-amber">${doneCount}/${d.rounds} جولات</span>
-                    <button class="btn-primary" style="padding:6px 10px;font-size:0.78rem;" onclick="startRestTimer(${Math.round((Number(d.minutes)||1)*60)}, '🥊 ${escapeAttr(d.name)}')">▶ مؤقت الجولة (${d.minutes} د)</button>
+                    <button class="btn-primary" style="padding:6px 10px;font-size:0.78rem;" onclick="startRestTimer(${Math.round((Number(d.minutes)||1)*60)}, '🥊 ${escapeAttr(d.name)}')">▶ مؤقت (${d.minutes} د)</button>
                     <button class="btn-red" style="padding:6px 9px;font-size:0.76rem;" onclick="removeBoxingDrill('${selectedBoxingKey}', ${di})">🗑️</button>
                   </div>
                 </div>
                 <div class="box-controls">
-                  <div class="set-input-wrap">
-                    <span>عدد الجولات</span>
-                    <input type="number" min="1" max="20" dir="ltr" value="${d.rounds}" onchange="updateDrillRounds('${selectedBoxingKey}', ${di}, this.value)" />
-                  </div>
-                  <div class="set-input-wrap">
-                    <span>مدة الجولة (دقائق)</span>
-                    <input type="number" min="0.5" step="0.5" dir="ltr" value="${d.minutes}" onchange="updateDrillMinutes('${selectedBoxingKey}', ${di}, this.value)" />
-                  </div>
-                  <div class="set-input-wrap">
-                    <span>الراحة (ثواني)</span>
-                    <input type="number" min="0" step="5" dir="ltr" value="${d.restSec}" onchange="updateDrillRest('${selectedBoxingKey}', ${di}, this.value)" />
-                  </div>
-                  <div class="set-input-wrap">
-                    <span>المجموع</span>
-                    <div class="pill" style="padding:8px;text-align:center;">${(d.rounds * d.minutes).toFixed(1)} د</div>
-                  </div>
+                  <div class="set-input-wrap"><span>الجولات</span><input type="number" min="1" max="20" dir="ltr" value="${d.rounds}" onchange="updateDrillRounds('${selectedBoxingKey}', ${di}, this.value)" /></div>
+                  <div class="set-input-wrap"><span>المدة (د)</span><input type="number" min="0.5" step="0.5" dir="ltr" value="${d.minutes}" onchange="updateDrillMinutes('${selectedBoxingKey}', ${di}, this.value)" /></div>
+                  <div class="set-input-wrap"><span>الراحة (ث)</span><input type="number" min="0" step="5" dir="ltr" value="${d.restSec}" onchange="updateDrillRest('${selectedBoxingKey}', ${di}, this.value)" /></div>
+                  <div class="set-input-wrap"><span>المجموع</span><div class="pill" style="padding:8px;text-align:center;">${(d.rounds*d.minutes).toFixed(1)} د</div></div>
                 </div>
                 <div style="margin-top:8px;">
                   ${Array.from({ length: d.rounds }, (_, ri) => {
@@ -845,56 +821,70 @@
       document.getElementById('cycle-full-list').innerHTML = TRAINING_CYCLE.map(s => `<div class="ex-card"><div class="flex-between"><strong>#${s.stepIndex+1} — ${s.title}</strong><button class="btn-secondary" style="padding:5px 10px;" onclick="jumpToCycleStep(${s.stepIndex});switchTab('workout');">فتح</button></div></div>`).join('');
     }
 
-    function buildNotebookCurveSVG(points) {
-      const recent = points.slice(-10), n = recent.length;
-      const svgW = Math.max(580, n * 82), svgH = 290, padL = 56, padR = 56, padT = 26, padB = 48;
+    // Compact dual-axis chart: Left = Weight (red), Right = Reps (blue), Bottom = Date with upward arrows
+    function buildCompactDualAxisChartSVG(points) {
+      const recent = points.slice(-7), n = recent.length;
+      const svgW = Math.max(420, n * 68), svgH = 215, padL = 46, padR = 46, padT = 22, padB = 34;
       const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
       const ws = recent.map(p => p.maxWeight), rs = recent.map(p => p.totalReps);
-      const minW = Math.max(0, Math.floor(Math.min(...ws) - 2));
-      const maxW = Math.max(...ws, minW + 4) + 2;
-      const minR = Math.max(0, Math.floor(Math.min(...rs) - 2));
-      const maxR = Math.max(...rs, minR + 4) + 2;
+      const minW = Math.max(0, Math.floor(Math.min(...ws) - 2)), maxW = Math.max(...ws, minW + 4) + 2;
+      const minR = Math.max(0, Math.floor(Math.min(...rs) - 2)), maxR = Math.max(...rs, minR + 4) + 2;
 
       const gx = i => n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
       const gyW = w => padT + plotH - ((w - minW) / (maxW - minW)) * plotH;
       const gyR = r => padT + plotH - ((r - minR) / (maxR - minR)) * plotH;
 
-      const vGrid = recent.map((_, i) => `<line x1="${gx(i)}" y1="${padT}" x2="${gx(i)}" y2="${padT+plotH}" stroke="#CBD5E1" stroke-width="1" />`).join('');
-      const hGrid = [0, 0.2, 0.4, 0.6, 0.8, 1].map(ratio => {
-        const y = padT + plotH - ratio * plotH;
-        const wLbl = (minW + ratio * (maxW - minW)).toFixed(1);
-        const rLbl = Math.round(minR + ratio * (maxR - minR));
-        return `
-          <line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="#CBD5E1" stroke-width="1" />
-          <text x="${padL-8}" y="${y+4}" fill="#1D4ED8" font-size="11" font-weight="800" text-anchor="end">${wLbl}</text>
-          <text x="${svgW-padR+8}" y="${y+4}" fill="#DC2626" font-size="11" font-weight="800" text-anchor="start">${rLbl}</text>
-        `;
-      }).join('');
-
-      const wPts = recent.map((p, i) => ({ x: gx(i), y: gyW(p.maxWeight), val: p.maxWeight, lbl: `#${i+1}` }));
+      const wPts = recent.map((p, i) => ({ x: gx(i), y: gyW(p.maxWeight), val: p.maxWeight, day: formatShortDay(p.date) }));
       const rPts = recent.map((p, i) => ({ x: gx(i), y: gyR(p.totalReps), val: p.totalReps }));
       const wPath = wPts.map((c, i) => `${i?'L':'M'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
       const rPath = rPts.map((c, i) => `${i?'L':'M'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
 
       return `
         <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" dir="ltr" style="display:block;margin:0 auto;">
-          <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
-          ${vGrid}
-          ${hGrid}
-          ${n > 1 ? `<path d="${rPath}" fill="none" stroke="#DC2626" stroke-width="2.6" /><path d="${wPath}" fill="none" stroke="#2563EB" stroke-width="3" />` : ''}
+          <defs>
+            <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="#EF4444" />
+            </marker>
+            <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="#3B82F6" />
+            </marker>
+          </defs>
+          <!-- Left axis (Weight) + Right axis (Reps) + Connected bottom axis (Date) -->
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#EF4444" stroke-width="2" />
+          <line x1="${svgW-padR}" y1="${padT}" x2="${svgW-padR}" y2="${padT+plotH}" stroke="#3B82F6" stroke-width="2" />
+          <line x1="${padL}" y1="${padT+plotH}" x2="${svgW-padR}" y2="${padT+plotH}" stroke="#94A3B8" stroke-width="2" />
+
+          <text x="${padL-6}" y="${padT-6}" fill="#FCA5A5" font-size="10" font-weight="800" text-anchor="middle">kg</text>
+          <text x="${svgW-padR+6}" y="${padT-6}" fill="#93C5FD" font-size="10" font-weight="800" text-anchor="middle">reps</text>
+
+          ${[0, 0.5, 1].map(ratio => {
+            const y = padT + plotH - ratio * plotH;
+            return `
+              <line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="#1E293B" stroke-dasharray="3,3" />
+              <text x="${padL-7}" y="${y+3.5}" fill="#FCA5A5" font-size="9.5" text-anchor="end">${(minW+ratio*(maxW-minW)).toFixed(0)}</text>
+              <text x="${svgW-padR+7}" y="${y+3.5}" fill="#93C5FD" font-size="9.5" text-anchor="start">${Math.round(minR+ratio*(maxR-minR))}</text>
+            `;
+          }).join('')}
+
+          ${n > 1 ? `
+            <path d="${wPath}" fill="none" stroke="#EF4444" stroke-width="2.5" marker-end="url(#arrRed)" />
+            <path d="${rPath}" fill="none" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#arrBlue)" />
+          ` : ''}
+
           ${wPts.map((c, i) => `
-            <circle cx="${c.x}" cy="${c.y}" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
-            <text x="${c.x}" y="${c.y-9}" fill="#1E3A8A" font-size="10.5" font-weight="900" text-anchor="middle">${c.val}kg</text>
-            <circle cx="${rPts[i].x}" cy="${rPts[i].y}" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5" />
-            <text x="${rPts[i].x}" y="${rPts[i].y+17}" fill="#991B1B" font-size="10.5" font-weight="900" text-anchor="middle">${rPts[i].val}r</text>
-            <text x="${c.x}" y="${svgH-14}" fill="#0F172A" font-size="11.5" font-weight="800" text-anchor="middle">${c.lbl}</text>
+            <circle cx="${c.x}" cy="${c.y}" r="4" fill="#EF4444" />
+            <text x="${c.x}" y="${c.y-7}" fill="#FCA5A5" font-size="9.5" font-weight="800" text-anchor="middle">${c.val}</text>
+            <circle cx="${rPts[i].x}" cy="${rPts[i].y}" r="4" fill="#3B82F6" />
+            <text x="${rPts[i].x}" y="${rPts[i].y+13}" fill="#93C5FD" font-size="9.5" font-weight="800" text-anchor="middle">${rPts[i].val}</text>
+            <text x="${c.x}" y="${svgH-8}" fill="#CBD5E1" font-size="10" font-weight="700" text-anchor="middle">${c.day}</text>
           `).join('')}
         </svg>
       `;
     }
 
     function renderAnalyticsPage() {
-      const keys = ['Upper A', 'Lower', 'Upper B'];
+      const keys = ['Upper A', 'Lower A', 'Upper B', 'Lower B'];
+      if (!keys.includes(analyticsSelectedKey)) analyticsSelectedKey = 'Upper A';
       document.getElementById('analytics-session-tabs').innerHTML = keys.map(k => `<button class="nav-btn ${analyticsSelectedKey===k?'active':''}" onclick="analyticsSelectedKey='${k}';renderAnalyticsPage();">${k}</button>`).join('');
       const logs = getLogsForSessionKey(analyticsSelectedKey);
       document.getElementById('analytics-summary-grid').innerHTML = `
@@ -925,14 +915,14 @@
 
       box.innerHTML = `
         <div class="chart-shell">
-          <div class="flex-between" style="margin-bottom:10px;">
+          <div class="flex-between" style="margin-bottom:8px;">
             <div class="chart-legend">
-              <span style="color:#1D4ED8;"><span class="legend-line" style="background:#2563EB;"></span>الأوزان (kg)</span>
-              <span style="color:#DC2626;"><span class="legend-line" style="background:#DC2626;"></span>التكرارات (Reps)</span>
+              <span style="color:#FCA5A5;"><span class="legend-line" style="background:#EF4444;"></span>الأوزان (يسار)</span>
+              <span style="color:#93C5FD;"><span class="legend-line" style="background:#3B82F6;"></span>التكرارات (يمين)</span>
             </div>
-            <span style="font-size:0.82rem;font-weight:800;color:#334155;">${escapeHtml(name)}</span>
+            <span style="font-size:0.78rem;color:#94A3B8;">الأسفل: التاريخ</span>
           </div>
-          ${buildNotebookCurveSVG(pts)}
+          ${buildCompactDualAxisChartSVG(pts)}
         </div>
       `;
     }
