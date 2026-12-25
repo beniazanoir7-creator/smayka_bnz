@@ -40,7 +40,7 @@
     }
 
     .header-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -68,60 +68,69 @@
     .btn-primary { background: var(--primary); color: #fff; padding: 10px 15px; font-size: 0.88rem; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-green { background: var(--green); color: #052E16; padding: 10px 15px; font-size: 0.88rem; }
-    .btn-amber { background: var(--amber); color: #1C1917; padding: 9px 14px; font-size: 0.85rem; }
     .btn-red { background: rgba(239, 68, 68, 0.18); border: 1px solid var(--accent); color: #FCA5A5; padding: 8px 12px; font-size: 0.82rem; }
     .btn-secondary { background: var(--bg-sub); border: 1px solid var(--border); color: var(--text); padding: 9px 13px; font-size: 0.84rem; }
 
-    main { max-width: 1020px; margin: 0 auto; padding: 16px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 16px; }
     .page { display: none; }
     .page.active { display: block; }
 
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
 
-    .cycle-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-    @media (min-width: 640px) { .cycle-strip { grid-template-columns: repeat(8, 1fr); } }
-    .cycle-step { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; font-size: 0.76rem; color: var(--muted); cursor: pointer; }
+    .cycle-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    @media (min-width: 700px) { .cycle-strip { grid-template-columns: repeat(9, 1fr); } }
+    .cycle-step { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 5px; text-align: center; font-size: 0.72rem; color: var(--muted); cursor: pointer; }
     .cycle-step.active { border-color: var(--primary); background: rgba(59, 130, 246, 0.18); color: #fff; font-weight: 800; }
-    .cycle-step .step-num { display: block; font-size: 0.68rem; opacity: 0.8; margin-bottom: 2px; }
+    .cycle-step .step-num { display: block; font-size: 0.66rem; opacity: 0.8; margin-bottom: 2px; }
 
     .progress-track { width: 100%; height: 10px; background: var(--bg-sub); border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--green)); width: 0%; transition: width 0.3s ease; }
-
-    .bot-box {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(239, 68, 68, 0.08));
-      border: 1px solid #2A3D66;
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 14px;
-    }
-    .bot-item {
-      background: rgba(9, 14, 26, 0.78);
-      border: 1px solid #1E2B47;
-      border-radius: 10px;
-      padding: 8px 11px;
-      margin-top: 8px;
-      font-size: 0.83rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
 
     .ex-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .ex-title { font-size: 1.06rem; font-weight: 900; color: #60A5FA; margin: 0; }
 
     .pill { display: inline-block; background: var(--bg-sub); border: 1px solid var(--border); color: #CBD5E1; font-size: 0.75rem; padding: 3px 9px; border-radius: 999px; }
-    .pill-green { background: rgba(16, 185, 129, 0.16); border-color: var(--green); color: #6EE7B7; }
     .pill-amber { background: rgba(245, 158, 11, 0.16); border-color: var(--amber); color: #FCD34D; }
-    .pill-red { background: rgba(239, 68, 68, 0.18); border-color: var(--accent); color: #FCA5A5; }
-    .pill-blue { background: rgba(59, 130, 246, 0.18); border-color: var(--primary); color: #93C5FD; }
 
     .set-row { display: grid; grid-template-columns: 62px 1fr 1fr 86px; gap: 8px; align-items: center; background: var(--bg-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; }
     .set-row.done { border-color: var(--green); background: rgba(16, 185, 129, 0.1); }
     .set-input-wrap { display: flex; flex-direction: column; gap: 2px; }
     .set-input-wrap span { font-size: 0.68rem; color: var(--muted); text-align: center; }
+
+    .box-drill-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .box-controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 640px) {
+      .box-controls { grid-template-columns: repeat(4, 1fr); }
+    }
+    .round-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #090E1A;
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      margin: 4px 0 0 4px;
+    }
+    .round-chip.done {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.18);
+      color: #6EE7B7;
+    }
 
     input[type="number"], input[type="text"], textarea, select {
       width: 100%; background: #090E1A; border: 1px solid #283553; color: var(--text);
@@ -143,9 +152,16 @@
     .stat-label { font-size: 0.78rem; color: var(--muted); }
     .stat-val { font-size: 1.32rem; font-weight: 900; margin-top: 4px; }
 
-    .chart-shell { background: #070C17; border: 1px solid #24365C; border-radius: 16px; padding: 16px; overflow-x: auto; }
-    .chart-legend { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 0.85rem; font-weight: 800; }
-    .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 6px; }
+    .chart-shell {
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 2px solid #1E293B;
+      border-radius: 16px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .chart-legend { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 0.86rem; font-weight: 900; }
+    .legend-line { display: inline-block; width: 18px; height: 4px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
 
     .food-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -186,8 +202,8 @@
 
   <div id="rest-bar" class="rest-bar">
     <div>
-      <div style="font-size:0.75rem; color:#93C5FD;">⏱️ مؤقت الراحة بين المجموعات</div>
-      <div id="rest-time-display" style="font-size:1.35rem; font-weight:900; color:#fff;" dir="ltr">01:30</div>
+      <div id="rest-label" style="font-size:0.75rem; color:#93C5FD;">⏱️ مؤقت التوقيت</div>
+      <div id="rest-time-display" style="font-size:1.35rem; font-weight:900; color:#fff;" dir="ltr">02:00</div>
     </div>
     <div class="flex-gap">
       <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="adjustRestTimer(-15)">-15s</button>
@@ -218,13 +234,13 @@
       <div class="card">
         <div class="flex-between">
           <div>
-            <span class="pill pill-amber" id="cycle-step-badge">الدورة #1 • الخطوة 1/8</span>
-            <h1 style="margin:6px 0 2px; font-size:1.3rem;" id="active-session-title">Upper A (أ 1)</h1>
-            <div class="muted" id="active-session-subtitle">حفظ تلقائي + مقارنة دقيقة مع الحصة السابقة</div>
+            <span class="pill pill-amber" id="cycle-step-badge">الدورة #1 • الخطوة 1/9</span>
+            <h1 style="margin:6px 0 2px; font-size:1.3rem;" id="active-session-title">Upper A</h1>
+            <div class="muted" id="active-session-subtitle">حفظ تلقائي للعدادات</div>
           </div>
           <div class="flex-gap">
-            <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(90)">⏱️ 90ث</button>
-            <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(150)">⏱️ 150ث</button>
+            <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(90, '⏱️ راحة')">⏱️ 90ث</button>
+            <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(150, '⏱️ راحة')">⏱️ 150ث</button>
           </div>
         </div>
         <div style="margin-top:12px;">
@@ -237,7 +253,6 @@
         <div class="cycle-strip" id="cycle-strip"></div>
       </div>
 
-      <div id="coach-bot-panel" class="bot-box"></div>
       <div id="workout-body"></div>
     </section>
 
@@ -280,7 +295,10 @@
     <section id="page-boxing" class="page">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
-          <h2 style="margin:0; font-size:1.2rem;">🥊 Boxing A & B</h2>
+          <div>
+            <h2 style="margin:0; font-size:1.2rem;">🥊 Boxing A & B — تعديل الجولات والتوقيت</h2>
+            <div class="muted">عدّل عدد المجموعات، مدة كل جولة بالدقائق، والراحة — وزِد الجولات أسبوعياً كيفما بغيتي</div>
+          </div>
           <div class="flex-gap">
             <button class="nav-btn" id="btn-box-tab-a" onclick="selectBoxingSession('Boxing A')">Boxing A</button>
             <button class="nav-btn" id="btn-box-tab-b" onclick="selectBoxingSession('Boxing B')">Boxing B</button>
@@ -292,7 +310,7 @@
 
     <section id="page-cycle" class="page">
       <div class="card">
-        <h2 style="margin:0 0 10px; font-size:1.15rem;">🔄 الدورة التدريبية (Upper A → Lower A → Boxing A → Rest 1 → Upper B → Lower B → Boxing B → Rest 2)</h2>
+        <h2 style="margin:0 0 10px; font-size:1.15rem;">🔄 الدورة التدريبية (Upper A → Lower → Boxing A → Upper B → Rest 1 → Upper A → Lower → Boxing B → Rest 2)</h2>
         <div id="cycle-full-list"></div>
       </div>
     </section>
@@ -301,11 +319,10 @@
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
           <h2 style="margin:0; font-size:1.15rem;">📈 مبيان الأوزان (أزرق) والتكرارات (أحمر)</h2>
-          <span class="pill">تحليل دقيق بدون أخطاء</span>
+          <span class="pill">منحنى الأوزان والتكرارات</span>
         </div>
         <div class="flex-gap" id="analytics-session-tabs" style="margin-bottom:12px;"></div>
         <div class="grid-4" id="analytics-summary-grid"></div>
-        <div id="coach-analytics-bot" class="bot-box"></div>
         <label style="display:block; font-size:0.84rem; color:#93C5FD; font-weight:700; margin-bottom:6px;">اختر التمرين:</label>
         <select id="analytics-exercise-select" onchange="renderAnalyticsExerciseDetails()"></select>
         <div id="analytics-exercise-details" style="margin-top:14px;"></div>
@@ -341,13 +358,14 @@
   <script>
     const TRAINING_CYCLE = [
       { stepIndex: 0, key: 'Upper A', title: 'Upper A — أ 1 (10–18 / 6–8)', type: 'strength' },
-      { stepIndex: 1, key: 'Lower A', title: 'Lower A — أرجل (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
+      { stepIndex: 1, key: 'Lower', title: 'Lower — الدفتر (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
       { stepIndex: 2, key: 'Boxing A', title: 'Boxing A — Technique & Defense', type: 'boxing' },
-      { stepIndex: 3, key: 'Rest 1', title: 'Rest 1 (راحة واستشفاء)', type: 'rest' },
-      { stepIndex: 4, key: 'Upper B', title: 'Upper B — أ 2 (12–15 / 8–12)', type: 'strength' },
-      { stepIndex: 5, key: 'Lower B', title: 'Lower B — خلفيات وأرداف (RDL، كابل، هيب ثرست)', type: 'strength' },
-      { stepIndex: 6, key: 'Boxing B', title: 'Boxing B — Attack & Conditioning', type: 'boxing' },
-      { stepIndex: 7, key: 'Rest 2', title: 'Rest 2 (راحة واستشفاء)', type: 'rest' }
+      { stepIndex: 3, key: 'Upper B', title: 'Upper B — أ 2 (12–15 / 8–12)', type: 'strength' },
+      { stepIndex: 4, key: 'Rest 1', title: 'Rest 1 (راحة واستشفاء)', type: 'rest' },
+      { stepIndex: 5, key: 'Upper A', title: 'Upper A — أ 1 (10–18 / 6–8)', type: 'strength' },
+      { stepIndex: 6, key: 'Lower', title: 'Lower — الدفتر (سكواد، مشين، كابل، بار، سمانة)', type: 'strength' },
+      { stepIndex: 7, key: 'Boxing B', title: 'Boxing B — Attack & Conditioning', type: 'boxing' },
+      { stepIndex: 8, key: 'Rest 2', title: 'Rest 2 (راحة واستشفاء)', type: 'rest' }
     ];
 
     const WORKOUT_TEMPLATES = {
@@ -365,7 +383,7 @@
         { name: 'Wrist Curl (ريست كيرل)', sets: 2, minReps: 10, maxReps: 18 },
         { name: 'Abs Top Pull (بطن سحب علوي)', sets: 3, minReps: 10, maxReps: 18 }
       ],
-      'Lower A': [
+      'Lower': [
         { name: 'Quad Squat / Smith (فخذ أمامي سكواد)', sets: 3, minReps: 8, maxReps: 15 },
         { name: 'Leg Curl Machine (فخذ خلفي مشين)', sets: 3, minReps: 10, maxReps: 15 },
         { name: 'Cable Adduction (فخذ داخلي كابل)', sets: 3, minReps: 12, maxReps: 20 },
@@ -384,32 +402,65 @@
         { name: 'Forearms Extensors (سواعد أمامية)', sets: 2, minReps: 12, maxReps: 15 },
         { name: 'Reverse Curl (ريفيرس كيرل)', sets: 2, minReps: 12, maxReps: 15 },
         { name: 'Abs 3 Pulls (بطن 3 سحب)', sets: 3, minReps: 12, maxReps: 15 }
-      ],
-      'Lower B': [
-        { name: 'Romanian Deadlift (RDL)', sets: 3, minReps: 8, maxReps: 12 },
-        { name: 'Lying Cable Leg Curl', sets: 2, minReps: 10, maxReps: 15 },
-        { name: 'Hip Thrust', sets: 2, minReps: 8, maxReps: 12 },
-        { name: 'Reverse Nordic Curl', sets: 2, minReps: 8, maxReps: 12 },
-        { name: 'Standing Calf Raises', sets: 3, minReps: 12, maxReps: 20 },
-        { name: 'Hanging Knee Raises', sets: 2, minReps: 10, maxReps: 15 }
       ]
     };
 
-    const BOXING_PROGRAMS = {
-      'Boxing A': { title: 'Boxing A — Technique & Defense', exercises: ['Jump Rope', 'Shadow Boxing', 'Footwork', 'Defense & Counter', 'Heavy Bag'] },
-      'Boxing B': { title: 'Boxing B — Attack & Conditioning', exercises: ['Jump Rope', 'Punch Combinations', 'Heavy Bag', 'Mountain Climbers'] }
+    const BOXING_DEFAULTS = {
+      'Boxing A': {
+        title: 'Boxing A — Technique & Defense',
+        drills: [
+          { name: 'Jump Rope (الحبل)', rounds: 3, minutes: 2, restSec: 60 },
+          { name: 'Shadow Boxing (ملاكمة الظل)', rounds: 3, minutes: 3, restSec: 60 },
+          { name: 'Footwork (حركة القدمين)', rounds: 3, minutes: 3, restSec: 60 },
+          { name: 'Defense & Counter (دفاع ومضاد)', rounds: 3, minutes: 3, restSec: 60 },
+          { name: 'Heavy Bag (الصاك)', rounds: 3, minutes: 5, restSec: 60 }
+        ]
+      },
+      'Boxing B': {
+        title: 'Boxing B — Attack & Conditioning',
+        drills: [
+          { name: 'Jump Rope (الحبل)', rounds: 3, minutes: 2, restSec: 60 },
+          { name: 'Punch Combinations (كومبنيشن)', rounds: 3, minutes: 3, restSec: 60 },
+          { name: 'Heavy Bag (الصاك)', rounds: 3, minutes: 5, restSec: 60 },
+          { name: 'Mountain Climbers (لياقة)', rounds: 3, minutes: 2, restSec: 45 }
+        ]
+      }
     };
 
-    const STORAGE_KEY = 'gym_notebook_tracker_v4';
-    let appState = { currentStepIndex: 0, cycleCount: 1, drafts: {}, logs: [], todayFoods: [], nutritionLogs: [] };
+    const STORAGE_KEY = 'gym_notebook_tracker_v7';
+    let appState = {
+      currentStepIndex: 0,
+      cycleCount: 1,
+      drafts: {},
+      logs: [],
+      todayFoods: [],
+      nutritionLogs: [],
+      boxingConfig: {}
+    };
     let selectedBoxingKey = 'Boxing A';
     let analyticsSelectedKey = 'Upper A';
     let restTimerInterval = null;
     let restSecondsRemaining = 90;
 
+    function cloneBoxingDefaults() {
+      return {
+        'Boxing A': {
+          drills: BOXING_DEFAULTS['Boxing A'].drills.map(d => ({ ...d, completedRounds: Array(d.rounds).fill(false) }))
+        },
+        'Boxing B': {
+          drills: BOXING_DEFAULTS['Boxing B'].drills.map(d => ({ ...d, completedRounds: Array(d.rounds).fill(false) }))
+        }
+      };
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gym_notebook_tracker_v3') || localStorage.getItem('gym_notebook_tracker_v2') || localStorage.getItem('gym_notebook_tracker_v1');
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('gym_notebook_tracker_v6') ||
+          localStorage.getItem('gym_notebook_tracker_v5') ||
+          localStorage.getItem('gym_notebook_tracker_v4') ||
+          localStorage.getItem('gym_notebook_tracker_v3');
         if (raw) {
           const p = JSON.parse(raw);
           appState = {
@@ -418,45 +469,39 @@
             drafts: p.drafts || {},
             logs: Array.isArray(p.logs) ? p.logs : [],
             todayFoods: Array.isArray(p.todayFoods) ? p.todayFoods : [],
-            nutritionLogs: Array.isArray(p.nutritionLogs) ? p.nutritionLogs : []
+            nutritionLogs: Array.isArray(p.nutritionLogs) ? p.nutritionLogs : [],
+            boxingConfig: p.boxingConfig && p.boxingConfig['Boxing A'] && p.boxingConfig['Boxing B'] ? p.boxingConfig : cloneBoxingDefaults()
           };
+          if (appState.currentStepIndex >= TRAINING_CYCLE.length) appState.currentStepIndex = 0;
+        } else {
+          appState.boxingConfig = cloneBoxingDefaults();
         }
-      } catch (e) {}
-    }
-    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} }
-    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 2500); }
-    function formatDateAr(iso) { try { const d = new Date(iso); return d.toLocaleDateString('ar-MA', { month: 'short', day: 'numeric' }) + ' • ' + d.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
-    function getLogsForSessionKey(k) { return appState.logs.filter(l => l.sessionKey === k).sort((a, b) => new Date(a.date) - new Date(b.date)); }
-
-    function compareExerciseLogs(prevEx, currEx) {
-      if (!prevEx || !currEx) return null;
-      const prevMaxW = Math.max(...prevEx.sets.map(s => Number(s.weight) || 0), 0);
-      const currMaxW = Math.max(...currEx.sets.map(s => Number(s.weight) || 0), 0);
-      const prevReps = prevEx.sets.reduce((a, s) => a + (Number(s.reps) || 0), 0);
-      const currReps = currEx.sets.reduce((a, s) => a + (Number(s.reps) || 0), 0);
-      const prevVol = prevEx.sets.reduce((a, s) => a + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0);
-      const currVol = currEx.sets.reduce((a, s) => a + ((Number(s.weight) || 0) * (Number(s.reps) || 0)), 0);
-
-      const wDiff = Number((currMaxW - prevMaxW).toFixed(2));
-      const rDiff = currReps - prevReps;
-      const vDiff = Number((currVol - prevVol).toFixed(1));
-
-      let status = 'ثابت', pill = 'pill';
-      if (wDiff > 0 || (wDiff === 0 && rDiff > 0)) { status = 'ارتفاع / تطور'; pill = 'pill-green'; }
-      else if (wDiff < 0 || (wDiff === 0 && rDiff < 0)) { status = 'تناقص'; pill = 'pill-red'; }
-      else if (vDiff > 0) { status = 'ارتفاع حجم'; pill = 'pill-blue'; }
-      else if (vDiff < 0) { status = 'تناقص حجم'; pill = 'pill-amber'; }
-
-      return { wDiff, rDiff, status, pill };
-    }
-
-    function getPreviousExerciseData(k, name) {
-      const list = getLogsForSessionKey(k);
-      for (let i = list.length - 1; i >= 0; i--) {
-        const f = (list[i].exercises || []).find(e => e.name === name && e.sets.some(s => Number(s.weight) > 0 || Number(s.reps) > 0));
-        if (f) return f;
+      } catch (e) {
+        appState.boxingConfig = cloneBoxingDefaults();
       }
-      return null;
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 2500);
+    }
+
+    function formatDateAr(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('ar-MA', { month: 'short', day: 'numeric' }) + ' • ' + d.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return iso; }
+    }
+
+    function getLogsForSessionKey(k) {
+      return appState.logs.filter(l => l.sessionKey === k).sort((a, b) => new Date(a.date) - new Date(b.date));
     }
 
     function ensureDraft() {
@@ -469,15 +514,12 @@
           appState.drafts[dk] = {
             sessionKey: step.key,
             notes: '',
-            exercises: tpl.map(t => {
-              const prev = getPreviousExerciseData(step.key, t.name);
-              const sets = [];
-              for (let i = 0; i < t.sets; i++) {
-                const ps = prev && prev.sets[i] ? prev.sets[i] : null;
-                sets.push({ weight: ps ? ps.weight : '', reps: ps ? ps.reps : '', completed: false });
-              }
-              return { name: t.name, minReps: t.minReps, maxReps: t.maxReps, sets };
-            })
+            exercises: tpl.map(t => ({
+              name: t.name,
+              minReps: t.minReps,
+              maxReps: t.maxReps,
+              sets: Array.from({ length: t.sets }, () => ({ weight: '', reps: '', completed: false }))
+            }))
           };
           saveState();
         }
@@ -488,54 +530,49 @@
       return appState.drafts[dk];
     }
 
-    function renderCoachBotForCurrentSession() {
-      const step = TRAINING_CYCLE[appState.currentStepIndex];
-      const panel = document.getElementById('coach-bot-panel');
-      if (step.type !== 'strength') { panel.style.display = 'none'; return; }
-      panel.style.display = 'block';
+    function jumpToCycleStep(i) {
+      appState.currentStepIndex = i;
+      saveState();
+      renderWorkoutPage();
+    }
 
-      const prevLogs = getLogsForSessionKey(step.key);
-      const lastLog = prevLogs.length ? prevLogs[prevLogs.length - 1] : null;
-      if (!lastLog) {
-        panel.innerHTML = `<strong>🤖 الروبوت التحليلي:</strong> أول حصة لك في <b>${step.key}</b>. سجّل أوزانك وتكراراتك باش نذكّرك بالتغييرات في الحصة الجاية.`;
+    function renderWorkoutPage() {
+      document.getElementById('cycle-strip').innerHTML = TRAINING_CYCLE.map(s =>
+        `<div class="cycle-step ${s.stepIndex === appState.currentStepIndex ? 'active' : ''}" onclick="jumpToCycleStep(${s.stepIndex})">
+          <span class="step-num">#${s.stepIndex + 1}</span><span>${s.key}</span>
+        </div>`
+      ).join('');
+
+      const step = TRAINING_CYCLE[appState.currentStepIndex];
+      const draft = ensureDraft();
+      document.getElementById('cycle-step-badge').textContent = `الدورة #${appState.cycleCount} • الخطوة ${step.stepIndex + 1}/9`;
+      document.getElementById('active-session-title').textContent = step.title;
+
+      const body = document.getElementById('workout-body');
+      if (step.type === 'boxing') {
+        document.getElementById('session-progress-text').textContent = 'Boxing';
+        document.getElementById('session-progress-bar').style.width = '100%';
+        body.innerHTML = `
+          <div class="card">
+            <h3 style="margin:0 0 8px;">${escapeHtml(step.title)}</h3>
+            <div class="muted" style="margin-bottom:10px;">يمكنك تعديل الجولات والتوقيت مباشرة من تبويب Boxing أو حفظ الحصة الآن.</div>
+            <div class="flex-gap">
+              <button class="btn-primary" onclick="selectedBoxingKey='${step.key}';switchTab('boxing');">🥊 فتح وتعديل ${step.key}</button>
+              <button class="btn-green" onclick="completeSession()">✅ حفظ ${step.key} والانتقال للتالي</button>
+            </div>
+          </div>`;
         return;
       }
 
-      const prevPrevLog = prevLogs.length >= 2 ? prevLogs[prevLogs.length - 2] : null;
-      const items = (lastLog.exercises || []).filter(ex => ex.sets.some(s => Number(s.weight) > 0 || Number(s.reps) > 0)).map(ex => {
-        const lastSetsTxt = ex.sets.map((s, i) => `S${i+1}:${s.weight||0}kg×${s.reps||0}`).join(' | ');
-        const olderEx = prevPrevLog ? (prevPrevLog.exercises || []).find(o => o.name === ex.name) : null;
-        const cmp = olderEx ? compareExerciseLogs(olderEx, ex) : null;
-        const badge = cmp
-          ? `<span class="pill ${cmp.pill}">${cmp.status} (${cmp.wDiff>=0?'+':''}${cmp.wDiff}kg | ${cmp.rDiff>=0?'+':''}${cmp.rDiff}r)</span>`
-          : `<span class="pill pill-blue">مرجع الحصة الفائتة</span>`;
-        return `<div class="bot-item"><div><strong dir="ltr">${escapeHtml(ex.name)}</strong><div class="muted" dir="ltr">الحصة الفائتة: ${lastSetsTxt}</div></div>${badge}</div>`;
-      }).join('');
-
-      panel.innerHTML = `
-        <div class="flex-between">
-          <strong>🤖 الروبوت التحليلي — ملخص آخر ${step.key} (${formatDateAr(lastLog.date)})</strong>
-          <span class="pill pill-amber">تذكير بالأوزان والتكرارات</span>
-        </div>
-        ${items || '<div class="muted" style="margin-top:6px;">لا توجد تمارين مسجلة في الحصة الفائتة.</div>'}
-      `;
-    }
-
-    function jumpToCycleStep(i) { appState.currentStepIndex = i; saveState(); renderWorkoutPage(); }
-
-    function renderWorkoutPage() {
-      document.getElementById('cycle-strip').innerHTML = TRAINING_CYCLE.map(s => `<div class="cycle-step ${s.stepIndex === appState.currentStepIndex ? 'active' : ''}" onclick="jumpToCycleStep(${s.stepIndex})"><span class="step-num">#${s.stepIndex+1}</span><span>${s.key}</span></div>`).join('');
-      const step = TRAINING_CYCLE[appState.currentStepIndex];
-      const draft = ensureDraft();
-      document.getElementById('cycle-step-badge').textContent = `الدورة #${appState.cycleCount} • الخطوة ${step.stepIndex+1}/8`;
-      document.getElementById('active-session-title').textContent = step.title;
-      renderCoachBotForCurrentSession();
-
-      const body = document.getElementById('workout-body');
       if (step.type !== 'strength') {
         document.getElementById('session-progress-text').textContent = '100%';
         document.getElementById('session-progress-bar').style.width = '100%';
-        body.innerHTML = `<div class="card"><h3 style="margin:0 0 8px;">${escapeHtml(step.title)}</h3><textarea rows="2" placeholder="ملاحظات..." oninput="ensureDraft().notes=this.value;saveState();">${escapeHtml(draft.notes||'')}</textarea><button class="btn-green" style="width:100%;padding:13px;margin-top:10px;" onclick="completeSession()">✅ إكمال والانتقال للتالي</button></div>`;
+        body.innerHTML = `
+          <div class="card">
+            <h3 style="margin:0 0 8px;">${escapeHtml(step.title)}</h3>
+            <textarea rows="2" placeholder="ملاحظات..." oninput="ensureDraft().notes=this.value;saveState();">${escapeHtml(draft.notes || '')}</textarea>
+            <button class="btn-green" style="width:100%;padding:13px;margin-top:10px;" onclick="completeSession()">✅ إكمال والانتقال للتالي</button>
+          </div>`;
         return;
       }
 
@@ -548,25 +585,39 @@
 
       body.innerHTML = draft.exercises.map((ex, ei) => {
         const t = tpl[ei];
-        const prev = getPreviousExerciseData(step.key, ex.name);
         return `
           <div class="ex-card">
             <div class="ex-header">
-              <div><h3 class="ex-title">${ei+1}. ${escapeHtml(ex.name)}</h3><div class="flex-gap" style="margin-top:5px;"><span class="pill">Sets: ${t.sets}</span><span class="pill">Reps: ${t.minReps}–${t.maxReps}</span></div></div>
+              <div>
+                <h3 class="ex-title">${ei + 1}. ${escapeHtml(ex.name)}</h3>
+                <div class="flex-gap" style="margin-top:5px;">
+                  <span class="pill">Sets: ${t.sets}</span>
+                  <span class="pill">Reps: ${t.minReps}–${t.maxReps}</span>
+                </div>
+              </div>
               <button class="btn-secondary" style="padding:5px 9px;font-size:0.75rem;" onclick="analyticsSelectedKey='${step.key}';switchTab('analytics');document.getElementById('analytics-exercise-select').value='${escapeAttr(ex.name)}';renderAnalyticsExerciseDetails();">📈 المبيان</button>
             </div>
             ${ex.sets.map((s, si) => `
-              <div class="set-row ${s.completed?'done':''}">
-                <div style="font-weight:800;font-size:0.85rem;">Set ${si+1}</div>
-                <div class="set-input-wrap"><span>kg</span><input type="number" step="0.5" dir="ltr" value="${s.weight}" oninput="ensureDraft().exercises[${ei}].sets[${si}].weight=this.value===''?'':Number(this.value);saveState();" /></div>
-                <div class="set-input-wrap"><span>reps</span><input type="number" step="1" dir="ltr" value="${s.reps}" oninput="ensureDraft().exercises[${ei}].sets[${si}].reps=this.value===''?'':Number(this.value);saveState();" /></div>
-                <button class="check-btn ${s.completed?'completed':''}" onclick="const st=ensureDraft().exercises[${ei}].sets[${si}];st.completed=!st.completed;saveState();renderWorkoutPage();if(st.completed)startRestTimer(90);">${s.completed?'✔ تم':'إكمال'}</button>
+              <div class="set-row ${s.completed ? 'done' : ''}">
+                <div style="font-weight:800;font-size:0.85rem;">Set ${si + 1}</div>
+                <div class="set-input-wrap">
+                  <span>kg</span>
+                  <input type="number" step="0.5" dir="ltr" value="${s.weight}" oninput="ensureDraft().exercises[${ei}].sets[${si}].weight=this.value===''?'':Number(this.value);saveState();" />
+                </div>
+                <div class="set-input-wrap">
+                  <span>reps</span>
+                  <input type="number" step="1" dir="ltr" value="${s.reps}" oninput="ensureDraft().exercises[${ei}].sets[${si}].reps=this.value===''?'':Number(this.value);saveState();" />
+                </div>
+                <button class="check-btn ${s.completed ? 'completed' : ''}" onclick="const st=ensureDraft().exercises[${ei}].sets[${si}];st.completed=!st.completed;saveState();renderWorkoutPage();if(st.completed)startRestTimer(90,'⏱️ راحة');">${s.completed ? '✔ تم' : 'إكمال'}</button>
               </div>
             `).join('')}
-            ${prev ? `<div class="prev-perf-box">الحصة الفائتة: <span dir="ltr">${prev.sets.map((ps,i)=>`S${i+1}:${ps.weight||0}kg×${ps.reps||0}`).join(' | ')}</span></div>` : ''}
           </div>
         `;
-      }).join('') + `<div class="card"><textarea rows="2" placeholder="ملاحظات الحصة..." oninput="ensureDraft().notes=this.value;saveState();">${escapeHtml(draft.notes||'')}</textarea><button class="btn-green" style="width:100%;padding:14px;font-size:1rem;margin-top:10px;" onclick="completeSession()">✅ حفظ ${step.key} والانتقال للتالي</button></div>`;
+      }).join('') + `
+        <div class="card">
+          <textarea rows="2" placeholder="ملاحظات الحصة..." oninput="ensureDraft().notes=this.value;saveState();">${escapeHtml(draft.notes || '')}</textarea>
+          <button class="btn-green" style="width:100%;padding:14px;font-size:1rem;margin-top:10px;" onclick="completeSession()">✅ حفظ ${step.key} والانتقال للتالي</button>
+        </div>`;
     }
 
     function completeSession() {
@@ -577,14 +628,60 @@
           const sets = ex.sets.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 0, completed: Boolean(s.completed) }));
           return { name: ex.name, sets, volume: sets.reduce((a, s) => a + s.weight * s.reps, 0) };
         });
-        appState.logs.push({ id: 'log_' + Date.now(), sessionKey: step.key, type: 'strength', date: new Date().toISOString(), notes: draft.notes || '', totalVolume: exercises.reduce((a, e) => a + e.volume, 0), exercises });
+        appState.logs.push({
+          id: 'log_' + Date.now(),
+          sessionKey: step.key,
+          type: 'strength',
+          date: new Date().toISOString(),
+          notes: draft.notes || '',
+          totalVolume: exercises.reduce((a, e) => a + e.volume, 0),
+          exercises
+        });
+      } else if (step.type === 'boxing') {
+        const drills = appState.boxingConfig[step.key]?.drills || [];
+        const totalRoundsDone = drills.reduce((acc, d) => acc + (d.completedRounds || []).filter(Boolean).length, 0);
+        const totalMinutesDone = drills.reduce((acc, d) => acc + (d.completedRounds || []).filter(Boolean).length * (Number(d.minutes) || 0), 0);
+        appState.logs.push({
+          id: 'log_' + Date.now(),
+          sessionKey: step.key,
+          type: 'boxing',
+          date: new Date().toISOString(),
+          notes: draft.notes || '',
+          boxingSummary: `${totalRoundsDone} جولات • ${totalMinutesDone} دقيقة`,
+          drills: drills.map(d => ({ name: d.name, rounds: d.rounds, minutes: d.minutes, done: (d.completedRounds || []).filter(Boolean).length }))
+        });
       } else {
-        appState.logs.push({ id: 'log_' + Date.now(), sessionKey: step.key, type: step.type, date: new Date().toISOString(), notes: draft.notes || '' });
+        appState.logs.push({
+          id: 'log_' + Date.now(),
+          sessionKey: step.key,
+          type: step.type,
+          date: new Date().toISOString(),
+          notes: draft.notes || ''
+        });
       }
       delete appState.drafts[String(step.stepIndex)];
       appState.currentStepIndex = (appState.currentStepIndex + 1) % TRAINING_CYCLE.length;
       if (appState.currentStepIndex === 0) appState.cycleCount += 1;
-      stopRestTimer(); saveState(); renderWorkoutPage(); showToast(`تم حفظ ${step.key}`);
+      stopRestTimer();
+      saveState();
+      renderWorkoutPage();
+      showToast(`تم حفظ ${step.key}`);
+    }
+
+    function deleteWorkoutLog(id) {
+      if (!confirm('هل تريد حذف هذه الحصة من السجل؟')) return;
+      appState.logs = appState.logs.filter(l => l.id !== id);
+      saveState();
+      renderHistoryPage();
+      showToast('تم حذف الحصة');
+    }
+
+    function deleteNutritionLog(id) {
+      if (!confirm('هل تريد حذف يوم التغذية هذا؟')) return;
+      appState.nutritionLogs = appState.nutritionLogs.filter(n => n.id !== id);
+      saveState();
+      renderNutritionPage();
+      showToast('تم حذف يوم التغذية');
     }
 
     function addFoodItem() {
@@ -616,70 +713,188 @@
         <div class="stat-box"><div class="stat-label">الدهون</div><div class="stat-val" style="color:#F87171;">${t.fat.toFixed(1)} g</div></div>
       `;
       document.getElementById('nutrition-foods-list').innerHTML = appState.todayFoods.length
-        ? appState.todayFoods.map(f => `<div class="food-row"><div><strong>${escapeHtml(f.name)}</strong><div class="muted">${f.cal} kcal • P: ${f.pro}g • C: ${f.carb}g • F: ${f.fat}g</div></div><button class="btn-red" onclick="removeFoodItem('${f.id}')">حذف</button></div>`).join('')
+        ? appState.todayFoods.map(f => `<div class="food-row"><div><strong>${escapeHtml(f.name)}</strong><div class="muted">${f.cal} kcal • P: ${f.pro}g • C: ${f.carb}g • F: ${f.fat}g</div></div><button class="btn-red" onclick="removeFoodItem('${f.id}')">🗑️ حذف</button></div>`).join('')
         : `<div class="prev-perf-box" style="text-align:center;">لم تُضف أطعمة لليوم بعد.</div>`;
       document.getElementById('nutrition-history-list').innerHTML = appState.nutritionLogs.length
-        ? [...appState.nutritionLogs].reverse().map(n => `<div class="prev-perf-box" style="margin-bottom:8px;"><strong>${formatDateAr(n.date)}</strong> — ${Math.round(n.totals.cal)} kcal • P:${n.totals.pro.toFixed(0)}g • C:${n.totals.carb.toFixed(0)}g • F:${n.totals.fat.toFixed(0)}g</div>`).join('')
+        ? [...appState.nutritionLogs].reverse().map(n => `
+          <div class="food-row">
+            <div><strong>${formatDateAr(n.date)}</strong> — ${Math.round(n.totals.cal)} kcal • P:${n.totals.pro.toFixed(0)}g • C:${n.totals.carb.toFixed(0)}g • F:${n.totals.fat.toFixed(0)}g</div>
+            <button class="btn-red" onclick="deleteNutritionLog('${n.id}')">🗑️ حذف</button>
+          </div>`).join('')
         : `<div class="prev-perf-box" style="text-align:center;">لا يوجد سجل تغذية محفوظ بعد.</div>`;
     }
 
     function selectBoxingSession(k) { selectedBoxingKey = k; renderBoxingPage(); }
+    function updateDrillRounds(key, di, newRounds) {
+      const r = Math.max(1, Math.min(20, Number(newRounds) || 1));
+      const drill = appState.boxingConfig[key].drills[di];
+      drill.rounds = r;
+      const old = drill.completedRounds || [];
+      drill.completedRounds = Array.from({ length: r }, (_, i) => Boolean(old[i]));
+      saveState();
+      renderBoxingPage();
+    }
+    function updateDrillMinutes(key, di, mins) {
+      appState.boxingConfig[key].drills[di].minutes = Math.max(0.5, Number(mins) || 1);
+      saveState();
+    }
+    function updateDrillRest(key, di, restSec) {
+      appState.boxingConfig[key].drills[di].restSec = Math.max(0, Number(restSec) || 0);
+      saveState();
+    }
+    function toggleBoxingRound(key, di, ri) {
+      const drill = appState.boxingConfig[key].drills[di];
+      drill.completedRounds[ri] = !drill.completedRounds[ri];
+      saveState();
+      renderBoxingPage();
+      if (drill.completedRounds[ri] && drill.restSec > 0) {
+        startRestTimer(drill.restSec, `🥊 راحة ${drill.name}`);
+      }
+    }
+    function addBoxingDrill(key) {
+      appState.boxingConfig[key].drills.push({
+        name: 'تمرين جديد',
+        rounds: 3,
+        minutes: 3,
+        restSec: 60,
+        completedRounds: [false, false, false]
+      });
+      saveState();
+      renderBoxingPage();
+    }
+    function removeBoxingDrill(key, di) {
+      appState.boxingConfig[key].drills.splice(di, 1);
+      saveState();
+      renderBoxingPage();
+    }
+    function saveBoxingToHistory(key) {
+      const drills = appState.boxingConfig[key]?.drills || [];
+      const totalRoundsDone = drills.reduce((acc, d) => acc + (d.completedRounds || []).filter(Boolean).length, 0);
+      const totalMinutesDone = drills.reduce((acc, d) => acc + (d.completedRounds || []).filter(Boolean).length * (Number(d.minutes) || 0), 0);
+      appState.logs.push({
+        id: 'log_' + Date.now(),
+        sessionKey: key,
+        type: 'boxing',
+        date: new Date().toISOString(),
+        boxingSummary: `${totalRoundsDone} جولات • ${totalMinutesDone} دقيقة`,
+        drills: drills.map(d => ({ name: d.name, rounds: d.rounds, minutes: d.minutes, done: (d.completedRounds || []).filter(Boolean).length }))
+      });
+      saveState();
+      showToast(`تم حفظ ${key} في السجل`);
+    }
+
     function renderBoxingPage() {
       document.getElementById('btn-box-tab-a').classList.toggle('active', selectedBoxingKey === 'Boxing A');
       document.getElementById('btn-box-tab-b').classList.toggle('active', selectedBoxingKey === 'Boxing B');
-      const p = BOXING_PROGRAMS[selectedBoxingKey];
-      document.getElementById('boxing-session-content').innerHTML = `<div class="card"><h3 style="margin:0 0 8px;">${p.title}</h3>${p.exercises.map(e => `<div class="pill" style="margin:4px;">${e}</div>`).join('')}</div>`;
+      const cfg = appState.boxingConfig[selectedBoxingKey];
+      const meta = BOXING_DEFAULTS[selectedBoxingKey];
+
+      document.getElementById('boxing-session-content').innerHTML = `
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:12px;">
+            <h3 style="margin:0;">${meta.title}</h3>
+            <div class="flex-gap">
+              <button class="btn-secondary" onclick="addBoxingDrill('${selectedBoxingKey}')">➕ إضافة تمرين</button>
+              <button class="btn-green" onclick="saveBoxingToHistory('${selectedBoxingKey}')">💾 حفظ في السجل</button>
+            </div>
+          </div>
+          ${cfg.drills.map((d, di) => {
+            const doneCount = (d.completedRounds || []).filter(Boolean).length;
+            return `
+              <div class="box-drill-card">
+                <div class="flex-between">
+                  <input type="text" style="max-width:290px;" value="${escapeAttr(d.name)}" oninput="appState.boxingConfig['${selectedBoxingKey}'].drills[${di}].name=this.value;saveState();" />
+                  <div class="flex-gap">
+                    <span class="pill pill-amber">${doneCount}/${d.rounds} جولات</span>
+                    <button class="btn-primary" style="padding:6px 10px;font-size:0.78rem;" onclick="startRestTimer(${Math.round((Number(d.minutes)||1)*60)}, '🥊 ${escapeAttr(d.name)}')">▶ مؤقت الجولة (${d.minutes} د)</button>
+                    <button class="btn-red" style="padding:6px 9px;font-size:0.76rem;" onclick="removeBoxingDrill('${selectedBoxingKey}', ${di})">🗑️</button>
+                  </div>
+                </div>
+                <div class="box-controls">
+                  <div class="set-input-wrap">
+                    <span>عدد الجولات</span>
+                    <input type="number" min="1" max="20" dir="ltr" value="${d.rounds}" onchange="updateDrillRounds('${selectedBoxingKey}', ${di}, this.value)" />
+                  </div>
+                  <div class="set-input-wrap">
+                    <span>مدة الجولة (دقائق)</span>
+                    <input type="number" min="0.5" step="0.5" dir="ltr" value="${d.minutes}" onchange="updateDrillMinutes('${selectedBoxingKey}', ${di}, this.value)" />
+                  </div>
+                  <div class="set-input-wrap">
+                    <span>الراحة (ثواني)</span>
+                    <input type="number" min="0" step="5" dir="ltr" value="${d.restSec}" onchange="updateDrillRest('${selectedBoxingKey}', ${di}, this.value)" />
+                  </div>
+                  <div class="set-input-wrap">
+                    <span>المجموع</span>
+                    <div class="pill" style="padding:8px;text-align:center;">${(d.rounds * d.minutes).toFixed(1)} د</div>
+                  </div>
+                </div>
+                <div style="margin-top:8px;">
+                  ${Array.from({ length: d.rounds }, (_, ri) => {
+                    const isDone = Boolean((d.completedRounds || [])[ri]);
+                    return `<button class="round-chip ${isDone ? 'done' : ''}" onclick="toggleBoxingRound('${selectedBoxingKey}', ${di}, ${ri})">${isDone ? '✔' : '○'} جولة ${ri + 1}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
     }
+
     function renderCyclePage() {
       document.getElementById('cycle-full-list').innerHTML = TRAINING_CYCLE.map(s => `<div class="ex-card"><div class="flex-between"><strong>#${s.stepIndex+1} — ${s.title}</strong><button class="btn-secondary" style="padding:5px 10px;" onclick="jumpToCycleStep(${s.stepIndex});switchTab('workout');">فتح</button></div></div>`).join('');
     }
 
-    function buildClassicBlueRedChartSVG(points) {
+    function buildNotebookCurveSVG(points) {
       const recent = points.slice(-10), n = recent.length;
-      const svgW = Math.max(560, n * 86), svgH = 260, padL = 54, padR = 54, padT = 34, padB = 44;
+      const svgW = Math.max(580, n * 82), svgH = 290, padL = 56, padR = 56, padT = 26, padB = 48;
       const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
       const ws = recent.map(p => p.maxWeight), rs = recent.map(p => p.totalReps);
-      const minW = Math.max(0, Math.min(...ws) - 2), maxW = Math.max(...ws, minW + 5);
-      const minR = Math.max(0, Math.min(...rs) - 2), maxR = Math.max(...rs, minR + 5);
+      const minW = Math.max(0, Math.floor(Math.min(...ws) - 2));
+      const maxW = Math.max(...ws, minW + 4) + 2;
+      const minR = Math.max(0, Math.floor(Math.min(...rs) - 2));
+      const maxR = Math.max(...rs, minR + 4) + 2;
+
       const gx = i => n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
       const gyW = w => padT + plotH - ((w - minW) / (maxW - minW)) * plotH;
       const gyR = r => padT + plotH - ((r - minR) / (maxR - minR)) * plotH;
 
-      const wPts = recent.map((p, i) => ({ x: gx(i), y: gyW(p.maxWeight), val: p.maxWeight, l: `#${i+1}` }));
-      const rPts = recent.map((p, i) => ({ x: gx(i), y: gyR(p.totalReps), val: p.totalReps }));
-      const wLine = wPts.map((c, i) => `${i?'L':'M'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
-      const rLine = rPts.map((c, i) => `${i?'L':'M'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
-      const wArea = n > 1 ? `${wLine} L ${wPts[n-1].x.toFixed(1)} ${(padT+plotH).toFixed(1)} L ${wPts[0].x.toFixed(1)} ${(padT+plotH).toFixed(1)} Z` : '';
-
-      const grid = [0, 0.25, 0.5, 0.75, 1].map(ratio => {
+      const vGrid = recent.map((_, i) => `<line x1="${gx(i)}" y1="${padT}" x2="${gx(i)}" y2="${padT+plotH}" stroke="#CBD5E1" stroke-width="1" />`).join('');
+      const hGrid = [0, 0.2, 0.4, 0.6, 0.8, 1].map(ratio => {
         const y = padT + plotH - ratio * plotH;
-        return `<line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="#1E293B" stroke-dasharray="3,3" /><text x="${padL-8}" y="${y+4}" fill="#60A5FA" font-size="10.5" text-anchor="end">${(minW+ratio*(maxW-minW)).toFixed(1)}</text><text x="${svgW-padR+8}" y="${y+4}" fill="#F87171" font-size="10.5" text-anchor="start">${Math.round(minR+ratio*(maxR-minR))}</text>`;
+        const wLbl = (minW + ratio * (maxW - minW)).toFixed(1);
+        const rLbl = Math.round(minR + ratio * (maxR - minR));
+        return `
+          <line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="#CBD5E1" stroke-width="1" />
+          <text x="${padL-8}" y="${y+4}" fill="#1D4ED8" font-size="11" font-weight="800" text-anchor="end">${wLbl}</text>
+          <text x="${svgW-padR+8}" y="${y+4}" fill="#DC2626" font-size="11" font-weight="800" text-anchor="start">${rLbl}</text>
+        `;
       }).join('');
+
+      const wPts = recent.map((p, i) => ({ x: gx(i), y: gyW(p.maxWeight), val: p.maxWeight, lbl: `#${i+1}` }));
+      const rPts = recent.map((p, i) => ({ x: gx(i), y: gyR(p.totalReps), val: p.totalReps }));
+      const wPath = wPts.map((c, i) => `${i?'L':'M'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const rPath = rPts.map((c, i) => `${i?'L':'M'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
 
       return `
         <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" dir="ltr" style="display:block;margin:0 auto;">
-          <defs>
-            <linearGradient id="blueFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.24" />
-              <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0" />
-            </linearGradient>
-          </defs>
-          ${grid}
-          ${wArea ? `<path d="${wArea}" fill="url(#blueFill)" />` : ''}
-          ${n > 1 ? `<path d="${rLine}" fill="none" stroke="#EF4444" stroke-width="2.8" /><path d="${wLine}" fill="none" stroke="#3B82F6" stroke-width="3.2" />` : ''}
-          ${wPts.map((c,i)=>`
-            <circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#3B82F6" stroke="#070C17" stroke-width="2"/>
-            <text x="${c.x}" y="${c.y-10}" fill="#93C5FD" font-size="11" font-weight="800" text-anchor="middle">${c.val}kg</text>
-            <circle cx="${rPts[i].x}" cy="${rPts[i].y}" r="5.5" fill="#EF4444" stroke="#070C17" stroke-width="2"/>
-            <text x="${rPts[i].x}" y="${rPts[i].y+18}" fill="#FCA5A5" font-size="11" font-weight="800" text-anchor="middle">${rPts[i].val}r</text>
-            <text x="${c.x}" y="${svgH-12}" fill="#CBD5E1" font-size="11" text-anchor="middle">${c.l}</text>
+          <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+          ${vGrid}
+          ${hGrid}
+          ${n > 1 ? `<path d="${rPath}" fill="none" stroke="#DC2626" stroke-width="2.6" /><path d="${wPath}" fill="none" stroke="#2563EB" stroke-width="3" />` : ''}
+          ${wPts.map((c, i) => `
+            <circle cx="${c.x}" cy="${c.y}" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
+            <text x="${c.x}" y="${c.y-9}" fill="#1E3A8A" font-size="10.5" font-weight="900" text-anchor="middle">${c.val}kg</text>
+            <circle cx="${rPts[i].x}" cy="${rPts[i].y}" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5" />
+            <text x="${rPts[i].x}" y="${rPts[i].y+17}" fill="#991B1B" font-size="10.5" font-weight="900" text-anchor="middle">${rPts[i].val}r</text>
+            <text x="${c.x}" y="${svgH-14}" fill="#0F172A" font-size="11.5" font-weight="800" text-anchor="middle">${c.lbl}</text>
           `).join('')}
         </svg>
       `;
     }
 
     function renderAnalyticsPage() {
-      const keys = ['Upper A', 'Lower A', 'Upper B', 'Lower B'];
+      const keys = ['Upper A', 'Lower', 'Upper B'];
       document.getElementById('analytics-session-tabs').innerHTML = keys.map(k => `<button class="nav-btn ${analyticsSelectedKey===k?'active':''}" onclick="analyticsSelectedKey='${k}';renderAnalyticsPage();">${k}</button>`).join('');
       const logs = getLogsForSessionKey(analyticsSelectedKey);
       document.getElementById('analytics-summary-grid').innerHTML = `
@@ -688,15 +903,6 @@
         <div class="stat-box"><div class="stat-label">الدورة</div><div class="stat-val">#${appState.cycleCount}</div></div>
         <div class="stat-box"><div class="stat-label">أيام التغذية</div><div class="stat-val" style="color:#FBBF24;">${appState.nutritionLogs.length}</div></div>
       `;
-
-      const botEl = document.getElementById('coach-analytics-bot');
-      if (logs.length >= 2) {
-        const last = logs[logs.length - 1], prev = logs[logs.length - 2];
-        const vDiff = (last.totalVolume || 0) - (prev.totalVolume || 0);
-        botEl.innerHTML = `<strong>🤖 الروبوت التحليلي:</strong> مقارنة آخر حصتين في <b>${analyticsSelectedKey}</b>: إجمالي الحجم <b>${vDiff>=0?'ارتفع +' : 'تناقص '}${vDiff} kg</b>.`;
-      } else {
-        botEl.innerHTML = `<strong>🤖 الروبوت التحليلي:</strong> تحتاج إلى حصتين مسجلتين على الأقل في <b>${analyticsSelectedKey}</b> للمقارنة الدقيقة.`;
-      }
 
       const sel = document.getElementById('analytics-exercise-select');
       const prev = sel.value;
@@ -712,27 +918,21 @@
       const pts = [];
       logs.forEach(l => {
         const f = (l.exercises||[]).find(e => e.name === name && e.sets.some(s => s.weight > 0 || s.reps > 0));
-        if (f) pts.push({ maxWeight: Math.max(...f.sets.map(s=>s.weight||0)), totalReps: f.sets.reduce((a,s)=>a+(s.reps||0),0), date: l.date, sets: f.sets });
+        if (f) pts.push({ maxWeight: Math.max(...f.sets.map(s=>s.weight||0)), totalReps: f.sets.reduce((a,s)=>a+(s.reps||0),0), date: l.date });
       });
       const box = document.getElementById('analytics-exercise-details');
       if (!pts.length) { box.innerHTML = `<div class="prev-perf-box" style="text-align:center;">لا توجد بيانات بعد.</div>`; return; }
-
-      let cmpText = '';
-      if (pts.length >= 2) {
-        const cmp = compareExerciseLogs({ sets: pts[pts.length-2].sets }, { sets: pts[pts.length-1].sets });
-        cmpText = `<span class="pill ${cmp.pill}">${cmp.status} • وزن ${cmp.wDiff>=0?'+':''}${cmp.wDiff}kg • تكرارات ${cmp.rDiff>=0?'+':''}${cmp.rDiff}r</span>`;
-      }
 
       box.innerHTML = `
         <div class="chart-shell">
           <div class="flex-between" style="margin-bottom:10px;">
             <div class="chart-legend">
-              <span style="color:#60A5FA;"><span class="legend-dot" style="background:#3B82F6;"></span>الأوزان (kg)</span>
-              <span style="color:#F87171;"><span class="legend-dot" style="background:#EF4444;"></span>التكرارات (Reps)</span>
+              <span style="color:#1D4ED8;"><span class="legend-line" style="background:#2563EB;"></span>الأوزان (kg)</span>
+              <span style="color:#DC2626;"><span class="legend-line" style="background:#DC2626;"></span>التكرارات (Reps)</span>
             </div>
-            ${cmpText}
+            <span style="font-size:0.82rem;font-weight:800;color:#334155;">${escapeHtml(name)}</span>
           </div>
-          ${buildClassicBlueRedChartSVG(pts)}
+          ${buildNotebookCurveSVG(pts)}
         </div>
       `;
     }
@@ -740,11 +940,34 @@
     function renderHistoryPage() {
       const list = [...appState.logs].reverse();
       document.getElementById('history-list').innerHTML = list.length
-        ? list.map(l => `<div class="ex-card"><div class="flex-between"><span class="pill pill-amber">${l.sessionKey}</span><span class="muted">${formatDateAr(l.date)}</span></div>${l.totalVolume?`<div class="muted" style="margin-top:6px;">Volume: ${l.totalVolume} kg</div>`:''}</div>`).join('')
+        ? list.map(l => `
+          <div class="ex-card">
+            <div class="flex-between">
+              <div class="flex-gap">
+                <span class="pill pill-amber">${l.sessionKey}</span>
+                <span class="muted">${formatDateAr(l.date)}</span>
+              </div>
+              <button class="btn-red" onclick="deleteWorkoutLog('${l.id}')">🗑️ حذف</button>
+            </div>
+            ${l.totalVolume ? `<div class="muted" style="margin-top:6px;">Volume: ${l.totalVolume} kg</div>` : ''}
+            ${l.boxingSummary ? `<div class="muted" style="margin-top:6px;">${escapeHtml(l.boxingSummary)}</div>` : ''}
+          </div>
+        `).join('')
         : `<div class="prev-perf-box" style="text-align:center;">لا توجد سجلات بعد.</div>`;
     }
 
-    function startRestTimer(s = 90) { stopRestTimer(); restSecondsRemaining = s; updateRestDisplay(); document.getElementById('rest-bar').style.display = 'flex'; restTimerInterval = setInterval(() => { restSecondsRemaining--; updateRestDisplay(); if (restSecondsRemaining <= 0) stopRestTimer(); }, 1000); }
+    function startRestTimer(s = 90, label = '⏱️ مؤقت التوقيت') {
+      stopRestTimer();
+      restSecondsRemaining = Math.max(1, Math.round(s));
+      document.getElementById('rest-label').textContent = label;
+      updateRestDisplay();
+      document.getElementById('rest-bar').style.display = 'flex';
+      restTimerInterval = setInterval(() => {
+        restSecondsRemaining--;
+        updateRestDisplay();
+        if (restSecondsRemaining <= 0) stopRestTimer();
+      }, 1000);
+    }
     function adjustRestTimer(d) { restSecondsRemaining = Math.max(5, restSecondsRemaining + d); updateRestDisplay(); }
     function updateRestDisplay() { document.getElementById('rest-time-display').textContent = `${String(Math.floor(restSecondsRemaining/60)).padStart(2,'0')}:${String(restSecondsRemaining%60).padStart(2,'0')}`; }
     function stopRestTimer() { clearInterval(restTimerInterval); restTimerInterval = null; document.getElementById('rest-bar').style.display = 'none'; }
