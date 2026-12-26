@@ -176,25 +176,89 @@
     }
     @media (min-width: 820px) { .rest-bar { bottom: 18px; } }
 
+    /* Magic Tiles 3 Modal */
     .mini-game-modal {
       position: fixed; inset: 0; z-index: 70;
-      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(5px);
-      display: none; align-items: center; justify-content: center; padding: 14px;
+      background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 10px;
     }
     .mini-game-card {
-      width: 100%; max-width: 440px;
-      background: var(--bg-card); border: 1px solid var(--primary); border-radius: 18px;
-      padding: 16px; box-shadow: 0 20px 45px rgba(0,0,0,0.75);
+      width: 100%; max-width: 390px;
+      background: linear-gradient(180deg, #0D1322 0%, #060911 100%);
+      border: 1px solid var(--primary); border-radius: 18px;
+      padding: 12px; box-shadow: 0 20px 45px rgba(0,0,0,0.85);
     }
-    .reflex-arena {
-      position: relative; height: 180px; border-radius: 14px;
-      background: #090E1A; border: 1px solid var(--border); overflow: hidden; margin: 10px 0;
+    .mt-hud {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; font-size: 0.82rem; font-weight: 800;
     }
-    .reflex-target {
-      position: absolute; width: 54px; height: 54px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #F87171, #DC2626);
-      color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.6);
+    .mt-board {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      background: linear-gradient(180deg, #0F172A 0%, #1E293B 55%, #0F172A 100%);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .mt-lanes {
+      position: absolute; inset: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .mt-lane {
+      border-left: 1px solid rgba(148, 163, 184, 0.16);
+      position: relative;
+      cursor: pointer;
+    }
+    .mt-lane:last-child { border-left: none; }
+    .mt-lane-flash {
+      background: rgba(59, 130, 246, 0.22);
+    }
+    .mt-lane-miss {
+      background: rgba(239, 68, 68, 0.35);
+    }
+    .mt-hit-line {
+      position: absolute; left: 0; right: 0; bottom: 72px; height: 3px;
+      background: linear-gradient(90deg, transparent, #38BDF8, #3B82F6, #38BDF8, transparent);
+      box-shadow: 0 0 12px #38BDF8;
+      pointer-events: none;
+    }
+    .mt-tile {
+      position: absolute;
+      width: 25%;
+      background: linear-gradient(180deg, #020617 0%, #0F172A 80%, #1E293B 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      transition: opacity 0.1s ease;
+    }
+    .mt-tile.hit {
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.25), rgba(16, 185, 129, 0.15));
+      border-color: rgba(16, 185, 129, 0.5);
+      opacity: 0.25;
+    }
+    .mt-tile.missed {
+      background: #EF4444 !important;
+      border-color: #FCA5A5 !important;
+    }
+    .mt-judge {
+      position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+      font-size: 1.55rem; font-weight: 900; letter-spacing: 1px;
+      pointer-events: none; text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+      opacity: 0; transition: opacity 0.12s ease;
+    }
+    .mt-overlay {
+      position: absolute; inset: 0;
+      background: rgba(6, 9, 17, 0.82);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 18px; gap: 10px; z-index: 10;
+    }
+    .mt-key-hints {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      text-align: center; margin-top: 6px; font-size: 0.72rem; color: var(--muted); font-weight: 700;
     }
 
     .mobile-nav {
@@ -228,28 +292,51 @@
       <div id="rest-time-display" style="font-size:1.35rem; font-weight:900; color:#fff;" dir="ltr">01:30</div>
     </div>
     <div class="flex-gap">
-      <button class="btn-primary" style="padding:6px 10px; font-size:0.78rem;" onclick="openMiniGameModal()">🎮 لعبة</button>
+      <button class="btn-primary" style="padding:6px 10px; font-size:0.78rem;" onclick="openMagicTilesModal()">🎹 Magic Tiles</button>
       <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="adjustRestTimer(-15)">-15s</button>
       <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" onclick="adjustRestTimer(15)">+15s</button>
       <button class="btn-red" style="padding:6px 10px; font-size:0.78rem;" onclick="stopRestTimer()">إغلاق</button>
     </div>
   </div>
 
+  <!-- Magic Tiles 3 Modal -->
   <div id="mini-game-modal" class="mini-game-modal">
     <div class="mini-game-card">
-      <div class="flex-between" style="margin-bottom:8px;">
+      <div class="flex-between" style="margin-bottom:6px;">
         <div>
-          <strong style="font-size:1rem;">🎮 ألعاب وقت الراحة</strong>
+          <strong style="font-size:1rem;">🎹 Magic Tiles 3</strong>
           <div class="muted" id="modal-rest-countdown">الوقت المتبقي: 01:30</div>
         </div>
-        <button class="btn-red" style="padding:6px 10px; font-size:0.78rem;" onclick="closeMiniGameModal()">✕</button>
+        <button class="btn-red" style="padding:6px 10px; font-size:0.78rem;" onclick="closeMagicTilesModal()">✕</button>
       </div>
-      <div class="flex-gap" style="margin-bottom:10px;">
-        <button class="nav-btn active" id="mg-tab-reflex" onclick="switchMiniGame('reflex')">🎯 رد الفعل</button>
-        <button class="nav-btn" id="mg-tab-rush" onclick="switchMiniGame('rush')">⚡ نقر 10ث</button>
-        <button class="nav-btn" id="mg-tab-color" onclick="switchMiniGame('color')">🎨 الألوان</button>
+
+      <div class="mt-hud">
+        <span class="pill">النقاط: <strong id="mt-score">0</strong></span>
+        <span class="pill pill-amber">Combo: <strong id="mt-combo">0</strong>x</span>
+        <span class="pill" style="color:#6EE7B7;">أفضل: <strong id="mt-best">0</strong></span>
       </div>
-      <div id="mini-game-stage"></div>
+
+      <div class="mt-board" id="mt-board" dir="ltr">
+        <div id="mt-tiles-layer"></div>
+        <div class="mt-hit-line"></div>
+        <div class="mt-lanes" id="mt-lanes">
+          <div class="mt-lane" data-lane="0"></div>
+          <div class="mt-lane" data-lane="1"></div>
+          <div class="mt-lane" data-lane="2"></div>
+          <div class="mt-lane" data-lane="3"></div>
+        </div>
+        <div class="mt-judge" id="mt-judge"></div>
+        <div class="mt-overlay" id="mt-overlay">
+          <div style="font-size:1.35rem; font-weight:900; color:#60A5FA;">🎹 Magic Tiles 3</div>
+          <div class="muted" style="max-width:260px;">اضغط على البلاطات السوداء مع اللحن قبل ما تفوت الخط. تشتغل باللمس أو بمفاتيح D / F / J / K.</div>
+          <div id="mt-final-score" style="display:none; font-size:1.1rem; font-weight:900; color:#FCA5A5;"></div>
+          <button class="btn-green" style="padding:12px 26px; font-size:1rem;" onclick="startMagicTiles()">▶ ابدأ اللعب</button>
+        </div>
+      </div>
+
+      <div class="mt-key-hints" dir="ltr">
+        <span>D</span><span>F</span><span>J</span><span>K</span>
+      </div>
     </div>
   </div>
 
@@ -281,7 +368,7 @@
           </div>
           <div class="flex-gap">
             <button class="btn-secondary" style="font-size:0.78rem;" onclick="startRestTimer(90, '⏱️ راحة')">⏱️ 90ث</button>
-            <button class="btn-primary" style="font-size:0.78rem;" onclick="startRestTimer(90, '⏱️ راحة');openMiniGameModal();">🎮 راحة + لعبة</button>
+            <button class="btn-primary" style="font-size:0.78rem;" onclick="startRestTimer(90, '⏱️ راحة');openMagicTilesModal();">🎹 راحة + Magic Tiles</button>
           </div>
         </div>
         <div style="margin-top:12px;">
@@ -475,7 +562,7 @@
       }
     };
 
-    const STORAGE_KEY = 'gym_notebook_tracker_v11';
+    const STORAGE_KEY = 'gym_notebook_tracker_v12';
     let appState = {
       currentStepIndex: 0,
       cycleCount: 1,
@@ -490,12 +577,6 @@
     let restTimerInterval = null;
     let restSecondsRemaining = 90;
 
-    // Mini-games state
-    let activeMiniGame = 'reflex';
-    let reflexScore = 0, reflexShownAt = 0, reflexTimeout = null;
-    let rushScore = 0, rushTimer = null, rushActive = false;
-    let colorScore = 0, colorTarget = null;
-
     function cloneBoxingDefaults() {
       return {
         'Boxing A': { drills: BOXING_DEFAULTS['Boxing A'].drills.map(d => ({ ...d, completedRounds: Array(d.rounds).fill(false) })) },
@@ -507,6 +588,7 @@
       try {
         const raw =
           localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('gym_notebook_tracker_v11') ||
           localStorage.getItem('gym_notebook_tracker_v10') ||
           localStorage.getItem('gym_notebook_tracker_v9') ||
           localStorage.getItem('gym_notebook_tracker_v8') ||
@@ -522,7 +604,6 @@
             nutritionLogs: Array.isArray(p.nutritionLogs) ? p.nutritionLogs : [],
             boxingConfig: p.boxingConfig && p.boxingConfig['Boxing A'] && p.boxingConfig['Boxing B'] ? p.boxingConfig : cloneBoxingDefaults()
           };
-          // Ensure Abs drill exists in Boxing A & B if migrated from older versions
           ['Boxing A', 'Boxing B'].forEach(k => {
             const drills = appState.boxingConfig[k]?.drills || [];
             if (!drills.some(d => d.name.includes('Abs'))) {
@@ -653,8 +734,7 @@
         body.innerHTML = `
           <div class="card">
             <h3 style="margin:0 0 8px;">${escapeHtml(step.title)}</h3>
-            <div class="muted" style="margin-bottom:8px;">تحتاج لعبة صغيرة حتى يخلص وقت الراحة؟</div>
-            <button class="btn-primary" style="margin-bottom:10px;" onclick="startRestTimer(90,'⏱️ راحة');openMiniGameModal();">🎮 افتح لعبة الراحة (90ث)</button>
+            <button class="btn-primary" style="margin-bottom:10px;" onclick="startRestTimer(90,'⏱️ راحة');openMagicTilesModal();">🎹 العب Magic Tiles 3 (90ث)</button>
             <textarea rows="2" placeholder="ملاحظات..." oninput="ensureDraft().notes=this.value;saveState();">${escapeHtml(draft.notes || '')}</textarea>
             <button class="btn-green" style="width:100%;padding:13px;margin-top:10px;" onclick="completeSession()">✅ إكمال والانتقال للتالي</button>
           </div>`;
@@ -1030,128 +1110,221 @@
     function stopRestTimer() {
       clearInterval(restTimerInterval); restTimerInterval = null;
       document.getElementById('rest-bar').style.display = 'none';
-      closeMiniGameModal();
+      closeMagicTilesModal();
     }
 
-    // Mini-games inside rest timer modal
-    function openMiniGameModal() {
+    // ==================== MAGIC TILES 3 ====================
+    const MT_MELODY = [
+      392.00, 392.00, 440.00, 392.00, 523.25, 493.88,
+      392.00, 392.00, 440.00, 392.00, 587.33, 523.25,
+      392.00, 392.00, 783.99, 659.25, 523.25, 493.88, 440.00,
+      698.46, 698.46, 659.25, 523.25, 587.33, 523.25
+    ];
+    let mtAudioCtx = null;
+    let mtRunning = false;
+    let mtRaf = null;
+    let mtLastTime = 0;
+    let mtTiles = [];
+    let mtScore = 0;
+    let mtCombo = 0;
+    let mtBest = Number(localStorage.getItem('magic_tiles_best') || 0);
+    let mtSpeed = 240; // px/sec
+    let mtTileH = 104;
+    let mtNoteIdx = 0;
+    let mtNextId = 1;
+    let mtLastLane = -1;
+    let mtJudgeTimer = null;
+
+    function playPianoNote(freq) {
+      try {
+        if (!mtAudioCtx) mtAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (mtAudioCtx.state === 'suspended') mtAudioCtx.resume();
+        const now = mtAudioCtx.currentTime;
+        const osc = mtAudioCtx.createOscillator();
+        const gain = mtAudioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain);
+        gain.connect(mtAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.46);
+      } catch (e) {}
+    }
+
+    function openMagicTilesModal() {
       if (!restTimerInterval) startRestTimer(90, '⏱️ راحة');
+      document.getElementById('mt-best').textContent = mtBest;
       document.getElementById('mini-game-modal').style.display = 'flex';
       updateRestDisplay();
-      switchMiniGame(activeMiniGame);
     }
-    function closeMiniGameModal() {
-      clearTimeout(reflexTimeout);
-      clearInterval(rushTimer);
-      rushActive = false;
+
+    function closeMagicTilesModal() {
+      mtRunning = false;
+      cancelAnimationFrame(mtRaf);
       document.getElementById('mini-game-modal').style.display = 'none';
     }
-    function switchMiniGame(game) {
-      activeMiniGame = game;
-      clearTimeout(reflexTimeout);
-      clearInterval(rushTimer);
-      rushActive = false;
-      ['reflex','rush','color'].forEach(g => document.getElementById('mg-tab-' + g).classList.toggle('active', g === game));
-      if (game === 'reflex') renderReflexGame();
-      if (game === 'rush') renderRushGame();
-      if (game === 'color') renderColorGame();
+
+    function spawnTileAt(yPos) {
+      let lane = Math.floor(Math.random() * 4);
+      if (lane === mtLastLane) lane = (lane + 1 + Math.floor(Math.random() * 3)) % 4;
+      mtLastLane = lane;
+      const el = document.createElement('div');
+      el.className = 'mt-tile';
+      el.style.left = (lane * 25) + '%';
+      el.style.height = mtTileH + 'px';
+      el.style.top = yPos + 'px';
+      document.getElementById('mt-tiles-layer').appendChild(el);
+      mtTiles.push({ id: mtNextId++, lane, y: yPos, h: mtTileH, hit: false, el });
     }
 
-    function renderReflexGame() {
-      reflexScore = 0;
-      document.getElementById('mini-game-stage').innerHTML = `
-        <div class="flex-between"><span class="pill">النقاط: <strong id="reflex-score">0</strong></span><span class="muted">اضغط على الهدف الأحمر</span></div>
-        <div class="reflex-arena" id="reflex-arena"><button class="reflex-target" id="reflex-target" onclick="hitReflexTarget()">GO</button></div>
-      `;
-      moveReflexTarget();
-    }
-    function moveReflexTarget() {
-      const arena = document.getElementById('reflex-arena');
-      const btn = document.getElementById('reflex-target');
-      if (!arena || !btn) return;
-      const maxX = Math.max(10, arena.clientWidth - 64);
-      const maxY = Math.max(10, arena.clientHeight - 64);
-      btn.style.left = Math.floor(Math.random() * maxX) + 'px';
-      btn.style.top = Math.floor(Math.random() * maxY) + 'px';
-      reflexShownAt = performance.now();
-      clearTimeout(reflexTimeout);
-      reflexTimeout = setTimeout(moveReflexTarget, 1400);
-    }
-    function hitReflexTarget() {
-      const ms = Math.round(performance.now() - reflexShownAt);
-      reflexScore += ms < 550 ? 2 : 1;
-      document.getElementById('reflex-score').textContent = reflexScore;
-      moveReflexTarget();
+    function startMagicTiles() {
+      cancelAnimationFrame(mtRaf);
+      document.getElementById('mt-tiles-layer').innerHTML = '';
+      mtTiles = [];
+      mtScore = 0;
+      mtCombo = 0;
+      mtSpeed = 240;
+      mtNoteIdx = 0;
+      mtLastLane = -1;
+      document.getElementById('mt-score').textContent = '0';
+      document.getElementById('mt-combo').textContent = '0';
+      document.getElementById('mt-final-score').style.display = 'none';
+      document.getElementById('mt-overlay').style.display = 'none';
+      for (let i = 0; i < 4; i++) {
+        spawnTileAt(-mtTileH * (i + 1) + 40);
+      }
+      mtRunning = true;
+      mtLastTime = performance.now();
+      mtRaf = requestAnimationFrame(mtLoop);
     }
 
-    function renderRushGame() {
-      rushScore = 0; rushActive = false;
-      document.getElementById('mini-game-stage').innerHTML = `
-        <div class="flex-between" style="margin-bottom:8px;">
-          <span class="pill">النقرات: <strong id="rush-score">0</strong></span>
-          <span class="pill pill-amber" id="rush-left">10.0s</span>
-        </div>
-        <button class="btn-primary" id="rush-btn" style="width:100%;padding:28px;font-size:1.1rem;" onclick="handleRushTap()">ابدأ نقر 10 ثوانٍ</button>
-      `;
+    function showJudge(text, color) {
+      const el = document.getElementById('mt-judge');
+      el.textContent = text;
+      el.style.color = color;
+      el.style.opacity = '1';
+      clearTimeout(mtJudgeTimer);
+      mtJudgeTimer = setTimeout(() => { el.style.opacity = '0'; }, 350);
     }
-    function handleRushTap() {
-      if (!rushActive) {
-        rushActive = true; rushScore = 1;
-        let left = 100;
-        document.getElementById('rush-score').textContent = rushScore;
-        document.getElementById('rush-btn').textContent = 'انقر بسرعة!';
-        rushTimer = setInterval(() => {
-          left--;
-          const el = document.getElementById('rush-left');
-          if (el) el.textContent = (left / 10).toFixed(1) + 's';
-          if (left <= 0) {
-            clearInterval(rushTimer); rushActive = false;
-            const btn = document.getElementById('rush-btn');
-            if (btn) btn.textContent = `انتهى! المجموع: ${rushScore} — أعد المحاولة`;
-          }
-        }, 100);
+
+    function mtGameOver(reason, laneIdx) {
+      mtRunning = false;
+      cancelAnimationFrame(mtRaf);
+      if (mtScore > mtBest) {
+        mtBest = mtScore;
+        localStorage.setItem('magic_tiles_best', String(mtBest));
+        document.getElementById('mt-best').textContent = mtBest;
+      }
+      if (typeof laneIdx === 'number') {
+        const laneEl = document.querySelector(`.mt-lane[data-lane="${laneIdx}"]`);
+        if (laneEl) {
+          laneEl.classList.add('mt-lane-miss');
+          setTimeout(() => laneEl.classList.remove('mt-lane-miss'), 400);
+        }
+      }
+      playPianoNote(130.81);
+      document.getElementById('mt-final-score').textContent = `${reason} — النتيجة: ${mtScore}`;
+      document.getElementById('mt-final-score').style.display = 'block';
+      document.getElementById('mt-overlay').style.display = 'flex';
+    }
+
+    function mtLoop(now) {
+      if (!mtRunning) return;
+      const dt = Math.min(0.05, (now - mtLastTime) / 1000);
+      mtLastTime = now;
+      const boardH = document.getElementById('mt-board').clientHeight || 410;
+
+      for (let i = mtTiles.length - 1; i >= 0; i--) {
+        const t = mtTiles[i];
+        t.y += mtSpeed * dt;
+        t.el.style.top = t.y + 'px';
+        if (!t.hit && t.y > boardH - 2) {
+          t.el.classList.add('missed');
+          mtGameOver('فاتتك بلاطة!', t.lane);
+          return;
+        }
+        if (t.hit && t.y > boardH + 20) {
+          t.el.remove();
+          mtTiles.splice(i, 1);
+        }
+      }
+
+      const highestY = mtTiles.length ? Math.min(...mtTiles.map(t => t.y)) : 0;
+      if (highestY > -mtTileH + 8) {
+        spawnTileAt(highestY - mtTileH);
+      }
+
+      mtRaf = requestAnimationFrame(mtLoop);
+    }
+
+    function pressMagicLane(laneIdx) {
+      if (!mtRunning) return;
+      const laneEl = document.querySelector(`.mt-lane[data-lane="${laneIdx}"]`);
+      if (laneEl) {
+        laneEl.classList.add('mt-lane-flash');
+        setTimeout(() => laneEl.classList.remove('mt-lane-flash'), 120);
+      }
+
+      const boardH = document.getElementById('mt-board').clientHeight || 410;
+      const hitLineY = boardH - 72;
+
+      // Lowest unhit tile on this lane
+      let target = null;
+      for (const t of mtTiles) {
+        if (!t.hit && t.lane === laneIdx && t.y + t.h >= 0) {
+          if (!target || t.y > target.y) target = t;
+        }
+      }
+
+      if (!target) {
+        mtGameOver('ضغطتي فمسار خاوي!', laneIdx);
         return;
       }
-      rushScore++;
-      document.getElementById('rush-score').textContent = rushScore;
+
+      target.hit = true;
+      target.el.classList.add('hit');
+      const center = target.y + target.h / 2;
+      const dist = Math.abs(center - hitLineY);
+
+      if (dist < 28) {
+        mtScore += 3;
+        showJudge('PERFECT', '#34D399');
+      } else if (dist < 68) {
+        mtScore += 2;
+        showJudge('GREAT', '#60A5FA');
+      } else {
+        mtScore += 1;
+        showJudge('GOOD', '#FBBF24');
+      }
+
+      mtCombo++;
+      mtSpeed = Math.min(540, 240 + mtScore * 1.6);
+      document.getElementById('mt-score').textContent = mtScore;
+      document.getElementById('mt-combo').textContent = mtCombo;
+
+      playPianoNote(MT_MELODY[mtNoteIdx % MT_MELODY.length]);
+      mtNoteIdx++;
     }
 
-    function renderColorGame() {
-      colorScore = 0;
-      document.getElementById('mini-game-stage').innerHTML = `
-        <div class="flex-between" style="margin-bottom:8px;">
-          <span class="pill">النقاط: <strong id="color-score">0</strong></span>
-          <span class="muted" id="color-prompt">اختر اللون المطلوب</span>
-        </div>
-        <div id="color-choices" class="grid-form" style="grid-template-columns:repeat(2,1fr);"></div>
-      `;
-      nextColorRound();
-    }
-    function nextColorRound() {
-      const palette = [
-        { name: 'أحمر', hex: '#EF4444' },
-        { name: 'أزرق', hex: '#3B82F6' },
-        { name: 'أخضر', hex: '#10B981' },
-        { name: 'أصفر', hex: '#F59E0B' }
-      ];
-      colorTarget = palette[Math.floor(Math.random() * palette.length)];
-      const p = document.getElementById('color-prompt');
-      if (p) p.textContent = `اختر: ${colorTarget.name}`;
-      const box = document.getElementById('color-choices');
-      if (!box) return;
-      const shuffled = [...palette].sort(() => Math.random() - 0.5);
-      box.innerHTML = shuffled.map(c => `<button style="background:${c.hex};color:#060911;padding:20px;font-size:1rem;" onclick="pickColor('${c.name}')">${c.name}</button>`).join('');
-    }
-    function pickColor(name) {
-      if (name === colorTarget.name) {
-        colorScore++;
-        document.getElementById('color-score').textContent = colorScore;
-        nextColorRound();
-      } else {
-        colorScore = Math.max(0, colorScore - 1);
-        document.getElementById('color-score').textContent = colorScore;
+    document.querySelectorAll('.mt-lane').forEach(el => {
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        pressMagicLane(Number(el.getAttribute('data-lane')));
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!mtRunning) return;
+      const map = { d: 0, f: 1, j: 2, k: 3 };
+      const k = e.key.toLowerCase();
+      if (k in map) {
+        e.preventDefault();
+        pressMagicLane(map[k]);
       }
-    }
+    });
 
     function exportBackupJSON() { const b = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gym-cycle-backup.json'; a.click(); }
     function importBackupJSON(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (p && Array.isArray(p.logs)) { appState = { ...appState, ...p }; saveState(); renderWorkoutPage(); renderNutritionPage(); renderHistoryPage(); showToast('تم الاستيراد'); } } catch (err) {} }; r.readAsText(f); }
