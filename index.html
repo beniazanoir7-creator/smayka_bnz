@@ -521,7 +521,7 @@
       }
     };
 
-    const STORAGE_KEY = 'gym_notebook_tracker_v13';
+    const STORAGE_KEY = 'gym_notebook_tracker_v14';
     let appState = {
       currentStepIndex: 0,
       cycleCount: 1,
@@ -543,10 +543,16 @@
       };
     }
 
+    function doesDraftMatchTemplate(draft, tpl) {
+      if (!draft || !Array.isArray(draft.exercises) || draft.exercises.length !== tpl.length) return false;
+      return tpl.every((t, i) => draft.exercises[i] && draft.exercises[i].name === t.name && draft.exercises[i].sets.length === t.sets);
+    }
+
     function loadState() {
       try {
         const raw =
           localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('gym_notebook_tracker_v13') ||
           localStorage.getItem('gym_notebook_tracker_v12') ||
           localStorage.getItem('gym_notebook_tracker_v11') ||
           localStorage.getItem('gym_notebook_tracker_v10') ||
@@ -564,11 +570,15 @@
             nutritionLogs: Array.isArray(p.nutritionLogs) ? p.nutritionLogs : [],
             boxingConfig: p.boxingConfig && p.boxingConfig['Boxing A'] && p.boxingConfig['Boxing B'] ? p.boxingConfig : cloneBoxingDefaults()
           };
-          // Rebuild Upper B draft if old exercise count differs
-          const ubDraft = appState.drafts['4'];
-          if (ubDraft && Array.isArray(ubDraft.exercises) && ubDraft.exercises.length !== UPPER_B_EXERCISES.length) {
-            delete appState.drafts['4'];
-          }
+          // Force-rebuild any strength draft whose exercise names/sets do not match the exact template
+          TRAINING_CYCLE.forEach(s => {
+            if (s.type === 'strength') {
+              const tpl = WORKOUT_TEMPLATES[s.key];
+              if (!doesDraftMatchTemplate(appState.drafts[String(s.stepIndex)], tpl)) {
+                delete appState.drafts[String(s.stepIndex)];
+              }
+            }
+          });
           ['Boxing A', 'Boxing B'].forEach(k => {
             const drills = appState.boxingConfig[k]?.drills || [];
             if (!drills.some(d => d.name.includes('Abs'))) {
@@ -632,7 +642,7 @@
       if (step.type === 'strength') {
         const tpl = WORKOUT_TEMPLATES[step.key];
         const ex = appState.drafts[dk];
-        if (!ex || !Array.isArray(ex.exercises) || ex.exercises.length !== tpl.length) {
+        if (!doesDraftMatchTemplate(ex, tpl)) {
           appState.drafts[dk] = {
             sessionKey: step.key,
             notes: '',
