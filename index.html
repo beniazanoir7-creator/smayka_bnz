@@ -176,7 +176,6 @@
     }
     @media (min-width: 820px) { .rest-bar { bottom: 18px; } }
 
-    /* Magic Tiles 3 Modal */
     .mini-game-modal {
       position: fixed; inset: 0; z-index: 70;
       background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(6px);
@@ -193,73 +192,39 @@
       margin-bottom: 8px; font-size: 0.82rem; font-weight: 800;
     }
     .mt-board {
-      position: relative;
-      width: 100%;
-      height: 410px;
+      position: relative; width: 100%; height: 410px;
       background: linear-gradient(180deg, #0F172A 0%, #1E293B 55%, #0F172A 100%);
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #334155;
-      touch-action: manipulation;
-      user-select: none;
+      border-radius: 14px; overflow: hidden; border: 1px solid #334155;
+      touch-action: manipulation; user-select: none;
     }
-    .mt-lanes {
-      position: absolute; inset: 0;
-      display: grid; grid-template-columns: repeat(4, 1fr);
-    }
-    .mt-lane {
-      border-left: 1px solid rgba(148, 163, 184, 0.16);
-      position: relative;
-      cursor: pointer;
-    }
+    .mt-lanes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .mt-lane { border-left: 1px solid rgba(148, 163, 184, 0.16); position: relative; cursor: pointer; }
     .mt-lane:last-child { border-left: none; }
-    .mt-lane-flash {
-      background: rgba(59, 130, 246, 0.22);
-    }
-    .mt-lane-miss {
-      background: rgba(239, 68, 68, 0.35);
-    }
+    .mt-lane-flash { background: rgba(59, 130, 246, 0.22); }
+    .mt-lane-miss { background: rgba(239, 68, 68, 0.35); }
     .mt-hit-line {
       position: absolute; left: 0; right: 0; bottom: 72px; height: 3px;
       background: linear-gradient(90deg, transparent, #38BDF8, #3B82F6, #38BDF8, transparent);
-      box-shadow: 0 0 12px #38BDF8;
-      pointer-events: none;
+      box-shadow: 0 0 12px #38BDF8; pointer-events: none;
     }
     .mt-tile {
-      position: absolute;
-      width: 25%;
+      position: absolute; width: 25%;
       background: linear-gradient(180deg, #020617 0%, #0F172A 80%, #1E293B 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 8px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
-      pointer-events: none;
-      transition: opacity 0.1s ease;
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65); pointer-events: none;
     }
-    .mt-tile.hit {
-      background: linear-gradient(180deg, rgba(59, 130, 246, 0.25), rgba(16, 185, 129, 0.15));
-      border-color: rgba(16, 185, 129, 0.5);
-      opacity: 0.25;
-    }
-    .mt-tile.missed {
-      background: #EF4444 !important;
-      border-color: #FCA5A5 !important;
-    }
+    .mt-tile.hit { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); opacity: 0.25; }
+    .mt-tile.missed { background: #EF4444 !important; border-color: #FCA5A5 !important; }
     .mt-judge {
       position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
-      font-size: 1.55rem; font-weight: 900; letter-spacing: 1px;
-      pointer-events: none; text-shadow: 0 2px 12px rgba(0,0,0,0.8);
-      opacity: 0; transition: opacity 0.12s ease;
+      font-size: 1.55rem; font-weight: 900; pointer-events: none; opacity: 0; transition: opacity 0.12s ease;
     }
     .mt-overlay {
-      position: absolute; inset: 0;
-      background: rgba(6, 9, 17, 0.82);
+      position: absolute; inset: 0; background: rgba(6, 9, 17, 0.82);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 18px; gap: 10px; z-index: 10;
     }
-    .mt-key-hints {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      text-align: center; margin-top: 6px; font-size: 0.72rem; color: var(--muted); font-weight: 700;
-    }
+    .mt-key-hints { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; margin-top: 6px; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
 
     .mobile-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
@@ -299,7 +264,6 @@
     </div>
   </div>
 
-  <!-- Magic Tiles 3 Modal -->
   <div id="mini-game-modal" class="mini-game-modal">
     <div class="mini-game-card">
       <div class="flex-between" style="margin-bottom:6px;">
@@ -309,13 +273,11 @@
         </div>
         <button class="btn-red" style="padding:6px 10px; font-size:0.78rem;" onclick="closeMagicTilesModal()">✕</button>
       </div>
-
       <div class="mt-hud">
         <span class="pill">النقاط: <strong id="mt-score">0</strong></span>
         <span class="pill pill-amber">Combo: <strong id="mt-combo">0</strong>x</span>
         <span class="pill" style="color:#6EE7B7;">أفضل: <strong id="mt-best">0</strong></span>
       </div>
-
       <div class="mt-board" id="mt-board" dir="ltr">
         <div id="mt-tiles-layer"></div>
         <div class="mt-hit-line"></div>
@@ -328,15 +290,12 @@
         <div class="mt-judge" id="mt-judge"></div>
         <div class="mt-overlay" id="mt-overlay">
           <div style="font-size:1.35rem; font-weight:900; color:#60A5FA;">🎹 Magic Tiles 3</div>
-          <div class="muted" style="max-width:260px;">اضغط على البلاطات السوداء مع اللحن قبل ما تفوت الخط. تشتغل باللمس أو بمفاتيح D / F / J / K.</div>
+          <div class="muted" style="max-width:260px;">اضغط على البلاطات السوداء مع اللحن. (D / F / J / K أو لمس)</div>
           <div id="mt-final-score" style="display:none; font-size:1.1rem; font-weight:900; color:#FCA5A5;"></div>
           <button class="btn-green" style="padding:12px 26px; font-size:1rem;" onclick="startMagicTiles()">▶ ابدأ اللعب</button>
         </div>
       </div>
-
-      <div class="mt-key-hints" dir="ltr">
-        <span>D</span><span>F</span><span>J</span><span>K</span>
-      </div>
+      <div class="mt-key-hints" dir="ltr"><span>D</span><span>F</span><span>J</span><span>K</span></div>
     </div>
   </div>
 
@@ -489,7 +448,7 @@
       { stepIndex: 1, key: 'Lower A', title: 'Lower A — أرجل (بدون بطن)', type: 'strength' },
       { stepIndex: 2, key: 'Boxing A', title: 'Boxing A — Technique, Defense & Abs', type: 'boxing' },
       { stepIndex: 3, key: 'Rest 1', title: 'Rest 1 (راحة واستشفاء)', type: 'rest' },
-      { stepIndex: 4, key: 'Upper B', title: 'Upper B — بايسبس طويلة + ترايسبس طويلة', type: 'strength' },
+      { stepIndex: 4, key: 'Upper B', title: 'Upper B — صدر علوي/ديبس، ظهر+ترابيس، باي/تراي طويلة، سواعد', type: 'strength' },
       { stepIndex: 5, key: 'Lower B', title: 'Lower B — أرجل (بدون بطن)', type: 'strength' },
       { stepIndex: 6, key: 'Boxing B', title: 'Boxing B — Attack, Conditioning & Abs', type: 'boxing' },
       { stepIndex: 7, key: 'Rest 2', title: 'Rest 2 (راحة واستشفاء)', type: 'rest' }
@@ -510,17 +469,17 @@
     ];
 
     const UPPER_B_EXERCISES = [
-      { name: 'Incline Press (صدر علوي)', sets: 3, minReps: 10, maxReps: 18 },
-      { name: 'Mid Chest (صدر وسط)', sets: 2, minReps: 10, maxReps: 18 },
+      { name: 'Upper Chest (صدر علوي)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Mid Chest Dips (صدر وسط بالديبس)', sets: 2, minReps: 8, maxReps: 15 },
       { name: 'Lat Pulldown (ظهر لاتس)', sets: 3, minReps: 6, maxReps: 8 },
-      { name: 'Lower Back (أسفل الظهر)', sets: 2, minReps: 6, maxReps: 8 },
-      { name: 'Rear Delt Fly (خلفي أكتاف)', sets: 3, minReps: 10, maxReps: 18 },
-      { name: 'Biceps Long Head (بايسبس العضلة الطويلة)', sets: 3, minReps: 10, maxReps: 18 },
-      { name: 'Triceps Long Head (ترايسبس العضلة الطويلة)', sets: 3, minReps: 10, maxReps: 18 },
-      { name: 'Side Delt (أكتاف جانبية)', sets: 3, minReps: 10, maxReps: 18 },
-      { name: 'Front Delt (أكتاف أمامية)', sets: 2, minReps: 10, maxReps: 18 },
-      { name: 'Forearms Flexors (سواعد)', sets: 2, minReps: 10, maxReps: 18 },
-      { name: 'Wrist Curl (ريست كيرل)', sets: 2, minReps: 10, maxReps: 18 }
+      { name: 'Lower Back (الظهر السفلي)', sets: 2, minReps: 6, maxReps: 8 },
+      { name: 'Rear Delt + Traps (كتف خلفي + ترابيس)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Biceps Long Head (الباي العضلة الطويلة)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Triceps Long Head (الترايسبس العضلة الطويلة)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Side Delt (الكتف الجانبي)', sets: 3, minReps: 10, maxReps: 18 },
+      { name: 'Front Delt (الكتف الأمامي)', sets: 2, minReps: 10, maxReps: 18 },
+      { name: 'Horizontal Forearms (الساعد الأفقي)', sets: 2, minReps: 10, maxReps: 18 },
+      { name: 'Rear Forearms (الساعد الخلفي)', sets: 2, minReps: 10, maxReps: 18 }
     ];
 
     const LOWER_NOTEBOOK_EXERCISES = [
@@ -562,7 +521,7 @@
       }
     };
 
-    const STORAGE_KEY = 'gym_notebook_tracker_v12';
+    const STORAGE_KEY = 'gym_notebook_tracker_v13';
     let appState = {
       currentStepIndex: 0,
       cycleCount: 1,
@@ -588,6 +547,7 @@
       try {
         const raw =
           localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('gym_notebook_tracker_v12') ||
           localStorage.getItem('gym_notebook_tracker_v11') ||
           localStorage.getItem('gym_notebook_tracker_v10') ||
           localStorage.getItem('gym_notebook_tracker_v9') ||
@@ -604,6 +564,11 @@
             nutritionLogs: Array.isArray(p.nutritionLogs) ? p.nutritionLogs : [],
             boxingConfig: p.boxingConfig && p.boxingConfig['Boxing A'] && p.boxingConfig['Boxing B'] ? p.boxingConfig : cloneBoxingDefaults()
           };
+          // Rebuild Upper B draft if old exercise count differs
+          const ubDraft = appState.drafts['4'];
+          if (ubDraft && Array.isArray(ubDraft.exercises) && ubDraft.exercises.length !== UPPER_B_EXERCISES.length) {
+            delete appState.drafts['4'];
+          }
           ['Boxing A', 'Boxing B'].forEach(k => {
             const drills = appState.boxingConfig[k]?.drills || [];
             if (!drills.some(d => d.name.includes('Abs'))) {
@@ -650,11 +615,7 @@
     }
 
     function getPreviousExerciseData(sessionKey, exerciseName) {
-      const keysToCheck = (sessionKey === 'Upper A' || sessionKey === 'Upper B')
-        ? ['Upper A', 'Upper B']
-        : (sessionKey === 'Lower A' || sessionKey === 'Lower B')
-          ? ['Lower A', 'Lower B']
-          : [sessionKey];
+      const keysToCheck = (sessionKey === 'Lower A' || sessionKey === 'Lower B') ? ['Lower A', 'Lower B'] : [sessionKey];
       const candidates = appState.logs
         .filter(l => keysToCheck.includes(l.sessionKey))
         .sort((a, b) => new Date(a.date) - new Date(b.date));
@@ -985,34 +946,21 @@
       return `
         <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" dir="ltr" style="display:block;margin:0 auto;">
           <defs>
-            <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-              <path d="M0,0 L7,3.5 L0,7 z" fill="#EF4444" />
-            </marker>
-            <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-              <path d="M0,0 L7,3.5 L0,7 z" fill="#3B82F6" />
-            </marker>
+            <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#EF4444" /></marker>
+            <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#3B82F6" /></marker>
           </defs>
           <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#EF4444" stroke-width="2" />
           <line x1="${svgW-padR}" y1="${padT}" x2="${svgW-padR}" y2="${padT+plotH}" stroke="#3B82F6" stroke-width="2" />
           <line x1="${padL}" y1="${padT+plotH}" x2="${svgW-padR}" y2="${padT+plotH}" stroke="#94A3B8" stroke-width="2" />
-
           <text x="${padL-6}" y="${padT-6}" fill="#FCA5A5" font-size="10" font-weight="800" text-anchor="middle">kg</text>
           <text x="${svgW-padR+6}" y="${padT-6}" fill="#93C5FD" font-size="10" font-weight="800" text-anchor="middle">reps</text>
-
           ${[0, 0.5, 1].map(ratio => {
             const y = padT + plotH - ratio * plotH;
-            return `
-              <line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="#1E293B" stroke-dasharray="3,3" />
+            return `<line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="#1E293B" stroke-dasharray="3,3" />
               <text x="${padL-7}" y="${y+3.5}" fill="#FCA5A5" font-size="9.5" text-anchor="end">${(minW+ratio*(maxW-minW)).toFixed(0)}</text>
-              <text x="${svgW-padR+7}" y="${y+3.5}" fill="#93C5FD" font-size="9.5" text-anchor="start">${Math.round(minR+ratio*(maxR-minR))}</text>
-            `;
+              <text x="${svgW-padR+7}" y="${y+3.5}" fill="#93C5FD" font-size="9.5" text-anchor="start">${Math.round(minR+ratio*(maxR-minR))}</text>`;
           }).join('')}
-
-          ${n > 1 ? `
-            <path d="${wPath}" fill="none" stroke="#EF4444" stroke-width="2.5" marker-end="url(#arrRed)" />
-            <path d="${rPath}" fill="none" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#arrBlue)" />
-          ` : ''}
-
+          ${n > 1 ? `<path d="${wPath}" fill="none" stroke="#EF4444" stroke-width="2.5" marker-end="url(#arrRed)" /><path d="${rPath}" fill="none" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#arrBlue)" />` : ''}
           ${wPts.map((c, i) => `
             <circle cx="${c.x}" cy="${c.y}" r="4" fill="#EF4444" />
             <text x="${c.x}" y="${c.y-7}" fill="#FCA5A5" font-size="9.5" font-weight="800" text-anchor="middle">${c.val}</text>
@@ -1020,8 +968,7 @@
             <text x="${rPts[i].x}" y="${rPts[i].y+13}" fill="#93C5FD" font-size="9.5" font-weight="800" text-anchor="middle">${rPts[i].val}</text>
             <text x="${c.x}" y="${svgH-8}" fill="#CBD5E1" font-size="10" font-weight="700" text-anchor="middle">${c.day}</text>
           `).join('')}
-        </svg>
-      `;
+        </svg>`;
     }
 
     function renderAnalyticsPage() {
@@ -1035,7 +982,6 @@
         <div class="stat-box"><div class="stat-label">الدورة</div><div class="stat-val">#${appState.cycleCount}</div></div>
         <div class="stat-box"><div class="stat-label">أيام التغذية</div><div class="stat-val" style="color:#FBBF24;">${appState.nutritionLogs.length}</div></div>
       `;
-
       const sel = document.getElementById('analytics-exercise-select');
       const prev = sel.value;
       const exs = WORKOUT_TEMPLATES[analyticsSelectedKey] || [];
@@ -1054,19 +1000,7 @@
       });
       const box = document.getElementById('analytics-exercise-details');
       if (!pts.length) { box.innerHTML = `<div class="prev-perf-box" style="text-align:center;">لا توجد بيانات بعد.</div>`; return; }
-
-      box.innerHTML = `
-        <div class="chart-shell">
-          <div class="flex-between" style="margin-bottom:8px;">
-            <div class="chart-legend">
-              <span style="color:#FCA5A5;"><span class="legend-line" style="background:#EF4444;"></span>الأوزان (يسار)</span>
-              <span style="color:#93C5FD;"><span class="legend-line" style="background:#3B82F6;"></span>التكرارات (يمين)</span>
-            </div>
-            <span style="font-size:0.78rem;color:#94A3B8;">الأسفل: التاريخ</span>
-          </div>
-          ${buildCompactDualAxisChartSVG(pts)}
-        </div>
-      `;
+      box.innerHTML = `<div class="chart-shell"><div class="flex-between" style="margin-bottom:8px;"><div class="chart-legend"><span style="color:#FCA5A5;"><span class="legend-line" style="background:#EF4444;"></span>الأوزان (يسار)</span><span style="color:#93C5FD;"><span class="legend-line" style="background:#3B82F6;"></span>التكرارات (يمين)</span></div><span style="font-size:0.78rem;color:#94A3B8;">الأسفل: التاريخ</span></div>${buildCompactDualAxisChartSVG(pts)}</div>`;
     }
 
     function renderHistoryPage() {
@@ -1075,16 +1009,12 @@
         ? list.map(l => `
           <div class="ex-card">
             <div class="flex-between">
-              <div class="flex-gap">
-                <span class="pill pill-amber">${l.sessionKey}</span>
-                <span class="muted">${formatDateAr(l.date)}</span>
-              </div>
+              <div class="flex-gap"><span class="pill pill-amber">${l.sessionKey}</span><span class="muted">${formatDateAr(l.date)}</span></div>
               <button class="btn-red" onclick="deleteWorkoutLog('${l.id}')">🗑️ حذف</button>
             </div>
             ${l.totalVolume ? `<div class="muted" style="margin-top:6px;">Volume: ${l.totalVolume} kg</div>` : ''}
             ${l.boxingSummary ? `<div class="muted" style="margin-top:6px;">${escapeHtml(l.boxingSummary)}</div>` : ''}
-          </div>
-        `).join('')
+          </div>`).join('')
         : `<div class="prev-perf-box" style="text-align:center;">لا توجد سجلات بعد.</div>`;
     }
 
@@ -1114,217 +1044,75 @@
     }
 
     // ==================== MAGIC TILES 3 ====================
-    const MT_MELODY = [
-      392.00, 392.00, 440.00, 392.00, 523.25, 493.88,
-      392.00, 392.00, 440.00, 392.00, 587.33, 523.25,
-      392.00, 392.00, 783.99, 659.25, 523.25, 493.88, 440.00,
-      698.46, 698.46, 659.25, 523.25, 587.33, 523.25
-    ];
-    let mtAudioCtx = null;
-    let mtRunning = false;
-    let mtRaf = null;
-    let mtLastTime = 0;
-    let mtTiles = [];
-    let mtScore = 0;
-    let mtCombo = 0;
-    let mtBest = Number(localStorage.getItem('magic_tiles_best') || 0);
-    let mtSpeed = 240; // px/sec
-    let mtTileH = 104;
-    let mtNoteIdx = 0;
-    let mtNextId = 1;
-    let mtLastLane = -1;
-    let mtJudgeTimer = null;
+    const MT_MELODY = [392.00,392.00,440.00,392.00,523.25,493.88,392.00,392.00,440.00,392.00,587.33,523.25,392.00,392.00,783.99,659.25,523.25,493.88,440.00,698.46,698.46,659.25,523.25,587.33,523.25];
+    let mtAudioCtx = null, mtRunning = false, mtRaf = null, mtLastTime = 0, mtTiles = [], mtScore = 0, mtCombo = 0;
+    let mtBest = Number(localStorage.getItem('magic_tiles_best') || 0), mtSpeed = 240, mtTileH = 104, mtNoteIdx = 0, mtNextId = 1, mtLastLane = -1, mtJudgeTimer = null;
 
     function playPianoNote(freq) {
       try {
         if (!mtAudioCtx) mtAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (mtAudioCtx.state === 'suspended') mtAudioCtx.resume();
-        const now = mtAudioCtx.currentTime;
-        const osc = mtAudioCtx.createOscillator();
-        const gain = mtAudioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-        osc.connect(gain);
-        gain.connect(mtAudioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.46);
+        const now = mtAudioCtx.currentTime, osc = mtAudioCtx.createOscillator(), gain = mtAudioCtx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.28, now + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain); gain.connect(mtAudioCtx.destination); osc.start(now); osc.stop(now + 0.46);
       } catch (e) {}
     }
-
-    function openMagicTilesModal() {
-      if (!restTimerInterval) startRestTimer(90, '⏱️ راحة');
-      document.getElementById('mt-best').textContent = mtBest;
-      document.getElementById('mini-game-modal').style.display = 'flex';
-      updateRestDisplay();
-    }
-
-    function closeMagicTilesModal() {
-      mtRunning = false;
-      cancelAnimationFrame(mtRaf);
-      document.getElementById('mini-game-modal').style.display = 'none';
-    }
-
+    function openMagicTilesModal() { if (!restTimerInterval) startRestTimer(90, '⏱️ راحة'); document.getElementById('mt-best').textContent = mtBest; document.getElementById('mini-game-modal').style.display = 'flex'; updateRestDisplay(); }
+    function closeMagicTilesModal() { mtRunning = false; cancelAnimationFrame(mtRaf); document.getElementById('mini-game-modal').style.display = 'none'; }
     function spawnTileAt(yPos) {
       let lane = Math.floor(Math.random() * 4);
       if (lane === mtLastLane) lane = (lane + 1 + Math.floor(Math.random() * 3)) % 4;
       mtLastLane = lane;
-      const el = document.createElement('div');
-      el.className = 'mt-tile';
-      el.style.left = (lane * 25) + '%';
-      el.style.height = mtTileH + 'px';
-      el.style.top = yPos + 'px';
+      const el = document.createElement('div'); el.className = 'mt-tile'; el.style.left = (lane * 25) + '%'; el.style.height = mtTileH + 'px'; el.style.top = yPos + 'px';
       document.getElementById('mt-tiles-layer').appendChild(el);
       mtTiles.push({ id: mtNextId++, lane, y: yPos, h: mtTileH, hit: false, el });
     }
-
     function startMagicTiles() {
-      cancelAnimationFrame(mtRaf);
-      document.getElementById('mt-tiles-layer').innerHTML = '';
-      mtTiles = [];
-      mtScore = 0;
-      mtCombo = 0;
-      mtSpeed = 240;
-      mtNoteIdx = 0;
-      mtLastLane = -1;
-      document.getElementById('mt-score').textContent = '0';
-      document.getElementById('mt-combo').textContent = '0';
-      document.getElementById('mt-final-score').style.display = 'none';
-      document.getElementById('mt-overlay').style.display = 'none';
-      for (let i = 0; i < 4; i++) {
-        spawnTileAt(-mtTileH * (i + 1) + 40);
-      }
-      mtRunning = true;
-      mtLastTime = performance.now();
-      mtRaf = requestAnimationFrame(mtLoop);
+      cancelAnimationFrame(mtRaf); document.getElementById('mt-tiles-layer').innerHTML = ''; mtTiles = []; mtScore = 0; mtCombo = 0; mtSpeed = 240; mtNoteIdx = 0; mtLastLane = -1;
+      document.getElementById('mt-score').textContent = '0'; document.getElementById('mt-combo').textContent = '0';
+      document.getElementById('mt-final-score').style.display = 'none'; document.getElementById('mt-overlay').style.display = 'none';
+      for (let i = 0; i < 4; i++) spawnTileAt(-mtTileH * (i + 1) + 40);
+      mtRunning = true; mtLastTime = performance.now(); mtRaf = requestAnimationFrame(mtLoop);
     }
-
-    function showJudge(text, color) {
-      const el = document.getElementById('mt-judge');
-      el.textContent = text;
-      el.style.color = color;
-      el.style.opacity = '1';
-      clearTimeout(mtJudgeTimer);
-      mtJudgeTimer = setTimeout(() => { el.style.opacity = '0'; }, 350);
-    }
-
+    function showJudge(text, color) { const el = document.getElementById('mt-judge'); el.textContent = text; el.style.color = color; el.style.opacity = '1'; clearTimeout(mtJudgeTimer); mtJudgeTimer = setTimeout(() => { el.style.opacity = '0'; }, 350); }
     function mtGameOver(reason, laneIdx) {
-      mtRunning = false;
-      cancelAnimationFrame(mtRaf);
-      if (mtScore > mtBest) {
-        mtBest = mtScore;
-        localStorage.setItem('magic_tiles_best', String(mtBest));
-        document.getElementById('mt-best').textContent = mtBest;
-      }
-      if (typeof laneIdx === 'number') {
-        const laneEl = document.querySelector(`.mt-lane[data-lane="${laneIdx}"]`);
-        if (laneEl) {
-          laneEl.classList.add('mt-lane-miss');
-          setTimeout(() => laneEl.classList.remove('mt-lane-miss'), 400);
-        }
-      }
+      mtRunning = false; cancelAnimationFrame(mtRaf);
+      if (mtScore > mtBest) { mtBest = mtScore; localStorage.setItem('magic_tiles_best', String(mtBest)); document.getElementById('mt-best').textContent = mtBest; }
+      if (typeof laneIdx === 'number') { const laneEl = document.querySelector(`.mt-lane[data-lane="${laneIdx}"]`); if (laneEl) { laneEl.classList.add('mt-lane-miss'); setTimeout(() => laneEl.classList.remove('mt-lane-miss'), 400); } }
       playPianoNote(130.81);
-      document.getElementById('mt-final-score').textContent = `${reason} — النتيجة: ${mtScore}`;
-      document.getElementById('mt-final-score').style.display = 'block';
-      document.getElementById('mt-overlay').style.display = 'flex';
+      document.getElementById('mt-final-score').textContent = `${reason} — النتيجة: ${mtScore}`; document.getElementById('mt-final-score').style.display = 'block'; document.getElementById('mt-overlay').style.display = 'flex';
     }
-
     function mtLoop(now) {
       if (!mtRunning) return;
-      const dt = Math.min(0.05, (now - mtLastTime) / 1000);
-      mtLastTime = now;
+      const dt = Math.min(0.05, (now - mtLastTime) / 1000); mtLastTime = now;
       const boardH = document.getElementById('mt-board').clientHeight || 410;
-
       for (let i = mtTiles.length - 1; i >= 0; i--) {
-        const t = mtTiles[i];
-        t.y += mtSpeed * dt;
-        t.el.style.top = t.y + 'px';
-        if (!t.hit && t.y > boardH - 2) {
-          t.el.classList.add('missed');
-          mtGameOver('فاتتك بلاطة!', t.lane);
-          return;
-        }
-        if (t.hit && t.y > boardH + 20) {
-          t.el.remove();
-          mtTiles.splice(i, 1);
-        }
+        const t = mtTiles[i]; t.y += mtSpeed * dt; t.el.style.top = t.y + 'px';
+        if (!t.hit && t.y > boardH - 2) { t.el.classList.add('missed'); mtGameOver('فاتتك بلاطة!', t.lane); return; }
+        if (t.hit && t.y > boardH + 20) { t.el.remove(); mtTiles.splice(i, 1); }
       }
-
       const highestY = mtTiles.length ? Math.min(...mtTiles.map(t => t.y)) : 0;
-      if (highestY > -mtTileH + 8) {
-        spawnTileAt(highestY - mtTileH);
-      }
-
+      if (highestY > -mtTileH + 8) spawnTileAt(highestY - mtTileH);
       mtRaf = requestAnimationFrame(mtLoop);
     }
-
     function pressMagicLane(laneIdx) {
       if (!mtRunning) return;
       const laneEl = document.querySelector(`.mt-lane[data-lane="${laneIdx}"]`);
-      if (laneEl) {
-        laneEl.classList.add('mt-lane-flash');
-        setTimeout(() => laneEl.classList.remove('mt-lane-flash'), 120);
-      }
-
-      const boardH = document.getElementById('mt-board').clientHeight || 410;
-      const hitLineY = boardH - 72;
-
-      // Lowest unhit tile on this lane
+      if (laneEl) { laneEl.classList.add('mt-lane-flash'); setTimeout(() => laneEl.classList.remove('mt-lane-flash'), 120); }
+      const boardH = document.getElementById('mt-board').clientHeight || 410, hitLineY = boardH - 72;
       let target = null;
-      for (const t of mtTiles) {
-        if (!t.hit && t.lane === laneIdx && t.y + t.h >= 0) {
-          if (!target || t.y > target.y) target = t;
-        }
-      }
-
-      if (!target) {
-        mtGameOver('ضغطتي فمسار خاوي!', laneIdx);
-        return;
-      }
-
-      target.hit = true;
-      target.el.classList.add('hit');
-      const center = target.y + target.h / 2;
-      const dist = Math.abs(center - hitLineY);
-
-      if (dist < 28) {
-        mtScore += 3;
-        showJudge('PERFECT', '#34D399');
-      } else if (dist < 68) {
-        mtScore += 2;
-        showJudge('GREAT', '#60A5FA');
-      } else {
-        mtScore += 1;
-        showJudge('GOOD', '#FBBF24');
-      }
-
-      mtCombo++;
-      mtSpeed = Math.min(540, 240 + mtScore * 1.6);
-      document.getElementById('mt-score').textContent = mtScore;
-      document.getElementById('mt-combo').textContent = mtCombo;
-
-      playPianoNote(MT_MELODY[mtNoteIdx % MT_MELODY.length]);
-      mtNoteIdx++;
+      for (const t of mtTiles) { if (!t.hit && t.lane === laneIdx && t.y + t.h >= 0 && (!target || t.y > target.y)) target = t; }
+      if (!target) { mtGameOver('ضغطتي فمسار خاوي!', laneIdx); return; }
+      target.hit = true; target.el.classList.add('hit');
+      const dist = Math.abs((target.y + target.h / 2) - hitLineY);
+      if (dist < 28) { mtScore += 3; showJudge('PERFECT', '#34D399'); } else if (dist < 68) { mtScore += 2; showJudge('GREAT', '#60A5FA'); } else { mtScore += 1; showJudge('GOOD', '#FBBF24'); }
+      mtCombo++; mtSpeed = Math.min(540, 240 + mtScore * 1.6);
+      document.getElementById('mt-score').textContent = mtScore; document.getElementById('mt-combo').textContent = mtCombo;
+      playPianoNote(MT_MELODY[mtNoteIdx % MT_MELODY.length]); mtNoteIdx++;
     }
-
-    document.querySelectorAll('.mt-lane').forEach(el => {
-      el.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        pressMagicLane(Number(el.getAttribute('data-lane')));
-      });
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (!mtRunning) return;
-      const map = { d: 0, f: 1, j: 2, k: 3 };
-      const k = e.key.toLowerCase();
-      if (k in map) {
-        e.preventDefault();
-        pressMagicLane(map[k]);
-      }
-    });
+    document.querySelectorAll('.mt-lane').forEach(el => { el.addEventListener('pointerdown', (e) => { e.preventDefault(); pressMagicLane(Number(el.getAttribute('data-lane'))); }); });
+    window.addEventListener('keydown', (e) => { if (!mtRunning) return; const map = { d: 0, f: 1, j: 2, k: 3 }; const k = e.key.toLowerCase(); if (k in map) { e.preventDefault(); pressMagicLane(map[k]); } });
 
     function exportBackupJSON() { const b = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gym-cycle-backup.json'; a.click(); }
     function importBackupJSON(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (p && Array.isArray(p.logs)) { appState = { ...appState, ...p }; saveState(); renderWorkoutPage(); renderNutritionPage(); renderHistoryPage(); showToast('تم الاستيراد'); } } catch (err) {} }; r.readAsText(f); }
